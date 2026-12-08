@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useApplication } from '../hooks/useApplication'
 import ApplicationInfo from '../components/ApplicationInfo'
 import ApplicationForm from '../components/ApplicationForm'
@@ -14,6 +14,7 @@ import { statusStyle } from '../utils/statusStyles'
 export default function ApplicationDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
+  const location = useLocation()
   const {
     application,
     loading,
@@ -116,6 +117,7 @@ export default function ApplicationDetail() {
               onAdd={addInterview}
               onUpdate={updateInterview}
               onDelete={deleteInterview}
+              startAdding={location.state?.addInterview === true}
             />
           </div>
         </>

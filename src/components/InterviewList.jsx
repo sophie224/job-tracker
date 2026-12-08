@@ -2,8 +2,8 @@ import { useState } from 'react'
 import InterviewForm from './InterviewForm'
 import InterviewItem from './InterviewItem'
 
-export default function InterviewList({ interviews, onAdd, onUpdate, onDelete }) {
-  const [adding, setAdding] = useState(false)
+export default function InterviewList({ interviews, onAdd, onUpdate, onDelete, startAdding = false }) {
+  const [adding, setAdding] = useState(startAdding)
   const [now] = useState(() => Date.now())
 
   async function handleAdd(values) {

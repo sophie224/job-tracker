@@ -10,7 +10,7 @@ export default function ApplicationCard({ application, onStatusChange }) {
 
   return (
     <article
-      className={`relative grid gap-x-6 gap-y-2 overflow-hidden rounded-xl border border-line bg-surface py-4 pr-4 pl-6 before:absolute before:inset-y-0 before:left-0 before:w-1.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center ${statusStyle(status).stripe}`}
+      className={`relative grid gap-x-6 gap-y-2 overflow-hidden rounded-xl border border-line bg-surface transition hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-lg py-4 pr-4 pl-6 before:absolute before:inset-y-0 before:left-0 before:w-1.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center ${statusStyle(status).stripe}`}
     >
       <div className="min-w-0">
         <Link
@@ -40,7 +40,14 @@ export default function ApplicationCard({ application, onStatusChange }) {
         </ul>
       </div>
 
-      <div className="relative z-10 sm:justify-self-end">
+      <div className="relative z-10 flex items-center gap-3 sm:justify-self-end">
+        <Link
+          to={`/applications/${id}`}
+          state={{ addInterview: true }}
+          className="text-sm font-medium text-accent hover:underline"
+        >
+          + Interview
+        </Link>
         {onStatusChange ? (
           <StatusSelect value={status} onChange={onStatusChange} />
         ) : (
