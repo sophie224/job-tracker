@@ -3,12 +3,15 @@
 A web app to organize a job search: save positions you're interested in, track every
 application from wishlist to offer, schedule interviews, and see your progress on a dashboard.
 
-**Live demo:** _add your Vercel link here_
+**Live demo:** _coming soon_
 
-<!-- Screenshots: add images to docs/ and link them here, e.g.
 ![Dashboard](docs/dashboard.png)
-![Board](docs/board.png)
--->
+
+| Applications | Application details |
+| --- | --- |
+| ![Applications list](docs/applications.png) | ![Application details](docs/application.png) |
+
+![Kanban board](docs/board.png)
 
 ## Features
 
@@ -23,7 +26,7 @@ application from wishlist to offer, schedule interviews, and see your progress o
 - **Dashboard:** totals, response rate, applications per week, applications by status, next interview
 - **CV upload:** attach a PDF or Word CV to each application, stored privately
 - **Security:** Row Level Security on every table and on file storage, so users only ever see their own data
-- **Dark mode** (follows your system setting) and a responsive layout for phones
+- **Light and dark mode** with a toggle in the sidebar (light by default, remembered per browser) and a responsive layout for phones
 
 ## Tech stack
 
@@ -33,7 +36,7 @@ application from wishlist to offer, schedule interviews, and see your progress o
 - [react-hook-form](https://react-hook-form.com/) for forms and validation
 - [dnd-kit](https://dndkit.com/) for drag and drop
 - [Recharts](https://recharts.org/) for charts
-- Plain CSS with CSS variables (no UI library)
+- [Tailwind CSS v4](https://tailwindcss.com/) for styling, with light and dark themes
 
 ## Run it locally
 
@@ -50,6 +53,14 @@ application from wishlist to offer, schedule interviews, and see your progress o
    npm run dev
    ```
    and open http://localhost:5173.
+
+## Demo account
+
+To show the app to someone without asking them to sign up:
+
+1. Sign up in the app with `demo@jobtracker.dev` and a password you're happy to share.
+2. In Supabase → **SQL Editor**, run [`supabase/demo-data.sql`](supabase/demo-data.sql).
+   It fills that account with sample applications and interviews. Running it again resets them.
 
 ## Project structure
 

@@ -9,7 +9,12 @@ React + Supabase.
 - React 19 + Vite (JavaScript, not TypeScript)
 - Supabase: Postgres database, Auth, Storage
 - React Router for pages
-- No UI library — plain CSS
+- Tailwind CSS v4 (via `@tailwindcss/vite`) for all styling. No separate .css files
+  per component; style with utility classes in JSX
+- Theme colors, fonts and a few shared utilities (`btn-primary`, `btn-secondary`,
+  `btn-danger`, `field`, `input`, `panel`) live in `src/index.css`
+- Status colors come from `src/utils/statusStyles.js` (write full class names there
+  so Tailwind can find them)
 
 ## Folder structure
 - `src/lib/` — supabaseClient.js only

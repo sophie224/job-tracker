@@ -6,7 +6,10 @@ import ApplicationCard from '../components/ApplicationCard'
 import ApplicationFilters from '../components/ApplicationFilters'
 import UpcomingInterviews from '../components/UpcomingInterviews'
 import ApplicationForm from '../components/ApplicationForm'
-import './ApplicationsList.css'
+import Icon from '../components/Icon'
+import Modal from '../components/Modal'
+import PageHeader from '../components/PageHeader'
+import PageMessage from '../components/PageMessage'
 
 export default function ApplicationsList() {
   const { applications, loading, error, addApplication, updateApplication, refetch } =
@@ -24,42 +27,41 @@ export default function ApplicationsList() {
 
   function renderContent() {
     if (loading) {
-      return <p className="list-message">Loading applications...</p>
+      return <PageMessage>Loading applications...</PageMessage>
     }
 
     if (error) {
       return (
-        <div className="list-message list-error">
+        <PageMessage tone="error">
           <p>Couldn't load applications: {error}</p>
-          <button className="button-secondary" onClick={refetch}>Retry</button>
-        </div>
+          <button className="btn-secondary" onClick={refetch}>Retry</button>
+        </PageMessage>
       )
     }
 
     if (applications.length === 0) {
       return (
-        <div className="list-message">
-          <p>No applications yet.</p>
-          {!showForm && (
-            <button className="button-primary" onClick={() => setShowForm(true)}>
-              Add your first application
-            </button>
-          )}
-        </div>
+        <PageMessage title="No applications yet" icon="briefcase">
+          <p>Save a job you like, or one you already applied to, and track it from here.</p>
+          <button className="btn-primary" onClick={() => setShowForm(true)}>
+            <Icon name="plus" />
+            Add your first application
+          </button>
+        </PageMessage>
       )
     }
 
     if (visibleApplications.length === 0) {
       return (
-        <div className="list-message">
+        <PageMessage icon="search">
           <p>No applications match your search.</p>
-          <button className="button-secondary" onClick={clearFilters}>Clear filters</button>
-        </div>
+          <button className="btn-secondary" onClick={clearFilters}>Clear filters</button>
+        </PageMessage>
       )
     }
 
     return (
-      <div className="applications-grid">
+      <div className="flex flex-col gap-2.5">
         {visibleApplications.map((application) => (
           <ApplicationCard
             key={application.id}
@@ -71,42 +73,39 @@ export default function ApplicationsList() {
     )
   }
 
+  const count = loading || error
+    ? null
+    : isFiltered
+      ? `${visibleApplications.length} of ${applications.length}`
+      : applications.length
+
   return (
     <section>
-      <header className="list-header">
-        <h1>
-          Applications
-          {!loading && !error && (
-            <span className="list-count">
-              {isFiltered
-                ? `${visibleApplications.length} of ${applications.length}`
-                : applications.length}
-            </span>
-          )}
-        </h1>
-        {!showForm && (
-          <button className="button-primary" onClick={() => setShowForm(true)}>
-            + Add application
-          </button>
-        )}
-      </header>
+      <PageHeader title="Applications" count={count}>
+        <button className="btn-primary" onClick={() => setShowForm(true)}>
+          <Icon name="plus" />
+          Add application
+        </button>
+      </PageHeader>
 
-      {showForm && (
-        <div className="list-form">
-          <h2>New application</h2>
-          <ApplicationForm
-            onSubmit={handleAdd}
-            onCancel={() => setShowForm(false)}
-            submitLabel="Add application"
-          />
-        </div>
-      )}
+      <Modal
+        open={showForm}
+        onClose={() => setShowForm(false)}
+        title="New application"
+        description="Only company and position are required. You can fill in the rest later."
+      >
+        <ApplicationForm
+          onSubmit={handleAdd}
+          onCancel={() => setShowForm(false)}
+          submitLabel="Add application"
+        />
+      </Modal>
 
       {!loading && !error && applications.length > 0 && (
-        <>
+        <div className="mb-5 flex flex-col gap-4">
           <UpcomingInterviews />
           <ApplicationFilters filters={filters} onChange={setFilter} />
-        </>
+        </div>
       )}
 
       {renderContent()}

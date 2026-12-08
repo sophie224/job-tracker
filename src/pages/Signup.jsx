@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
-import './Auth.css'
+import AuthLayout from '../components/AuthLayout'
+import PageMessage from '../components/PageMessage'
 
 const MIN_PASSWORD_LENGTH = 6
 
@@ -16,7 +17,7 @@ export default function Signup() {
   const [checkEmail, setCheckEmail] = useState(false)
 
   if (loading) {
-    return <p className="auth-loading">Loading...</p>
+    return <PageMessage>Loading...</PageMessage>
   }
 
   if (user) {
@@ -52,27 +53,25 @@ export default function Signup() {
 
   if (checkEmail) {
     return (
-      <div className="auth-page">
-        <div className="auth-card">
-          <h1>Check your email</h1>
+      <AuthLayout title="Check your email">
+        <div className="flex flex-col gap-4 text-ink-soft">
           <p>
             We sent a confirmation link to <strong>{email}</strong>. Click it, then
             come back and log in.
           </p>
-          <Link to="/login">Go to login</Link>
+          <Link to="/login" className="font-semibold text-accent hover:underline">Go to login</Link>
         </div>
-      </div>
+      </AuthLayout>
     )
   }
 
   return (
-    <div className="auth-page">
-      <form className="auth-card" onSubmit={handleSubmit}>
-        <h1>Sign up</h1>
-
-        <label>
+    <AuthLayout title="Create your account">
+      <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
+        <label className="field">
           Email
           <input
+            className="input"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -81,9 +80,10 @@ export default function Signup() {
           />
         </label>
 
-        <label>
+        <label className="field">
           Password
           <input
+            className="input"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -92,9 +92,10 @@ export default function Signup() {
           />
         </label>
 
-        <label>
+        <label className="field">
           Confirm password
           <input
+            className="input"
             type="password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
@@ -103,16 +104,16 @@ export default function Signup() {
           />
         </label>
 
-        {error && <p className="auth-error">{error}</p>}
+        {error && <p className="rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger">{error}</p>}
 
-        <button type="submit" disabled={submitting}>
+        <button type="submit" className="btn-primary mt-2 py-2.5" disabled={submitting}>
           {submitting ? 'Creating account...' : 'Sign up'}
         </button>
 
-        <p className="auth-switch">
-          Already have an account? <Link to="/login">Log in</Link>
+        <p className="text-center text-sm text-muted">
+          Already have an account? <Link to="/login" className="font-semibold text-accent hover:underline">Log in</Link>
         </p>
       </form>
-    </div>
+    </AuthLayout>
   )
 }

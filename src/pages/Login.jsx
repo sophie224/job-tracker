@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
-import './Auth.css'
+import AuthLayout from '../components/AuthLayout'
+import PageMessage from '../components/PageMessage'
 
 export default function Login() {
   const { user, loading, signIn } = useAuth()
@@ -15,7 +16,7 @@ export default function Login() {
   const from = location.state?.from?.pathname || '/'
 
   if (loading) {
-    return <p className="auth-loading">Loading...</p>
+    return <PageMessage>Loading...</PageMessage>
   }
 
   if (user) {
@@ -36,13 +37,12 @@ export default function Login() {
   }
 
   return (
-    <div className="auth-page">
-      <form className="auth-card" onSubmit={handleSubmit}>
-        <h1>Log in</h1>
-
-        <label>
+    <AuthLayout title="Log in">
+      <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
+        <label className="field">
           Email
           <input
+            className="input"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -51,9 +51,10 @@ export default function Login() {
           />
         </label>
 
-        <label>
+        <label className="field">
           Password
           <input
+            className="input"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -62,16 +63,16 @@ export default function Login() {
           />
         </label>
 
-        {error && <p className="auth-error">{error}</p>}
+        {error && <p className="rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger">{error}</p>}
 
-        <button type="submit" disabled={submitting}>
+        <button type="submit" className="btn-primary mt-2 py-2.5" disabled={submitting}>
           {submitting ? 'Logging in...' : 'Log in'}
         </button>
 
-        <p className="auth-switch">
-          No account yet? <Link to="/signup">Sign up</Link>
+        <p className="text-center text-sm text-muted">
+          No account yet? <Link to="/signup" className="font-semibold text-accent hover:underline">Sign up</Link>
         </p>
       </form>
-    </div>
+    </AuthLayout>
   )
 }

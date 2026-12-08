@@ -8,20 +8,20 @@ export default function NextInterview() {
   const next = interviews[0]
 
   return (
-    <section className="next-interview">
-      <h2>Next interview</h2>
-      {loading && <p className="next-interview-muted">Loading...</p>}
-      {error && <p className="field-error">Couldn't load interviews: {error}</p>}
+    <section className="panel flex flex-col gap-2 border-l-4 border-l-interview p-5 sm:p-6">
+      <h2 className="text-lg font-semibold">Next interview</h2>
+      {loading && <p className="text-sm text-muted">Loading...</p>}
+      {error && <p className="text-sm text-danger">Couldn't load interviews: {error}</p>}
       {!loading && !error && !next && (
-        <p className="next-interview-muted">Nothing scheduled. Add one on an application's page.</p>
+        <p className="text-sm text-muted">Nothing scheduled. Add one on an application's page.</p>
       )}
       {next && (
         <>
-          <p className="next-interview-date">{formatDateTime(next.scheduled_at)}</p>
-          <Link to={`/applications/${next.application.id}`}>
+          <p className="font-display text-2xl font-bold tabular-nums">{formatDateTime(next.scheduled_at)}</p>
+          <Link to={`/applications/${next.application.id}`} className="font-medium text-accent hover:underline">
             {next.application.position} at {next.application.company}
           </Link>
-          <p className="next-interview-muted">{interviewTypeLabel(next.type)}</p>
+          <p className="text-sm text-muted">{interviewTypeLabel(next.type)}</p>
         </>
       )}
     </section>

@@ -1,6 +1,5 @@
 import { useForm } from 'react-hook-form'
 import { STATUS_OPTIONS } from '../utils/statuses'
-import './ApplicationForm.css'
 
 const EMPTY_FORM = {
   company: '',
@@ -71,57 +70,57 @@ export default function ApplicationForm({ initialValues, onSubmit, onCancel, sub
   }
 
   return (
-    <form className="application-form" onSubmit={handleSubmit(submit)} noValidate>
-      <label>
+    <form className="grid gap-4 sm:grid-cols-2" onSubmit={handleSubmit(submit)} noValidate>
+      <label className="field">
         Company *
-        <input {...register('company', rules.company)} aria-invalid={!!errors.company} />
-        {errors.company && <span className="field-error">{errors.company.message}</span>}
+        <input className="input" {...register('company', rules.company)} aria-invalid={!!errors.company} />
+        {errors.company && <span className="text-xs font-normal text-danger">{errors.company.message}</span>}
       </label>
-      <label>
+      <label className="field">
         Position *
-        <input {...register('position', rules.position)} aria-invalid={!!errors.position} />
-        {errors.position && <span className="field-error">{errors.position.message}</span>}
+        <input className="input" {...register('position', rules.position)} aria-invalid={!!errors.position} />
+        {errors.position && <span className="text-xs font-normal text-danger">{errors.position.message}</span>}
       </label>
-      <label>
+      <label className="field">
         Status
-        <select {...register('status')}>
+        <select className="input" {...register('status')}>
           {STATUS_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>{option.label}</option>
           ))}
         </select>
       </label>
-      <label>
+      <label className="field">
         Applied on
-        <input type="date" max={todayString()} {...register('applied_at', rules.applied_at)} aria-invalid={!!errors.applied_at} />
-        {errors.applied_at && <span className="field-error">{errors.applied_at.message}</span>}
+        <input className="input" type="date" max={todayString()} {...register('applied_at', rules.applied_at)} aria-invalid={!!errors.applied_at} />
+        {errors.applied_at && <span className="text-xs font-normal text-danger">{errors.applied_at.message}</span>}
       </label>
-      <label>
+      <label className="field">
         Location
-        <input {...register('location')} placeholder="Remote, Berlin..." />
+        <input className="input" {...register('location')} placeholder="Remote, Berlin..." />
       </label>
-      <label>
+      <label className="field">
         Salary
-        <input {...register('salary')} placeholder="€50–60k" />
+        <input className="input" {...register('salary')} placeholder="€50–60k" />
       </label>
-      <label className="full-width">
+      <label className="field sm:col-span-2">
         Job URL
-        <input type="url" {...register('job_url', rules.job_url)} placeholder="https://..." aria-invalid={!!errors.job_url} />
-        {errors.job_url && <span className="field-error">{errors.job_url.message}</span>}
+        <input className="input" type="url" {...register('job_url', rules.job_url)} placeholder="https://..." aria-invalid={!!errors.job_url} />
+        {errors.job_url && <span className="text-xs font-normal text-danger">{errors.job_url.message}</span>}
       </label>
-      <label className="full-width">
+      <label className="field sm:col-span-2">
         Notes
-        <textarea rows="3" {...register('notes')} />
+        <textarea className="input" rows="3" {...register('notes')} />
       </label>
 
-      {errors.root?.server && <p className="form-error full-width">{errors.root.server.message}</p>}
+      {errors.root?.server && <p className="rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger sm:col-span-2">{errors.root.server.message}</p>}
 
-      <div className="form-actions full-width">
+      <div className="flex justify-end gap-2 sm:col-span-2">
         {onCancel && (
-          <button type="button" className="button-secondary" onClick={onCancel} disabled={isSubmitting}>
+          <button type="button" className="btn-secondary" onClick={onCancel} disabled={isSubmitting}>
             Cancel
           </button>
         )}
-        <button type="submit" className="button-primary" disabled={isSubmitting}>
+        <button type="submit" className="btn-primary" disabled={isSubmitting}>
           {isSubmitting ? 'Saving...' : submitLabel}
         </button>
       </div>

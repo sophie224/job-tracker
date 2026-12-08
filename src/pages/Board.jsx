@@ -13,7 +13,8 @@ import { useApplications } from '../hooks/useApplications'
 import { STATUS_OPTIONS } from '../utils/statuses'
 import KanbanColumn from '../components/KanbanColumn'
 import KanbanCard from '../components/KanbanCard'
-import './Board.css'
+import PageHeader from '../components/PageHeader'
+import PageMessage from '../components/PageMessage'
 
 export default function Board() {
   const { applications, loading, error, updateApplicationOptimistic, refetch } =
@@ -27,23 +28,23 @@ export default function Board() {
     useSensor(KeyboardSensor),
   )
 
-  if (loading) return <p className="board-message">Loading board...</p>
+  if (loading) return <PageMessage>Loading board...</PageMessage>
 
   if (error) {
     return (
-      <div className="board-message board-error">
+      <PageMessage tone="error">
         <p>Couldn't load applications: {error}</p>
-        <button className="button-secondary" onClick={refetch}>Retry</button>
-      </div>
+        <button className="btn-secondary" onClick={refetch}>Retry</button>
+      </PageMessage>
     )
   }
 
   if (applications.length === 0) {
     return (
-      <div className="board-message">
-        <p>No applications yet.</p>
-        <Link to="/applications" className="button-primary">Add your first application</Link>
-      </div>
+      <PageMessage title="Your board is empty" icon="board">
+        <p>Add an application and it shows up here in its status column.</p>
+        <Link to="/applications" className="btn-primary">Add your first application</Link>
+      </PageMessage>
     )
   }
 
@@ -73,10 +74,11 @@ export default function Board() {
 
   return (
     <section>
-      <h1 className="board-title">Board</h1>
-      <p className="board-hint">Drag a card to another column to change its status.</p>
+      <PageHeader title="Board" description="Drag a card to another column to change its status." />
 
-      {saveError && <p className="board-save-error">{saveError}</p>}
+      {saveError && (
+        <p className="mb-4 rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger">{saveError}</p>
+      )}
 
       <DndContext
         sensors={sensors}
@@ -84,7 +86,7 @@ export default function Board() {
         onDragEnd={handleDragEnd}
         onDragCancel={() => setActiveId(null)}
       >
-        <div className="board">
+        <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
           {STATUS_OPTIONS.map(({ value, label }) => (
             <KanbanColumn
               key={value}
