@@ -1,16 +1,19 @@
 import { Link } from 'react-router-dom'
-import './KanbanCard.css'
 
 export default function KanbanCard({ application, isOverlay = false }) {
   const { id, company, position, location } = application
 
   return (
-    <div className={`kanban-card${isOverlay ? ' kanban-card-overlay' : ''}`}>
-      <Link to={`/applications/${id}`} className="kanban-card-title">
+    <div
+      className={`rounded-lg border border-line bg-surface p-3 ${
+        isOverlay ? 'rotate-2 cursor-grabbing shadow-xl ring-2 ring-accent/40' : 'hover:border-line-strong'
+      }`}
+    >
+      <Link to={`/applications/${id}`} className="text-sm leading-snug font-semibold text-ink hover:text-accent">
         {position}
       </Link>
-      <p className="kanban-card-company">{company}</p>
-      {location && <p className="kanban-card-meta">📍 {location}</p>}
+      <p className="mt-0.5 text-sm text-ink-soft">{company}</p>
+      {location && <p className="mt-1 text-xs text-muted">{location}</p>}
     </div>
   )
 }

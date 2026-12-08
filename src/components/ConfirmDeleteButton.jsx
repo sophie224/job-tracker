@@ -19,22 +19,22 @@ export default function ConfirmDeleteButton({ onConfirm, label = 'Delete' }) {
 
   if (!confirming) {
     return (
-      <button className="button-danger" onClick={() => setConfirming(true)}>
+      <button className="btn-danger" onClick={() => setConfirming(true)}>
         {label}
       </button>
     )
   }
 
   return (
-    <span className="confirm-delete">
+    <span className="inline-flex flex-wrap items-center gap-2 rounded-lg bg-danger-soft py-1 pr-1 pl-3 text-sm font-medium text-danger">
       <span>Are you sure?</span>
-      <button className="button-danger" onClick={handleConfirm} disabled={deleting}>
+      <button className="btn-danger" onClick={handleConfirm} disabled={deleting}>
         {deleting ? 'Deleting...' : 'Yes, delete'}
       </button>
-      <button className="button-secondary" onClick={() => setConfirming(false)} disabled={deleting}>
+      <button className="btn-secondary" onClick={() => setConfirming(false)} disabled={deleting}>
         Cancel
       </button>
-      {error && <span className="field-error">{error}</span>}
+      {error && <span className="w-full text-xs">{error}</span>}
     </span>
   )
 }

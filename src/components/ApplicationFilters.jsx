@@ -1,13 +1,12 @@
 import { STATUS_OPTIONS } from '../utils/statuses'
 import { SORT_OPTIONS } from '../utils/filterApplications'
-import './ApplicationFilters.css'
 
 export default function ApplicationFilters({ filters, onChange }) {
   return (
-    <div className="filters">
+    <div className="flex flex-col gap-2 sm:flex-row">
       <input
         type="search"
-        className="filters-search"
+        className="input sm:flex-1"
         placeholder="Search company or position..."
         value={filters.search}
         onChange={(e) => onChange('search', e.target.value)}
@@ -15,6 +14,7 @@ export default function ApplicationFilters({ filters, onChange }) {
       />
 
       <select
+        className="input sm:w-44"
         value={filters.status}
         onChange={(e) => onChange('status', e.target.value)}
         aria-label="Filter by status"
@@ -26,6 +26,7 @@ export default function ApplicationFilters({ filters, onChange }) {
       </select>
 
       <select
+        className="input sm:w-48"
         value={filters.sort}
         onChange={(e) => onChange('sort', e.target.value)}
         aria-label="Sort applications"

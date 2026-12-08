@@ -11,7 +11,7 @@ export default function DraggableCard({ application }) {
       ref={setNodeRef}
       {...listeners}
       {...attributes}
-      className="draggable-card"
+      className="cursor-grab touch-none active:cursor-grabbing"
       style={{ opacity: isDragging ? 0.4 : 1 }}
     >
       <KanbanCard application={application} />

@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import InterviewForm from './InterviewForm'
 import InterviewItem from './InterviewItem'
-import './InterviewList.css'
 
 export default function InterviewList({ interviews, onAdd, onUpdate, onDelete }) {
   const [adding, setAdding] = useState(false)
@@ -14,24 +13,29 @@ export default function InterviewList({ interviews, onAdd, onUpdate, onDelete })
   }
 
   return (
-    <section className="interview-list">
-      <header className="interview-list-header">
-        <h2>Interviews <span className="list-count">{interviews.length}</span></h2>
+    <section className="panel p-5 sm:p-6">
+      <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="flex items-baseline gap-2 text-lg font-semibold">
+          Interviews
+          <span className="font-sans text-sm text-faint tabular-nums">{interviews.length}</span>
+        </h2>
         {!adding && (
-          <button className="button-primary" onClick={() => setAdding(true)}>
+          <button className="btn-primary" onClick={() => setAdding(true)}>
             + Add interview
           </button>
         )}
       </header>
 
       {adding && (
-        <InterviewForm onSubmit={handleAdd} onCancel={() => setAdding(false)} submitLabel="Add interview" />
+        <div className="mb-4">
+          <InterviewForm onSubmit={handleAdd} onCancel={() => setAdding(false)} submitLabel="Add interview" />
+        </div>
       )}
 
       {interviews.length === 0 && !adding ? (
-        <p className="interview-empty">No interviews yet.</p>
+        <p className="text-sm text-faint">No interviews yet.</p>
       ) : (
-        <ul className="interview-items">
+        <ol className="relative flex flex-col gap-3 border-l-2 border-line pl-5">
           {interviews.map((interview) => (
             <InterviewItem
               key={interview.id}
@@ -41,7 +45,7 @@ export default function InterviewList({ interviews, onAdd, onUpdate, onDelete })
               onDelete={onDelete}
             />
           ))}
-        </ul>
+        </ol>
       )}
     </section>
   )

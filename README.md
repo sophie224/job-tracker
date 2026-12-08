@@ -33,7 +33,7 @@ application from wishlist to offer, schedule interviews, and see your progress o
 - [react-hook-form](https://react-hook-form.com/) for forms and validation
 - [dnd-kit](https://dndkit.com/) for drag and drop
 - [Recharts](https://recharts.org/) for charts
-- Plain CSS with CSS variables (no UI library)
+- [Tailwind CSS v4](https://tailwindcss.com/) for styling, with light and dark themes
 
 ## Run it locally
 
