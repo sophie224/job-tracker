@@ -1,0 +1,54 @@
+.application-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: box-shadow 0.15s;
+}
+
+.application-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.application-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.application-card-title {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--text-strong);
+  text-decoration: none;
+}
+
+.application-card-title:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.application-card-company {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.application-card-meta {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: 0.85rem;
+  color: var(--text-subtle);
+}
+
+.application-card-link {
+  font-size: 0.85rem;
+  color: var(--link);
+}

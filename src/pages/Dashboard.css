@@ -1,0 +1,238 @@
+.dashboard {
+  --chart-surface: var(--surface);
+  --chart-series: #257de0;
+  --chart-series-hover: #1b64be;
+  --chart-grid: #e7e7e7;
+  --chart-axis: #c2c2c2;
+  --chart-ink: #191919;
+  --chart-ink-muted: #666666;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .dashboard {
+    --chart-surface: var(--surface);
+    --chart-series: #338ced;
+    --chart-series-hover: #519ced;
+    --chart-grid: #303030;
+    --chart-axis: #474747;
+    --chart-ink: #efefef;
+    --chart-ink-muted: #9c9c9c;
+  }
+}
+
+.dashboard h1 {
+  margin: 0;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 1rem 1.25rem;
+  background: var(--chart-surface);
+  border: 1px solid var(--border, var(--border));
+  border-radius: 10px;
+}
+
+.stat-card-label {
+  font-size: 0.85rem;
+  color: var(--chart-ink-muted);
+}
+
+.stat-card-value {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--chart-ink);
+}
+
+.stat-card-hint {
+  font-size: 0.75rem;
+  color: var(--chart-ink-muted);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.chart-card {
+  margin: 0;
+  padding: 1.25rem;
+  background: var(--chart-surface);
+  border: 1px solid var(--border, var(--border));
+  border-radius: 10px;
+  color: var(--chart-ink);
+}
+
+.chart-card h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.chart-card figcaption p {
+  margin: 0.15rem 0 1rem;
+  font-size: 0.85rem;
+  color: var(--chart-ink-muted);
+}
+
+.chart-grid line {
+  stroke: var(--chart-grid);
+}
+
+.chart-axis line {
+  stroke: var(--chart-axis);
+}
+
+.chart-axis text {
+  fill: var(--chart-ink-muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-bar path {
+  fill: var(--chart-series);
+}
+
+.chart-bar-active,
+.chart-bar .chart-bar-active path {
+  fill: var(--chart-series-hover);
+}
+
+.chart-cursor {
+  fill: var(--chart-grid);
+  opacity: 0.5;
+}
+
+.chart-tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--chart-surface);
+  border: 1px solid var(--chart-grid);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  color: var(--chart-ink);
+}
+
+.chart-tooltip span {
+  font-size: 0.8rem;
+  color: var(--chart-ink-muted);
+}
+
+.chart-table {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.chart-table summary {
+  cursor: pointer;
+  color: var(--chart-ink-muted);
+}
+
+.chart-table table {
+  margin-top: 0.5rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-table th,
+.chart-table td {
+  padding: 0.25rem 1rem 0.25rem 0;
+  text-align: left;
+  border-bottom: 1px solid var(--chart-grid);
+}
+
+.status-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.status-bars li {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr 2rem;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.status-bars-label {
+  color: var(--chart-ink);
+}
+
+.status-bars-track {
+  height: 20px;
+}
+
+.status-bars-fill {
+  display: block;
+  height: 100%;
+  min-width: 4px;
+  background: var(--chart-series);
+  border-radius: 0 4px 4px 0;
+}
+
+.status-bars-value {
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.next-interview {
+  padding: 1rem 1.25rem;
+  background: var(--chart-surface);
+  border: 1px solid var(--border, var(--border));
+  border-left: 4px solid #f59e0b;
+  border-radius: 10px;
+}
+
+.next-interview h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.next-interview-date {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.next-interview-muted {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  color: var(--chart-ink-muted);
+}
+
+.dashboard-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--text-subtle);
+}
+
+.dashboard-message a {
+  text-decoration: none;
+}
+
+.dashboard-error {
+  color: var(--danger);
+}

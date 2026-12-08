@@ -1,0 +1,32 @@
+import { lazy } from 'react'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import ProtectedRoute from './components/ProtectedRoute'
+import Login from './pages/Login'
+import Signup from './pages/Signup'
+
+const Dashboard = lazy(() => import('./pages/Dashboard'))
+const ApplicationsList = lazy(() => import('./pages/ApplicationsList'))
+const ApplicationDetail = lazy(() => import('./pages/ApplicationDetail'))
+const Board = lazy(() => import('./pages/Board'))
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+
+        <Route element={<ProtectedRoute />}>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/applications" element={<ApplicationsList />} />
+          <Route path="/applications/:id" element={<ApplicationDetail />} />
+          <Route path="/board" element={<Board />} />
+        </Route>
+
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
+  )
+}
+
+export default App

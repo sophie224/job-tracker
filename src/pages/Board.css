@@ -1,0 +1,43 @@
+.board-title {
+  margin: 0;
+}
+
+.board-hint {
+  margin: 0.25rem 0 1.25rem;
+  color: var(--text-subtle);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(200px, 1fr));
+  gap: 0.75rem;
+  align-items: start;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.board-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--text-subtle);
+}
+
+.board-message a {
+  text-decoration: none;
+}
+
+.board-error {
+  color: var(--danger);
+}
+
+.board-save-error {
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.75rem;
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-radius: 6px;
+}

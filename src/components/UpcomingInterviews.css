@@ -1,0 +1,50 @@
+.upcoming {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  border-radius: 10px;
+}
+
+.upcoming h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.upcoming-message {
+  margin: 0;
+  color: var(--warning-text);
+  font-size: 0.9rem;
+}
+
+.upcoming-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.upcoming-items li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.upcoming-date {
+  font-weight: 600;
+  color: var(--warning-text);
+  min-width: 13rem;
+}
+
+.upcoming-items a {
+  color: var(--text-strong);
+}
+
+.upcoming-type {
+  color: var(--text-subtle);
+  font-size: 0.8rem;
+}
