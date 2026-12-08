@@ -3,7 +3,7 @@
 A web app to organize a job search: save positions you're interested in, track every
 application from wishlist to offer, schedule interviews, and see your progress on a dashboard.
 
-**Live demo:** _coming soon_
+**Live demo:** [sophie-job-tracker.vercel.app](https://sophie-job-tracker.vercel.app)
 
 ![Dashboard](docs/dashboard.png)
 
