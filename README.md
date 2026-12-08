@@ -54,6 +54,14 @@ application from wishlist to offer, schedule interviews, and see your progress o
    ```
    and open http://localhost:5173.
 
+## Demo account
+
+To show the app to someone without asking them to sign up:
+
+1. Sign up in the app with `demo@jobtracker.dev` and a password you're happy to share.
+2. In Supabase → **SQL Editor**, run [`supabase/demo-data.sql`](supabase/demo-data.sql).
+   It fills that account with sample applications and interviews. Running it again resets them.
+
 ## Project structure
 
 ```

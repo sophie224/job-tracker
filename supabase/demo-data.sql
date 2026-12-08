@@ -1,8 +1,3 @@
--- Fills the demo account with sample applications and interviews.
--- 1. Sign up in the app with the demo email first.
--- 2. Change the email below if you used a different one.
--- 3. Run this in Supabase → SQL Editor. Running it again replaces the demo data.
-
 do $$
 declare
   demo_user uuid;
