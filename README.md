@@ -3,12 +3,15 @@
 A web app to organize a job search: save positions you're interested in, track every
 application from wishlist to offer, schedule interviews, and see your progress on a dashboard.
 
-**Live demo:** _add your Vercel link here_
+**Live demo:** _coming soon_
 
-<!-- Screenshots: add images to docs/ and link them here, e.g.
 ![Dashboard](docs/dashboard.png)
-![Board](docs/board.png)
--->
+
+| Applications | Application details |
+| --- | --- |
+| ![Applications list](docs/applications.png) | ![Application details](docs/application.png) |
+
+![Kanban board](docs/board.png)
 
 ## Features
 
