@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
+import { useTheme } from '../hooks/useTheme'
 import Icon from './Icon'
 import Logo from './Logo'
 
@@ -18,6 +19,7 @@ function linkClass({ isActive }) {
 
 export default function Navbar() {
   const { user, signOut } = useAuth()
+  const { theme, toggleTheme } = useTheme()
   const navigate = useNavigate()
   const [loggingOut, setLoggingOut] = useState(false)
   const [error, setError] = useState(null)
@@ -52,6 +54,14 @@ export default function Navbar() {
 
       <div className="flex items-center gap-3 lg:mt-auto lg:flex-col lg:items-stretch lg:gap-2 lg:border-t lg:border-white/10 lg:px-3 lg:pt-4">
         {user && <span className="hidden truncate text-xs text-nav-ink sm:block">{user.email}</span>}
+        <button
+          onClick={toggleTheme}
+          className="flex cursor-pointer items-center justify-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-nav-ink transition-colors hover:bg-white/10 hover:text-white"
+          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+        >
+          <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
+          <span className="hidden lg:inline">{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
+        </button>
         <button
           onClick={handleLogout}
           disabled={loggingOut}

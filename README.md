@@ -23,7 +23,7 @@ application from wishlist to offer, schedule interviews, and see your progress o
 - **Dashboard:** totals, response rate, applications per week, applications by status, next interview
 - **CV upload:** attach a PDF or Word CV to each application, stored privately
 - **Security:** Row Level Security on every table and on file storage, so users only ever see their own data
-- **Dark mode** (follows your system setting) and a responsive layout for phones
+- **Light and dark mode** with a toggle in the sidebar (light by default, remembered per browser) and a responsive layout for phones
 
 ## Tech stack
 
