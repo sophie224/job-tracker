@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { interviewTypeLabel } from '../utils/interviewTypes'
 import { formatDateTime } from '../utils/dateTime'
 import ConfirmDeleteButton from './ConfirmDeleteButton'
+import Icon from './Icon'
 import InterviewForm from './InterviewForm'
 
 export default function InterviewItem({ interview, isPast, onUpdate, onDelete }) {
@@ -45,9 +46,20 @@ export default function InterviewItem({ interview, isPast, onUpdate, onDelete })
         )}
       </div>
 
-      <div className="flex flex-wrap gap-2 [&_.btn-danger]:py-1 [&_.btn-secondary]:py-1">
-        <button className="btn-secondary" onClick={() => setEditing(true)}>Edit</button>
-        <ConfirmDeleteButton onConfirm={() => onDelete(interview.id)} />
+      <div className="-ml-2.5 flex flex-wrap gap-1">
+        <button className="btn-ghost" onClick={() => setEditing(true)}>
+          <Icon name="pencil" />
+          Edit
+        </button>
+        <ConfirmDeleteButton
+          size="sm"
+          onConfirm={() => onDelete(interview.id)}
+          title="Delete this interview?"
+          description={`The ${interviewTypeLabel(interview.type).toLowerCase()} interview on ${formatDateTime(
+            interview.scheduled_at,
+          )} will be deleted. You can't undo this.`}
+          confirmLabel="Delete interview"
+        />
       </div>
     </li>
   )

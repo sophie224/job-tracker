@@ -5,8 +5,9 @@ import ApplicationInfo from '../components/ApplicationInfo'
 import ApplicationForm from '../components/ApplicationForm'
 import ConfirmDeleteButton from '../components/ConfirmDeleteButton'
 import CvSection from '../components/CvSection'
+import Icon from '../components/Icon'
 import InterviewList from '../components/InterviewList'
-import StatusBadge from '../components/StatusBadge'
+import Modal from '../components/Modal'
 import StatusSelect from '../components/StatusSelect'
 import PageMessage from '../components/PageMessage'
 import { statusStyle } from '../utils/statusStyles'
@@ -29,8 +30,12 @@ export default function ApplicationDetail() {
   const [editing, setEditing] = useState(false)
 
   const backLink = (
-    <Link to="/applications" className="text-sm font-medium text-muted hover:text-ink">
-      ← All applications
+    <Link
+      to="/applications"
+      className="inline-flex items-center gap-1 self-start rounded-lg py-1 pr-2 text-sm font-medium text-muted hover:text-ink"
+    >
+      <Icon name="back" />
+      All applications
     </Link>
   )
 
@@ -50,7 +55,7 @@ export default function ApplicationDetail() {
 
   if (!application) {
     return (
-      <PageMessage title="Application not found">
+      <PageMessage title="Application not found" icon="briefcase">
         <p>It may have been deleted, or the link is wrong.</p>
         {backLink}
       </PageMessage>
@@ -69,59 +74,64 @@ export default function ApplicationDetail() {
     return result
   }
 
+  const interviewCount = application.interviews.length
+
   return (
-    <section className="flex flex-col gap-5">
+    <section className="flex flex-col gap-6">
       {backLink}
 
-      <header
-        className={`panel relative flex flex-wrap items-start justify-between gap-4 overflow-hidden border-t-4 p-5 sm:p-6 ${statusStyle(application.status).border}`}
-      >
-        <div className="min-w-0">
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{application.position}</h1>
-          <p className="mt-1 text-lg font-medium text-ink-soft">{application.company}</p>
+      <header className="panel relative overflow-hidden p-6 sm:p-8">
+        <span className={`absolute inset-x-0 top-0 h-1.5 ${statusStyle(application.status).dot}`} aria-hidden="true" />
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0">
+            <p className="text-base font-medium text-ink-soft">{application.company}</p>
+            <h1 className="mt-1 text-3xl leading-tight font-bold tracking-tight text-balance sm:text-4xl">
+              {application.position}
+            </h1>
+          </div>
+          <StatusSelect value={application.status} onChange={(status) => updateApplication({ status })} />
         </div>
-        {editing ? (
-          <StatusBadge status={application.status} />
-        ) : (
-          <StatusSelect
-            value={application.status}
-            onChange={(status) => updateApplication({ status })}
+
+        <div className="mt-6 flex flex-wrap gap-2 border-t border-line pt-5">
+          <button className="btn-secondary" onClick={() => setEditing(true)}>
+            <Icon name="pencil" />
+            Edit details
+          </button>
+          <ConfirmDeleteButton
+            onConfirm={handleDelete}
+            title="Delete this application?"
+            description={`${application.position} at ${application.company}${
+              interviewCount > 0
+                ? ` and its ${interviewCount} ${interviewCount === 1 ? 'interview' : 'interviews'}`
+                : ''
+            } will be deleted for good. You can't undo this.`}
+            confirmLabel="Delete application"
           />
-        )}
+        </div>
       </header>
 
-      {editing ? (
-        <div className="panel p-5 sm:p-6">
-          <ApplicationForm
-            initialValues={application}
-            onSubmit={handleSave}
-            onCancel={() => setEditing(false)}
-            submitLabel="Save changes"
-          />
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start">
+        <div className="flex flex-col gap-6">
+          <ApplicationInfo application={application} />
+          <CvSection application={application} updateApplication={updateApplication} />
         </div>
-      ) : (
-        <>
-          <div className="flex flex-wrap gap-2">
-            <button className="btn-primary" onClick={() => setEditing(true)}>
-              Edit
-            </button>
-            <ConfirmDeleteButton onConfirm={handleDelete} />
-          </div>
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start">
-            <div className="flex flex-col gap-5">
-              <ApplicationInfo application={application} />
-              <CvSection application={application} updateApplication={updateApplication} />
-            </div>
-            <InterviewList
-              interviews={application.interviews}
-              onAdd={addInterview}
-              onUpdate={updateInterview}
-              onDelete={deleteInterview}
-              startAdding={location.state?.addInterview === true}
-            />
-          </div>
-        </>
-      )}
+        <InterviewList
+          interviews={application.interviews}
+          onAdd={addInterview}
+          onUpdate={updateInterview}
+          onDelete={deleteInterview}
+          startAdding={location.state?.addInterview === true}
+        />
+      </div>
+
+      <Modal open={editing} onClose={() => setEditing(false)} title="Edit application">
+        <ApplicationForm
+          initialValues={application}
+          onSubmit={handleSave}
+          onCancel={() => setEditing(false)}
+          submitLabel="Save changes"
+        />
+      </Modal>
     </section>
   )
 }

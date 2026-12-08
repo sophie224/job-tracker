@@ -41,7 +41,7 @@ export default function Board() {
 
   if (applications.length === 0) {
     return (
-      <PageMessage title="Your board is empty">
+      <PageMessage title="Your board is empty" icon="board">
         <p>Add an application and it shows up here in its status column.</p>
         <Link to="/applications" className="btn-primary">Add your first application</Link>
       </PageMessage>

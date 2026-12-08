@@ -1,16 +1,17 @@
 import { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
+import Icon from './Icon'
 import Logo from './Logo'
 
 const LINKS = [
-  { to: '/', label: 'Dashboard', end: true },
-  { to: '/applications', label: 'Applications' },
-  { to: '/board', label: 'Board' },
+  { to: '/', label: 'Dashboard', icon: 'dashboard', end: true },
+  { to: '/applications', label: 'Applications', icon: 'list' },
+  { to: '/board', label: 'Board', icon: 'board' },
 ]
 
 function linkClass({ isActive }) {
-  return `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+  return `flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
     isActive ? 'bg-white/10 text-white' : 'text-nav-ink hover:bg-white/5 hover:text-white'
   }`
 }
@@ -43,6 +44,7 @@ export default function Navbar() {
       <div className="order-last flex w-full gap-1 lg:order-none lg:flex-col">
         {LINKS.map((link) => (
           <NavLink key={link.to} to={link.to} end={link.end} className={linkClass}>
+            <Icon name={link.icon} className="size-4 opacity-80" />
             {link.label}
           </NavLink>
         ))}
@@ -53,8 +55,9 @@ export default function Navbar() {
         <button
           onClick={handleLogout}
           disabled={loggingOut}
-          className="cursor-pointer rounded-lg border border-white/15 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-white/10 disabled:opacity-60"
+          className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-white/15 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-white/10 disabled:opacity-60"
         >
+          <Icon name="logout" />
           {loggingOut ? 'Logging out...' : 'Log out'}
         </button>
         {error && <span className="text-xs text-rejected">{error}</span>}

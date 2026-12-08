@@ -1,17 +1,21 @@
 import { STATUS_OPTIONS } from '../utils/statuses'
 import { SORT_OPTIONS } from '../utils/filterApplications'
+import Icon from './Icon'
 
 export default function ApplicationFilters({ filters, onChange }) {
   return (
     <div className="flex flex-col gap-2 sm:flex-row">
-      <input
-        type="search"
-        className="input sm:flex-1"
-        placeholder="Search company or position..."
-        value={filters.search}
-        onChange={(e) => onChange('search', e.target.value)}
-        aria-label="Search applications"
-      />
+      <label className="relative sm:flex-1">
+        <Icon name="search" className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-faint" />
+        <input
+          type="search"
+          className="input pl-9!"
+          placeholder="Search company or position..."
+          value={filters.search}
+          onChange={(e) => onChange('search', e.target.value)}
+          aria-label="Search applications"
+        />
+      </label>
 
       <select
         className="input sm:w-44"

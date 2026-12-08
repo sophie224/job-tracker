@@ -6,6 +6,8 @@ import ApplicationCard from '../components/ApplicationCard'
 import ApplicationFilters from '../components/ApplicationFilters'
 import UpcomingInterviews from '../components/UpcomingInterviews'
 import ApplicationForm from '../components/ApplicationForm'
+import Icon from '../components/Icon'
+import Modal from '../components/Modal'
 import PageHeader from '../components/PageHeader'
 import PageMessage from '../components/PageMessage'
 
@@ -39,20 +41,19 @@ export default function ApplicationsList() {
 
     if (applications.length === 0) {
       return (
-        <PageMessage title="No applications yet">
+        <PageMessage title="No applications yet" icon="briefcase">
           <p>Save a job you like, or one you already applied to, and track it from here.</p>
-          {!showForm && (
-            <button className="btn-primary" onClick={() => setShowForm(true)}>
-              Add your first application
-            </button>
-          )}
+          <button className="btn-primary" onClick={() => setShowForm(true)}>
+            <Icon name="plus" />
+            Add your first application
+          </button>
         </PageMessage>
       )
     }
 
     if (visibleApplications.length === 0) {
       return (
-        <PageMessage>
+        <PageMessage icon="search">
           <p>No applications match your search.</p>
           <button className="btn-secondary" onClick={clearFilters}>Clear filters</button>
         </PageMessage>
@@ -81,23 +82,24 @@ export default function ApplicationsList() {
   return (
     <section>
       <PageHeader title="Applications" count={count}>
-        {!showForm && (
-          <button className="btn-primary" onClick={() => setShowForm(true)}>
-            + Add application
-          </button>
-        )}
+        <button className="btn-primary" onClick={() => setShowForm(true)}>
+          <Icon name="plus" />
+          Add application
+        </button>
       </PageHeader>
 
-      {showForm && (
-        <div className="panel mb-6 p-5 sm:p-6">
-          <h2 className="mb-4 text-xl font-semibold">New application</h2>
-          <ApplicationForm
-            onSubmit={handleAdd}
-            onCancel={() => setShowForm(false)}
-            submitLabel="Add application"
-          />
-        </div>
-      )}
+      <Modal
+        open={showForm}
+        onClose={() => setShowForm(false)}
+        title="New application"
+        description="Only company and position are required. You can fill in the rest later."
+      >
+        <ApplicationForm
+          onSubmit={handleAdd}
+          onCancel={() => setShowForm(false)}
+          submitLabel="Add application"
+        />
+      </Modal>
 
       {!loading && !error && applications.length > 0 && (
         <div className="mb-5 flex flex-col gap-4">

@@ -5,6 +5,7 @@ import StatCard from '../components/StatCard'
 import WeeklyChart from '../components/WeeklyChart'
 import StatusPipeline from '../components/StatusPipeline'
 import NextInterview from '../components/NextInterview'
+import Icon from '../components/Icon'
 import PageHeader from '../components/PageHeader'
 import PageMessage from '../components/PageMessage'
 
@@ -24,7 +25,7 @@ export default function Dashboard() {
 
   if (applications.length === 0) {
     return (
-      <PageMessage title="Welcome to Job Tracker">
+      <PageMessage title="Welcome to Job Tracker" icon="briefcase">
         <p>Your stats will show up here once you add applications.</p>
         <Link to="/applications" className="btn-primary">Add your first application</Link>
       </PageMessage>
@@ -41,7 +42,10 @@ export default function Dashboard() {
           stats.offers === 1 ? 'offer' : 'offers'
         }.`}
       >
-        <Link to="/applications" className="btn-primary">+ Add application</Link>
+        <Link to="/applications" className="btn-primary">
+          <Icon name="list" />
+          View applications
+        </Link>
       </PageHeader>
 
       <StatusPipeline data={countByStatus(applications)} />

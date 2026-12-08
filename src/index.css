@@ -20,6 +20,7 @@
   --c-nav-ink: #c9d0de;
   --c-danger: #c03545;
   --c-danger-soft: #fbe9eb;
+  --c-danger-ink: #ffffff;
 
   --c-wishlist: #8a94a6;
   --c-applied: #3b6fe0;
@@ -52,6 +53,7 @@
     --c-nav-ink: #9aa4b8;
     --c-danger: #f07a87;
     --c-danger-soft: #3a1c24;
+    --c-danger-ink: #1a0b0f;
 
     --c-wishlist: #8f9ab0;
     --c-applied: #6d97f5;
@@ -86,6 +88,7 @@
   --color-nav-ink: var(--c-nav-ink);
   --color-danger: var(--c-danger);
   --color-danger-soft: var(--c-danger-soft);
+  --color-danger-ink: var(--c-danger-ink);
 
   --color-wishlist: var(--c-wishlist);
   --color-applied: var(--c-applied);
@@ -120,15 +123,27 @@
 }
 
 @utility btn-primary {
-  @apply btn bg-ink text-canvas hover:enabled:bg-ink-soft;
+  @apply btn bg-ink text-canvas hover:not-disabled:bg-ink-soft;
 }
 
 @utility btn-secondary {
-  @apply btn border border-line-strong bg-surface text-ink hover:enabled:bg-sunken;
+  @apply btn border border-line-strong bg-surface text-ink hover:not-disabled:bg-sunken;
 }
 
 @utility btn-danger {
-  @apply btn border border-danger/40 bg-surface text-danger hover:enabled:bg-danger-soft;
+  @apply btn border border-danger/40 bg-surface text-danger hover:not-disabled:bg-danger-soft;
+}
+
+@utility btn-danger-solid {
+  @apply btn bg-danger text-danger-ink hover:not-disabled:brightness-110;
+}
+
+@utility btn-ghost {
+  @apply btn px-2.5 py-1.5 text-muted hover:not-disabled:bg-sunken hover:not-disabled:text-ink;
+}
+
+@utility btn-ghost-danger {
+  @apply btn px-2.5 py-1.5 text-muted hover:not-disabled:bg-danger-soft hover:not-disabled:text-danger;
 }
 
 @utility field {
@@ -155,5 +170,12 @@
 @keyframes grow {
   from {
     transform: scaleX(0);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
   }
 }

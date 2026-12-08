@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import InterviewForm from './InterviewForm'
 import InterviewItem from './InterviewItem'
+import Icon from './Icon'
 
 export default function InterviewList({ interviews, onAdd, onUpdate, onDelete, startAdding = false }) {
   const [adding, setAdding] = useState(startAdding)
@@ -20,8 +21,9 @@ export default function InterviewList({ interviews, onAdd, onUpdate, onDelete, s
           <span className="font-sans text-sm text-faint tabular-nums">{interviews.length}</span>
         </h2>
         {!adding && (
-          <button className="btn-primary" onClick={() => setAdding(true)}>
-            + Add interview
+          <button className="btn-secondary" onClick={() => setAdding(true)}>
+            <Icon name="plus" />
+            Add interview
           </button>
         )}
       </header>
@@ -33,7 +35,10 @@ export default function InterviewList({ interviews, onAdd, onUpdate, onDelete, s
       )}
 
       {interviews.length === 0 && !adding ? (
-        <p className="text-sm text-faint">No interviews yet.</p>
+        <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-line-strong bg-sunken px-4 py-8 text-center">
+          <Icon name="calendar" className="size-6 text-faint" />
+          <p className="text-sm text-muted">No interviews yet. Add one when a company gets back to you.</p>
+        </div>
       ) : (
         <ol className="relative flex flex-col gap-3 border-l-2 border-line pl-5">
           {interviews.map((interview) => (
