@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabaseClient'
 import { AuthContext } from '../hooks/useAuth'
+import { DEMO_EMAIL, DEMO_PASSWORD } from '../utils/demo'
 
 export default function AuthProvider({ children }) {
   const [session, setSession] = useState(null)
@@ -32,6 +33,10 @@ export default function AuthProvider({ children }) {
     return { data, error }
   }
 
+  async function signInAsDemo() {
+    return signIn(DEMO_EMAIL, DEMO_PASSWORD)
+  }
+
   async function signOut() {
     const { error } = await supabase.auth.signOut()
     return { error }
@@ -43,6 +48,7 @@ export default function AuthProvider({ children }) {
     loading,
     signUp,
     signIn,
+    signInAsDemo,
     signOut,
   }
 
