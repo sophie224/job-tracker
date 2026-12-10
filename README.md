@@ -26,6 +26,7 @@ application from wishlist to offer, schedule interviews, and see your progress o
 - **Dashboard:** totals, response rate, applications per week, applications by status, next interview
 - **CV upload:** attach a PDF or Word CV to each application, stored privately
 - **Security:** Row Level Security on every table and on file storage, so users only ever see their own data
+- **Demo account:** one click on the login page opens a sample account for visitors, reset nightly
 - **Light and dark mode** with a toggle in the sidebar (light by default, remembered per browser) and a responsive layout for phones
 
 ## Tech stack
@@ -56,11 +57,19 @@ application from wishlist to offer, schedule interviews, and see your progress o
 
 ## Demo account
 
-To show the app to someone without asking them to sign up:
+Anyone can try the app without signing up: the login page has an **Explore the demo** button
+that logs in to `demo@jobtracker.dev` (password `try-the-demo-2026`). That account is filled with
+sample applications in every status, past and upcoming interviews, and a few weeks of activity,
+and a banner tells visitors that changes reset every night.
 
-1. Sign up in the app with `demo@jobtracker.dev` and a password you're happy to share.
-2. In Supabase → **SQL Editor**, run [`supabase/demo-data.sql`](supabase/demo-data.sql).
-   It fills that account with sample applications and interviews. Running it again resets them.
+To set it up in a Supabase project, run [`supabase/demo-data.sql`](supabase/demo-data.sql) in
+Supabase → **SQL Editor**. It creates `private.reset_demo_data()`, which creates the demo user if it
+doesn't exist yet (already confirmed, so no email is sent), sets the demo password, deletes the demo
+account's applications and interviews and inserts fresh sample data. The script runs it once and
+schedules it with `pg_cron` every night at 03:00 UTC. Visitors can't call it, because the `private`
+schema isn't exposed to the API.
+
+To reset the demo by hand, run `select private.reset_demo_data();` in the SQL Editor.
 
 ## Project structure
 

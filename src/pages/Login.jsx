@@ -5,7 +5,7 @@ import AuthLayout from '../components/AuthLayout'
 import PageMessage from '../components/PageMessage'
 
 export default function Login() {
-  const { user, loading, signIn } = useAuth()
+  const { user, loading, signIn, signInAsDemo } = useAuth()
   const location = useLocation()
 
   const [email, setEmail] = useState('')
@@ -32,6 +32,18 @@ export default function Login() {
 
     if (error) {
       setError(error.message)
+    }
+    setSubmitting(false)
+  }
+
+  async function handleDemo() {
+    setSubmitting(true)
+    setError(null)
+
+    const { error } = await signInAsDemo()
+
+    if (error) {
+      setError(`The demo account isn't available right now (${error.message}).`)
     }
     setSubmitting(false)
   }
@@ -68,6 +80,19 @@ export default function Login() {
         <button type="submit" className="btn-primary mt-2 py-2.5" disabled={submitting}>
           {submitting ? 'Logging in...' : 'Log in'}
         </button>
+
+        <div className="flex items-center gap-3 text-xs text-faint" aria-hidden="true">
+          <span className="h-px flex-1 bg-line" />
+          or
+          <span className="h-px flex-1 bg-line" />
+        </div>
+
+        <button type="button" className="btn-secondary py-2.5" onClick={handleDemo} disabled={submitting}>
+          Explore the demo
+        </button>
+        <p className="-mt-2 text-center text-xs text-muted">
+          Logs you in to a sample account with applications, interviews and stats. No sign-up needed.
+        </p>
 
         <p className="text-center text-sm text-muted">
           No account yet? <Link to="/signup" className="font-semibold text-accent hover:underline">Sign up</Link>
