@@ -62,15 +62,12 @@ that logs in to `demo@jobtracker.dev` (password `try-the-demo-2026`). That accou
 sample applications in every status, past and upcoming interviews, and a few weeks of activity,
 and a banner tells visitors that changes reset every night.
 
-To set it up in a Supabase project:
-
-1. Supabase → **Authentication → Users → Add user → Create new user**, with email
-   `demo@jobtracker.dev`, any password, and **Auto Confirm User** ticked.
-2. Supabase → **SQL Editor**, run [`supabase/demo-data.sql`](supabase/demo-data.sql).
-   It creates `private.reset_demo_data()`, which sets the demo password, deletes the demo
-   account's applications and interviews and inserts fresh sample data, runs it once, and
-   schedules it with `pg_cron` every night at 03:00 UTC. Visitors can't call it, because the
-   `private` schema isn't exposed to the API.
+To set it up in a Supabase project, run [`supabase/demo-data.sql`](supabase/demo-data.sql) in
+Supabase → **SQL Editor**. It creates `private.reset_demo_data()`, which creates the demo user if it
+doesn't exist yet (already confirmed, so no email is sent), sets the demo password, deletes the demo
+account's applications and interviews and inserts fresh sample data. The script runs it once and
+schedules it with `pg_cron` every night at 03:00 UTC. Visitors can't call it, because the `private`
+schema isn't exposed to the API.
 
 To reset the demo by hand, run `select private.reset_demo_data();` in the SQL Editor.
 
