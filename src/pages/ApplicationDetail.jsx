@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useApplication } from '../hooks/useApplication'
+import { useAuth } from '../hooks/useAuth'
 import ApplicationInfo from '../components/ApplicationInfo'
 import ApplicationForm from '../components/ApplicationForm'
 import ConfirmDeleteButton from '../components/ConfirmDeleteButton'
@@ -10,12 +11,14 @@ import InterviewList from '../components/InterviewList'
 import Modal from '../components/Modal'
 import StatusSelect from '../components/StatusSelect'
 import PageMessage from '../components/PageMessage'
+import { isDemoUser } from '../utils/demo'
 import { statusStyle } from '../utils/statusStyles'
 
 export default function ApplicationDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
   const location = useLocation()
+  const { user } = useAuth()
   const {
     application,
     loading,
@@ -113,7 +116,9 @@ export default function ApplicationDetail() {
       <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start">
         <div className="flex flex-col gap-6">
           <ApplicationInfo application={application} />
-          <CvSection application={application} updateApplication={updateApplication} />
+          {!isDemoUser(user) && (
+            <CvSection application={application} updateApplication={updateApplication} />
+          )}
         </div>
         <InterviewList
           interviews={application.interviews}

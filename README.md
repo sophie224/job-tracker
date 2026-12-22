@@ -15,7 +15,7 @@ application from wishlist to offer, schedule interviews, and see your progress o
 
 ## Features
 
-- **Accounts:** sign up, log in and log out with Supabase Auth; all pages except login are protected
+- **Accounts:** sign up, log in, log out and reset a forgotten password with Supabase Auth; the app's pages are protected
 - **Applications:** add, edit and delete applications (company, position, status, location,
   salary, link, applied date, notes) with form validation
 - **Search, filter and sort:** by company or position, by status, by date or name; filters live in the URL
@@ -69,6 +69,10 @@ account's applications and interviews and inserts fresh sample data. The script 
 schedules it with `pg_cron` every night at 03:00 UTC. Visitors can't call it, because the `private`
 schema isn't exposed to the API.
 
+CV upload is turned off for the demo account, because anyone can log in to it. The app hides the CV section,
+and the script marks the demo user with `demo: true` in its app metadata (which users can't edit) and adds
+storage policies that refuse uploads from it.
+
 To reset the demo by hand, run `select private.reset_demo_data();` in the SQL Editor.
 
 ## Project structure
@@ -88,5 +92,8 @@ supabase/         SQL for the database and storage
 
 The app is a static site, deployed on [Vercel](https://vercel.com/):
 add `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY` as environment variables in the Vercel project,
-then set Supabase → Authentication → URL Configuration → **Site URL** to the Vercel URL.
+then set Supabase → Authentication → URL Configuration → **Site URL** to the Vercel URL,
+and add `<your URL>/**` to **Redirect URLs** so password reset links can open `/reset-password`.
+Supabase's built-in email service only delivers to members of your Supabase organization, 2 emails an hour.
+To send password reset emails to real users, set up custom SMTP under Authentication → Emails.
 `vercel.json` sends every route to `index.html` so links like `/applications/12` work on refresh.

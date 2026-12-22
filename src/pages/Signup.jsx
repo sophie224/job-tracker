@@ -3,8 +3,7 @@ import { Link, Navigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import AuthLayout from '../components/AuthLayout'
 import PageMessage from '../components/PageMessage'
-
-const MIN_PASSWORD_LENGTH = 6
+import { passwordProblem } from '../utils/password'
 
 export default function Signup() {
   const { user, loading, signUp } = useAuth()
@@ -28,12 +27,9 @@ export default function Signup() {
     event.preventDefault()
     setError(null)
 
-    if (password.length < MIN_PASSWORD_LENGTH) {
-      setError(`Password must be at least ${MIN_PASSWORD_LENGTH} characters.`)
-      return
-    }
-    if (password !== confirmPassword) {
-      setError('Passwords do not match.')
+    const problem = passwordProblem(password, confirmPassword)
+    if (problem) {
+      setError(problem)
       return
     }
 

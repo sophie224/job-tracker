@@ -60,7 +60,8 @@ React + Supabase.
 - `interview_type` is an enum: phone_screen | technical | behavioral | onsite | final | other
 - Storage bucket `documents` (private, 5 MB, PDF/Word). Files live at
   `<user_id>/<application_id>/<timestamp>-<name>`; policies allow access only when
-  the first folder is `auth.uid()`
+  the first folder is `auth.uid()`, and the demo account (app metadata `demo: true`,
+  set in `supabase/demo-data.sql`) can't upload
 - Full SQL lives in `supabase/schema.sql` (and `supabase/storage.sql` for Phase 9)
 
 ## How to help me (I'm learning)

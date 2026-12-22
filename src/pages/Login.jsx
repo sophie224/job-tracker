@@ -75,6 +75,10 @@ export default function Login() {
           />
         </label>
 
+        <Link to="/forgot-password" className="-mt-1 self-end text-sm font-semibold text-accent hover:underline">
+          Forgot password?
+        </Link>
+
         {error && <p className="rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger">{error}</p>}
 
         <button type="submit" className="btn-primary mt-2 py-2.5" disabled={submitting}>
