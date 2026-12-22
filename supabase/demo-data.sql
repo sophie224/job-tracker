@@ -39,6 +39,7 @@ begin
   update auth.users
   set encrypted_password = crypt('try-the-demo-2026', gen_salt('bf')),
       email_confirmed_at = coalesce(email_confirmed_at, now()),
+      raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"demo": true}'::jsonb,
       updated_at = now()
   where id = demo_user;
 
@@ -102,6 +103,16 @@ end $$;
 revoke all on function private.reset_demo_data() from public, anon, authenticated;
 
 select private.reset_demo_data();
+
+drop policy if exists "Demo account can't upload documents" on storage.objects;
+create policy "Demo account can't upload documents"
+  on storage.objects as restrictive for insert to authenticated
+  with check (coalesce(auth.jwt() -> 'app_metadata' ->> 'demo', 'false') <> 'true');
+
+drop policy if exists "Demo account can't replace documents" on storage.objects;
+create policy "Demo account can't replace documents"
+  on storage.objects as restrictive for update to authenticated
+  using (coalesce(auth.jwt() -> 'app_metadata' ->> 'demo', 'false') <> 'true');
 
 select cron.unschedule(jobid) from cron.job where jobname = 'reset-demo-data';
 select cron.schedule('reset-demo-data', '0 3 * * *', 'select private.reset_demo_data()');

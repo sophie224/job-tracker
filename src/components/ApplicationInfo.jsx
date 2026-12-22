@@ -1,40 +1,46 @@
 import { formatDate } from '../utils/formatDate'
 
-function Fact({ label, children, wide = false }) {
+function Fact({ label, children }) {
   return (
-    <div className={wide ? 'sm:col-span-2' : ''}>
-      <dt className="text-xs font-medium text-muted">{label}</dt>
-      <dd className="mt-0.5 font-medium break-words text-ink">{children}</dd>
+    <div className="min-w-0">
+      <dt className="text-muted">{label}</dt>
+      <dd className="text-xl font-bold break-words">{children}</dd>
     </div>
   )
+}
+
+function siteName(url) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '')
+  } catch {
+    return url
+  }
 }
 
 export default function ApplicationInfo({ application }) {
   const { location, salary, job_url, applied_at, notes, created_at } = application
 
   return (
-    <div className="panel p-5 sm:p-6">
-      <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+    <div>
+      <dl className="grid gap-x-8 gap-y-5 grid-cols-2 xl:grid-cols-3">
         <Fact label="Location">{location || '—'}</Fact>
         <Fact label="Salary">{salary || '—'}</Fact>
         <Fact label="Applied on">{applied_at ? formatDate(applied_at) : '—'}</Fact>
         <Fact label="Added to tracker">{formatDate(created_at)}</Fact>
-        <Fact label="Job posting" wide>
+        <Fact label="Job posting">
           {job_url ? (
-            <a href={job_url} target="_blank" rel="noreferrer" className="text-accent hover:underline">
-              {job_url}
-            </a>
+            <a href={job_url} target="_blank" rel="noreferrer" className="text-link">{siteName(job_url)}</a>
           ) : (
             '—'
           )}
         </Fact>
       </dl>
 
-      <h2 className="mt-6 border-t border-line pt-5 text-base font-semibold">Notes</h2>
+      <h2 className="section-title mt-7 border-t border-line pt-7">Notes</h2>
       {notes ? (
-        <p className="mt-2 max-w-prose text-sm leading-relaxed whitespace-pre-wrap text-ink-soft">{notes}</p>
+        <p className="mt-2.5 max-w-prose break-words whitespace-pre-wrap">{notes}</p>
       ) : (
-        <p className="mt-2 text-sm text-faint">No notes yet.</p>
+        <p className="mt-2.5 text-muted">No notes yet. Use Edit to add some.</p>
       )}
     </div>
   )

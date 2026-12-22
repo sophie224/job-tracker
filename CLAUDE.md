@@ -11,8 +11,13 @@ React + Supabase.
 - React Router for pages
 - Tailwind CSS v4 (via `@tailwindcss/vite`) for all styling. No separate .css files
   per component; style with utility classes in JSX
-- Theme colors, fonts and a few shared utilities (`btn-primary`, `btn-secondary`,
-  `btn-danger`, `field`, `input`, `panel`) live in `src/index.css`
+- Theme colors and a few shared utilities (`shell`, `headline`, `section-title`,
+  `btn-primary`, `btn-secondary`, `btn-band`, `btn-ink`, `btn-lg`, `field`, `input`,
+  `notice-error`, `text-link`) live in `src/index.css`; the font files are in
+  `src/assets/fonts` and declared in `src/fonts.css`
+- Look: dark navy `Band` sections with light content below, one color per status on the
+  route line, paper-colored objects (calendar, CV), red only for actions. No gradients or glows
+- `/` is the public home page; the logged-in pages start at `/dashboard`
 - Status colors come from `src/utils/statusStyles.js` (write full class names there
   so Tailwind can find them)
 
@@ -60,7 +65,8 @@ React + Supabase.
 - `interview_type` is an enum: phone_screen | technical | behavioral | onsite | final | other
 - Storage bucket `documents` (private, 5 MB, PDF/Word). Files live at
   `<user_id>/<application_id>/<timestamp>-<name>`; policies allow access only when
-  the first folder is `auth.uid()`
+  the first folder is `auth.uid()`, and the demo account (app metadata `demo: true`,
+  set in `supabase/demo-data.sql`) can't upload
 - Full SQL lives in `supabase/schema.sql` (and `supabase/storage.sql` for Phase 9)
 
 ## How to help me (I'm learning)

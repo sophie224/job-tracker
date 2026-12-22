@@ -1,14 +1,9 @@
-export default function PageHeader({ title, count, description, children }) {
+export default function PageHeader({ title, description, children }) {
   return (
-    <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <h1 className="flex items-baseline gap-3 text-3xl font-bold tracking-tight sm:text-4xl">
-          {title}
-          {count != null && (
-            <span className="font-sans text-base font-semibold text-faint tabular-nums">{count}</span>
-          )}
-        </h1>
-        {description && <p className="mt-1 text-sm text-muted">{description}</p>}
+    <header className="flex flex-wrap items-center justify-between gap-5">
+      <div className="min-w-0">
+        <h1 className="headline text-[clamp(2.6rem,5.6vw,4.75rem)] break-words">{title}</h1>
+        {description && <p className="mt-2 text-lg text-band-muted">{description}</p>}
       </div>
       {children}
     </header>

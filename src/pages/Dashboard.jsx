@@ -1,16 +1,20 @@
 import { Link } from 'react-router-dom'
 import { useApplications } from '../hooks/useApplications'
+import { useUpcomingInterviews } from '../hooks/useInterviews'
 import { computeStats, countByStatus, countByWeek } from '../utils/dashboardStats'
-import StatCard from '../components/StatCard'
-import WeeklyChart from '../components/WeeklyChart'
-import StatusPipeline from '../components/StatusPipeline'
+import Band from '../components/Band'
+import JourneyMap from '../components/JourneyMap'
 import NextInterview from '../components/NextInterview'
-import Icon from '../components/Icon'
-import PageHeader from '../components/PageHeader'
 import PageMessage from '../components/PageMessage'
+import StatCard from '../components/StatCard'
+import UpcomingInterviews from '../components/UpcomingInterviews'
+import WeeklyChart from '../components/WeeklyChart'
+
+const ADD_FORM = { add: true }
 
 export default function Dashboard() {
   const { applications, loading, error, refetch } = useApplications()
+  const upcoming = useUpcomingInterviews(5)
 
   if (loading) return <PageMessage>Loading dashboard...</PageMessage>
 
@@ -25,46 +29,57 @@ export default function Dashboard() {
 
   if (applications.length === 0) {
     return (
-      <PageMessage title="Welcome to Job Tracker" icon="briefcase">
+      <PageMessage title="Welcome to Job Tracker">
         <p>Your stats will show up here once you add applications.</p>
-        <Link to="/applications" className="btn-primary">Add your first application</Link>
+        <Link to="/applications" state={ADD_FORM} className="btn-primary btn-lg">Add your first application</Link>
       </PageMessage>
     )
   }
 
   const stats = computeStats(applications)
+  const counts = countByStatus(applications)
 
   return (
-    <section className="flex flex-col gap-5">
-      <PageHeader
-        title="Dashboard"
-        description={`${stats.applied} sent, ${stats.interviewing} interviewing, ${stats.offers} ${
-          stats.offers === 1 ? 'offer' : 'offers'
-        }.`}
-      >
-        <Link to="/applications" className="btn-primary">
-          <Icon name="list" />
-          View applications
-        </Link>
-      </PageHeader>
+    <>
+      <Band className="overflow-hidden">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
+          <div>
+            <h1 className="headline text-[clamp(2.75rem,6.4vw,5.5rem)]">
+              <span className="block">{stats.applied} sent.</span>
+              <span className="block text-coral">{stats.interviewing} interviewing.</span>
+              <span className="block">{stats.offers} {stats.offers === 1 ? 'offer' : 'offers'}.</span>
+            </h1>
+            <Link to="/applications" state={ADD_FORM} className="btn-primary btn-lg mt-7">Add application</Link>
+          </div>
+          <NextInterview interview={upcoming.interviews[0]} loading={upcoming.loading} error={upcoming.error} />
+        </div>
 
-      <StatusPipeline data={countByStatus(applications)} />
+        <div className="mt-8 lg:-mt-2">
+          <JourneyMap
+            stops={counts.slice(0, 4)}
+            branch={counts[4]}
+            label={counts.map((row) => `${row.label}: ${row.count}`).join(', ')}
+          />
+        </div>
+      </Band>
 
-      <div className="panel grid grid-cols-2 divide-line sm:grid-cols-4 sm:divide-x">
-        <StatCard label="Total" value={stats.total} hint="including wishlist" />
-        <StatCard label="Applied" value={stats.applied} hint="sent to companies" />
-        <StatCard label="Interviewing" value={stats.interviewing} />
-        <StatCard
-          label="Response rate"
-          value={stats.responseRate === null ? '—' : `${stats.responseRate}%`}
-          hint="interview, offer or rejection"
-        />
-      </div>
+      <section className="bg-band-soft text-band-ink">
+        <dl className="shell grid grid-cols-2 gap-6 py-7 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-band-line">
+          <StatCard label="Total" value={stats.total} hint="including wishlist" />
+          <StatCard label="Applied" value={stats.applied} hint="sent to companies" />
+          <StatCard label="Interviewing" value={stats.interviewing} hint="right now" />
+          <StatCard
+            label="Response rate"
+            value={stats.responseRate === null ? '—' : `${stats.responseRate}%`}
+            hint="interview, offer or rejection"
+          />
+        </dl>
+      </section>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start">
+      <div className="shell grid gap-12 py-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-18 lg:py-14">
         <WeeklyChart data={countByWeek(applications)} />
-        <NextInterview />
+        <UpcomingInterviews {...upcoming} />
       </div>
-    </section>
+    </>
   )
 }

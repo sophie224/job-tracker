@@ -3,8 +3,9 @@ import { Link, Navigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import AuthLayout from '../components/AuthLayout'
 import PageMessage from '../components/PageMessage'
+import { passwordProblem } from '../utils/password'
 
-const MIN_PASSWORD_LENGTH = 6
+const HEADLINE = ['Start with', 'one job', 'you like.']
 
 export default function Signup() {
   const { user, loading, signUp } = useAuth()
@@ -21,19 +22,16 @@ export default function Signup() {
   }
 
   if (user) {
-    return <Navigate to="/" replace />
+    return <Navigate to="/dashboard" replace />
   }
 
   async function handleSubmit(event) {
     event.preventDefault()
     setError(null)
 
-    if (password.length < MIN_PASSWORD_LENGTH) {
-      setError(`Password must be at least ${MIN_PASSWORD_LENGTH} characters.`)
-      return
-    }
-    if (password !== confirmPassword) {
-      setError('Passwords do not match.')
+    const problem = passwordProblem(password, confirmPassword)
+    if (problem) {
+      setError(problem)
       return
     }
 
@@ -53,20 +51,20 @@ export default function Signup() {
 
   if (checkEmail) {
     return (
-      <AuthLayout title="Check your email">
+      <AuthLayout title="Check your email" headline={HEADLINE} scene="job">
         <div className="flex flex-col gap-4 text-ink-soft">
           <p>
             We sent a confirmation link to <strong>{email}</strong>. Click it, then
             come back and log in.
           </p>
-          <Link to="/login" className="font-semibold text-accent hover:underline">Go to login</Link>
+          <Link to="/login" className="text-link">Go to login</Link>
         </div>
       </AuthLayout>
     )
   }
 
   return (
-    <AuthLayout title="Create your account">
+    <AuthLayout title="Create your account" headline={HEADLINE} scene="job">
       <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
         <label className="field">
           Email
@@ -104,14 +102,14 @@ export default function Signup() {
           />
         </label>
 
-        {error && <p className="rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger">{error}</p>}
+        {error && <p className="notice-error" role="alert">{error}</p>}
 
-        <button type="submit" className="btn-primary mt-2 py-2.5" disabled={submitting}>
+        <button type="submit" className="btn-primary btn-lg mt-1" disabled={submitting}>
           {submitting ? 'Creating account...' : 'Sign up'}
         </button>
 
-        <p className="text-center text-sm text-muted">
-          Already have an account? <Link to="/login" className="font-semibold text-accent hover:underline">Log in</Link>
+        <p className="text-center text-ink">
+          Already have an account? <Link to="/login" className="text-link">Log in</Link>
         </p>
       </form>
     </AuthLayout>

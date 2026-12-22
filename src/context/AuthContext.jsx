@@ -37,6 +37,18 @@ export default function AuthProvider({ children }) {
     return signIn(DEMO_EMAIL, DEMO_PASSWORD)
   }
 
+  async function requestPasswordReset(email) {
+    const { data, error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    })
+    return { data, error }
+  }
+
+  async function updatePassword(password) {
+    const { data, error } = await supabase.auth.updateUser({ password })
+    return { data, error }
+  }
+
   async function signOut() {
     const { error } = await supabase.auth.signOut()
     return { error }
@@ -49,6 +61,8 @@ export default function AuthProvider({ children }) {
     signUp,
     signIn,
     signInAsDemo,
+    requestPasswordReset,
+    updatePassword,
     signOut,
   }
 

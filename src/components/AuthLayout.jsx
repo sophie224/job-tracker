@@ -1,43 +1,27 @@
-import Logo from './Logo'
+import AuthScene from './AuthScene'
+import PublicHeader from './PublicHeader'
 
-const STAGES = [
-  { label: 'Wishlist', color: 'bg-wishlist', width: 'w-full' },
-  { label: 'Applied', color: 'bg-applied', width: 'w-4/5' },
-  { label: 'Interview', color: 'bg-interview', width: 'w-1/2' },
-  { label: 'Offer', color: 'bg-offer', width: 'w-1/5' },
-]
+export default function AuthLayout({ title, headline, scene, children }) {
+  const [first, second, third] = headline
 
-export default function AuthLayout({ title, children }) {
   return (
-    <div className="grid min-h-screen lg:grid-cols-2">
-      <aside className="hidden flex-col justify-between bg-nav p-12 text-white lg:flex">
-        <Logo />
-        <div className="max-w-sm">
-          <p className="font-display text-4xl leading-tight font-bold">
-            Every application, from first look to offer.
-          </p>
-          <ul className="mt-10 flex flex-col gap-3" aria-hidden="true">
-            {STAGES.map((stage, index) => (
-              <li key={stage.label} className="flex items-center gap-4">
-                <span className="w-20 text-sm text-nav-ink">{stage.label}</span>
-                <span className="h-2.5 flex-1">
-                  <span
-                    className={`block h-full origin-left animate-[grow_700ms_ease-out_both] rounded-full ${stage.color} ${stage.width}`}
-                    style={{ animationDelay: `${index * 120}ms` }}
-                  />
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <p className="text-sm text-nav-ink">Track jobs, interviews and CVs in one place.</p>
-      </aside>
+    <div className="flex min-h-screen flex-col bg-band">
+      <PublicHeader />
+      <main className="flex flex-1 items-center overflow-hidden">
+        <div className="shell flex flex-col gap-9 py-9 lg:flex-row lg:items-center lg:gap-11 lg:py-14">
+          <div className="min-w-0 flex-1">
+            <p className="headline text-[clamp(2.75rem,6.4vw,5.6rem)] text-band-ink">
+              <span className="block">{first}</span>
+              <span className="block text-coral">{second}</span>
+              <span className="block">{third}</span>
+            </p>
+            <AuthScene name={scene} />
+          </div>
 
-      <main className="flex items-center justify-center px-4 py-12 sm:px-8">
-        <div className="w-full max-w-sm">
-          <Logo className="mb-10 lg:hidden" />
-          <h1 className="mb-6 text-3xl font-bold tracking-tight">{title}</h1>
-          {children}
+          <div className="relative w-full rounded-xl bg-canvas p-6 sm:p-9 lg:max-w-115">
+            <h1 className="mb-5 text-4xl leading-none font-extrabold tracking-tight">{title}</h1>
+            {children}
+          </div>
         </div>
       </main>
     </div>
