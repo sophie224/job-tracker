@@ -35,12 +35,22 @@ export default function StageProgress({ status, interviewed }) {
       {stages.slice(0, -1).map((stage, index) => {
         if (index > current) return null
         const length = index === current ? step / 2 : step
-        return <path key={stage} d={`M${x(index)} 48h${length}`} className={statusStyle(stage).stroke} strokeWidth="8" />
+        return (
+          <path
+            key={stage}
+            d={`M${x(index)} 48h${length}`}
+            pathLength="1"
+            strokeDasharray="1"
+            strokeWidth="8"
+            className={`animate-draw ${statusStyle(stage).stroke}`}
+            style={{ animationDelay: `${index * 300 + 200}ms` }}
+          />
+        )
       })}
       {stages.map((stage, index) => (
         <g key={stage}>
           {index <= current ? (
-            <JourneyNode x={x(index)} y={48} radius={index === current ? 36 : 28} status={stage} glyph={GLYPHS[stage]} />
+            <JourneyNode x={x(index)} y={48} radius={index === current ? 36 : 28} status={stage} glyph={GLYPHS[stage]} delay={index * 300} />
           ) : (
             <circle cx={x(index)} cy="48" r="33" className="fill-band stroke-band-line" strokeWidth="9" />
           )}

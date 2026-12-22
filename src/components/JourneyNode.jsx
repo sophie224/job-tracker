@@ -9,23 +9,25 @@ const GLYPHS = {
   stop: 'M-10 -10L10 10M10 -10L-10 10',
 }
 
-export default function JourneyNode({ x = 0, y = 0, radius = 36, status, glyph, count }) {
+export default function JourneyNode({ x = 0, y = 0, radius = 36, status, glyph, count, delay = 0 }) {
   return (
     <g transform={`translate(${x} ${y})`}>
-      <circle r={radius + 9} className="fill-band-line" />
-      <circle r={radius} className={statusStyle(status).fill} />
-      {count != null ? (
-        <text y="15" textAnchor="middle" fontSize="44" fontWeight="800" className="fill-band">{count}</text>
-      ) : (
-        <path
-          d={GLYPHS[glyph]}
-          fill="none"
-          className="stroke-band"
-          strokeWidth="4.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      )}
+      <g className="origin-center animate-pop transform-fill in-data-[shown=false]:paused" style={{ animationDelay: `${delay}ms` }}>
+        <circle r={radius + 9} className="fill-band-line" />
+        <circle r={radius} className={statusStyle(status).fill} />
+        {count != null ? (
+          <text y="15" textAnchor="middle" fontSize="44" fontWeight="800" className="fill-band">{count}</text>
+        ) : (
+          <path
+            d={GLYPHS[glyph]}
+            fill="none"
+            className="stroke-band"
+            strokeWidth="4.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        )}
+      </g>
     </g>
   )
 }

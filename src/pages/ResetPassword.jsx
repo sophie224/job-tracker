@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import AuthLayout from '../components/AuthLayout'
-import PageMessage from '../components/PageMessage'
+import PageLoading from '../components/PageLoading'
 import { isDemoUser } from '../utils/demo'
 import { passwordProblem } from '../utils/password'
 
@@ -21,7 +21,7 @@ export default function ResetPassword() {
   const linkFailed = new URLSearchParams(hash.slice(1)).has('error')
 
   if (loading) {
-    return <PageMessage>Loading...</PageMessage>
+    return <PageLoading />
   }
 
   if (linkFailed || !user) {

@@ -31,6 +31,7 @@ application from wishlist to offer, schedule interviews, and see your progress o
 - **Security:** Row Level Security on every table and on file storage, so users only ever see their own data
 - **Demo account:** one click on the home or login page opens a sample account for visitors, reset nightly
 - **Light and dark mode** with a toggle in the header (light by default, remembered per browser) and a responsive layout for phones
+- **Motion:** sections rise in while you scroll and the route line draws itself, in plain CSS; switched off when the system asks for reduced motion
 
 ## Tech stack
 

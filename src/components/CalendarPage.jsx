@@ -4,7 +4,7 @@ export default function CalendarPage({ date, circled = true, children }) {
   const day = new Date(date)
 
   return (
-    <div className="relative my-3 w-full max-w-85 rotate-2 text-band">
+    <div className="relative my-3 w-full max-w-85 rotate-2 animate-rise text-band [animation-delay:200ms]">
       <div className="absolute inset-0 translate-x-2 translate-y-2.5 rotate-[1.6deg] rounded-md bg-paper-edge" aria-hidden="true" />
       <div className="relative overflow-hidden rounded-md bg-paper">
         <div className="flex justify-between gap-4 bg-brand px-6 py-3 text-xl font-bold text-white">
@@ -20,7 +20,9 @@ export default function CalendarPage({ date, circled = true, children }) {
                   <path
                     d="M31 27C62 -4 134 -6 158 38C181 86 140 138 82 139C26 140 -9 104 3 62C12 30 58 5 118 9"
                     fill="none"
-                    className="stroke-brand"
+                    pathLength="1"
+                    strokeDasharray="1"
+                    className="animate-draw stroke-brand [animation-delay:900ms]"
                     strokeWidth="5"
                     strokeLinecap="round"
                   />

@@ -7,10 +7,12 @@ import { filterApplications } from '../utils/filterApplications'
 import ApplicationCard from '../components/ApplicationCard'
 import ApplicationFilters from '../components/ApplicationFilters'
 import Band from '../components/Band'
+import Reveal from '../components/Reveal'
 import UpcomingInterviews from '../components/UpcomingInterviews'
 import ApplicationForm from '../components/ApplicationForm'
 import Modal from '../components/Modal'
 import PageHeader from '../components/PageHeader'
+import PageLoading from '../components/PageLoading'
 import PageMessage from '../components/PageMessage'
 
 export default function ApplicationsList() {
@@ -36,10 +38,6 @@ export default function ApplicationsList() {
   }
 
   function renderContent() {
-    if (loading) {
-      return <PageMessage>Loading applications...</PageMessage>
-    }
-
     if (error) {
       return (
         <PageMessage tone="error">
@@ -71,10 +69,11 @@ export default function ApplicationsList() {
 
     return (
       <ul className="mt-2.5">
-        {visibleApplications.map((application) => (
+        {visibleApplications.map((application, index) => (
           <ApplicationCard
             key={application.id}
             application={application}
+            delay={Math.min(index, 6) * 60}
             onStatusChange={(status) => updateApplication(application.id, { status })}
           />
         ))}
@@ -82,8 +81,10 @@ export default function ApplicationsList() {
     )
   }
 
+  if (loading) return <PageLoading>Loading applications...</PageLoading>
+
   const total = applications.length
-  const hasApplications = !loading && !error && total > 0
+  const hasApplications = !error && total > 0
   const title = hasApplications ? `${total} ${total === 1 ? 'application' : 'applications'}` : 'Applications'
 
   return (
@@ -93,14 +94,18 @@ export default function ApplicationsList() {
           <button className="btn-primary btn-lg" onClick={() => setShowForm(true)}>Add application</button>
         </PageHeader>
         {hasApplications && (
-          <div className="mt-8">
+          <div className="mt-8 animate-rise [animation-delay:120ms]">
             <UpcomingInterviews {...upcoming} onBand />
           </div>
         )}
       </Band>
 
       <div className="shell w-full py-8 lg:pb-16">
-        {hasApplications && <ApplicationFilters filters={filters} onChange={setFilter} />}
+        {hasApplications && (
+          <Reveal>
+            <ApplicationFilters filters={filters} onChange={setFilter} />
+          </Reveal>
+        )}
         {hasApplications && isFiltered && visibleApplications.length > 0 && (
           <p className="mt-4 text-muted" role="status">Showing {visibleApplications.length} of {total}</p>
         )}

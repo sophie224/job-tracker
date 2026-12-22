@@ -17,6 +17,8 @@ React + Supabase.
   `src/assets/fonts` and declared in `src/fonts.css`
 - Look: dark navy `Band` sections with light content below, one color per status on the
   route line, paper-colored objects (calendar, CV), red only for actions. No gradients or glows
+- Motion: wrap a section in `Reveal` to make it rise in on scroll; page headers use
+  `animate-rise`, the route uses `animate-draw` and `animate-pop` (defined in `src/index.css`)
 - `/` is the public home page; the logged-in pages start at `/dashboard`
 - Status colors come from `src/utils/statusStyles.js` (write full class names there
   so Tailwind can find them)

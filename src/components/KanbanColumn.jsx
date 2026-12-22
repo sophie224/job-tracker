@@ -2,11 +2,11 @@ import { useDroppable } from '@dnd-kit/core'
 import DraggableCard from './DraggableCard'
 import StageHeading from './StageHeading'
 
-export default function KanbanColumn({ status, label, applications, interviewsByApplication }) {
+export default function KanbanColumn({ status, label, applications, interviewsByApplication, delay }) {
   const { setNodeRef, isOver } = useDroppable({ id: status })
 
   return (
-    <section className="flex flex-col" aria-label={label}>
+    <section className="flex animate-rise flex-col" style={{ animationDelay: `${delay}ms` }} aria-label={label}>
       <StageHeading status={status} label={label} count={applications.length} />
 
       <div

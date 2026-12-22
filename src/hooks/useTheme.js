@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 
 const STORAGE_KEY = 'job-tracker-theme'
 
@@ -15,7 +16,15 @@ export function useTheme() {
   }, [theme])
 
   function toggleTheme() {
-    setTheme((current) => (current === 'dark' ? 'light' : 'dark'))
+    const next = theme === 'dark' ? 'light' : 'dark'
+
+    function apply() {
+      document.documentElement.dataset.theme = next
+      flushSync(() => setTheme(next))
+    }
+
+    if (document.startViewTransition) document.startViewTransition(apply)
+    else apply()
   }
 
   return { theme, toggleTheme }

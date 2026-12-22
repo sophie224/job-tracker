@@ -11,7 +11,9 @@ import InterviewList from '../components/InterviewList'
 import Modal from '../components/Modal'
 import StatusSelect from '../components/StatusSelect'
 import PageHeader from '../components/PageHeader'
+import PageLoading from '../components/PageLoading'
 import PageMessage from '../components/PageMessage'
+import Reveal from '../components/Reveal'
 import StageProgress from '../components/StageProgress'
 import { isDemoUser } from '../utils/demo'
 
@@ -43,7 +45,7 @@ export default function ApplicationDetail() {
   )
 
   if (loading) {
-    return <PageMessage>Loading application...</PageMessage>
+    return <PageLoading>Loading application...</PageLoading>
   }
 
   if (error) {
@@ -107,19 +109,21 @@ export default function ApplicationDetail() {
       </Band>
 
       <div className="shell grid gap-12 py-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-20">
-        <div className="flex flex-col gap-7 divide-y divide-line *:pb-7 *:last:pb-0">
+        <Reveal className="flex flex-col gap-7 divide-y divide-line *:pb-7 *:last:pb-0">
           <ApplicationInfo application={application} />
           {!isDemoUser(user) && (
             <CvSection application={application} updateApplication={updateApplication} />
           )}
-        </div>
-        <InterviewList
-          interviews={application.interviews}
-          onAdd={addInterview}
-          onUpdate={updateInterview}
-          onDelete={deleteInterview}
-          startAdding={location.state?.addInterview === true}
-        />
+        </Reveal>
+        <Reveal delay={120}>
+          <InterviewList
+            interviews={application.interviews}
+            onAdd={addInterview}
+            onUpdate={updateInterview}
+            onDelete={deleteInterview}
+            startAdding={location.state?.addInterview === true}
+          />
+        </Reveal>
       </div>
 
       <Modal open={editing} onClose={() => setEditing(false)} title="Edit application">

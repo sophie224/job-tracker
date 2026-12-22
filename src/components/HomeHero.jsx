@@ -25,15 +25,15 @@ export default function HomeHero() {
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
           <div>
             <h1 className="headline text-[clamp(2.75rem,7vw,6.1rem)]">
-              <span className="block">Job hunting?</span>
-              <span className="block text-coral">Keep every lead</span>
-              <span className="block">moving.</span>
+              <span className="block animate-rise">Job hunting?</span>
+              <span className="block animate-rise text-coral [animation-delay:90ms]">Keep every lead</span>
+              <span className="block animate-rise [animation-delay:180ms]">moving.</span>
             </h1>
-            <p className="mt-6 max-w-lg text-xl text-band-muted">
+            <p className="mt-6 max-w-lg animate-rise [animation-delay:270ms] text-xl text-band-muted">
               Save jobs, log interviews and keep the right CV with each application. You always know
               what comes next.
             </p>
-            <div className="mt-7 flex flex-wrap items-start gap-3.5">
+            <div className="mt-7 flex animate-rise [animation-delay:360ms] flex-wrap items-start gap-3.5">
               <Link to="/signup" className="btn-primary btn-lg">Start tracking</Link>
               <DemoButton className="btn-band btn-lg" />
             </div>

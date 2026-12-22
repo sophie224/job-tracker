@@ -15,7 +15,7 @@ export default function AuthScene({ name }) {
   return (
     <svg viewBox="0 0 640 250" className="mt-10 hidden w-full overflow-visible lg:block" aria-hidden="true">
       <path d={PATH} fill="none" className="stroke-band-line" strokeWidth="40" />
-      <path d={PATH} fill="none" className={statusStyle(status).stroke} strokeWidth="8" />
+      <path d={PATH} fill="none" pathLength="1" strokeDasharray="1" className={`animate-draw [animation-duration:1400ms] ${statusStyle(status).stroke}`} strokeWidth="8" />
       {name === 'cv' && (
         <PaperSheet x={330} y={112} rotate={-6} width={82} height={106} title="CV" lines={[56, 56, 38, 50]} />
       )}
@@ -28,7 +28,7 @@ export default function AuthScene({ name }) {
           <path d="M0 0l63 46L126 0" fill="none" className="stroke-paper-edge" strokeWidth="4" />
         </g>
       )}
-      <JourneyNode x={110} y={190} status={status} glyph={glyph} />
+      <JourneyNode x={110} y={190} status={status} glyph={glyph} delay={500} />
     </svg>
   )
 }
