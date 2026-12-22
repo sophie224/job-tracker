@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import AuthLayout from '../components/AuthLayout'
-import PageMessage from '../components/PageMessage'
+import PageLoading from '../components/PageLoading'
 
 export default function Login() {
   const { user, loading, signIn, signInAsDemo } = useAuth()
@@ -16,7 +16,7 @@ export default function Login() {
   const from = location.state?.from?.pathname || '/dashboard'
 
   if (loading) {
-    return <PageMessage>Loading...</PageMessage>
+    return <PageLoading />
   }
 
   if (user) {

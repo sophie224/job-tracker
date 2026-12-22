@@ -27,7 +27,7 @@ export default function InterviewItem({ interview, isPast, onUpdate, onDelete })
   }
 
   return (
-    <li className="flex gap-5">
+    <li className="flex animate-rise gap-5">
       <CalendarLeaf date={scheduled_at} muted={isPast} />
 
       <div className="min-w-0">

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import AuthLayout from '../components/AuthLayout'
-import PageMessage from '../components/PageMessage'
+import PageLoading from '../components/PageLoading'
 import { passwordProblem } from '../utils/password'
 
 const HEADLINE = ['Start with', 'one job', 'you like.']
@@ -18,7 +18,7 @@ export default function Signup() {
   const [checkEmail, setCheckEmail] = useState(false)
 
   if (loading) {
-    return <PageMessage>Loading...</PageMessage>
+    return <PageLoading />
   }
 
   if (user) {

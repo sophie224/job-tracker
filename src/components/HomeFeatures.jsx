@@ -1,3 +1,5 @@
+import Reveal from './Reveal'
+
 function DashboardArt() {
   return (
     <>
@@ -57,13 +59,15 @@ export default function HomeFeatures() {
   return (
     <section id="features" className="bg-band-soft text-band-ink">
       <ul className="shell grid gap-5 py-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-band-line">
-        {FEATURES.map(({ title, text, Art }) => (
-          <li key={title} className="flex items-center gap-4 lg:px-5 lg:first:pl-0">
+        {FEATURES.map(({ title, text, Art }, index) => (
+          <li key={title} className="lg:px-5 lg:first:pl-0">
+            <Reveal delay={index * 90} className="flex items-center gap-4">
             <svg viewBox="0 0 56 56" className="size-14 shrink-0" aria-hidden="true"><Art /></svg>
             <div className="leading-tight">
               <h2 className="text-xl font-bold">{title}</h2>
               <p className="mt-0.5 text-sm text-band-muted">{text}</p>
             </div>
+            </Reveal>
           </li>
         ))}
       </ul>

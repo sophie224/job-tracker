@@ -6,8 +6,9 @@ import HomeBoard from '../components/HomeBoard'
 import HomeFeatures from '../components/HomeFeatures'
 import HomeHero from '../components/HomeHero'
 import Logo from '../components/Logo'
-import PageMessage from '../components/PageMessage'
+import PageLoading from '../components/PageLoading'
 import PublicHeader from '../components/PublicHeader'
+import Reveal from '../components/Reveal'
 
 const SECTIONS = ['#how-it-works', '#features']
 
@@ -21,7 +22,7 @@ export default function Home() {
   }, [hash, key, loading])
 
   if (loading) {
-    return <PageMessage>Loading...</PageMessage>
+    return <PageLoading />
   }
 
   if (user) {
@@ -37,7 +38,7 @@ export default function Home() {
         <HomeBoard />
 
         <section className="bg-brand text-white">
-          <div className="shell flex flex-col items-start gap-6 py-12 lg:flex-row lg:items-center lg:justify-between">
+          <Reveal className="shell flex flex-col items-start gap-6 py-12 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <h2 className="headline text-[clamp(2.6rem,5vw,4rem)]">Look around first.</h2>
               <p className="mt-2.5 text-xl">
@@ -45,7 +46,7 @@ export default function Home() {
               </p>
             </div>
             <DemoButton className="btn-ink btn-lg" />
-          </div>
+          </Reveal>
         </section>
       </main>
 

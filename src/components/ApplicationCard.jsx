@@ -1,15 +1,16 @@
 import { Link } from 'react-router-dom'
+import Reveal from './Reveal'
 import StageTrack from './StageTrack'
 import StatusSelect from './StatusSelect'
 import { formatDate } from '../utils/formatDate'
 
-export default function ApplicationCard({ application, onStatusChange }) {
+export default function ApplicationCard({ application, onStatusChange, delay }) {
   const { id, company, position, status, location, salary, job_url, applied_at } = application
   const appliedWord = location || salary ? 'applied' : 'Applied'
   const details = [location, salary, applied_at && `${appliedWord} ${formatDate(applied_at)}`].filter(Boolean)
 
   return (
-    <li className="flex flex-col gap-x-7 gap-y-3 border-b border-line py-4.5 md:flex-row md:items-center">
+    <Reveal as="li" delay={delay} className="flex flex-col gap-x-7 gap-y-3 border-b border-line py-4.5 md:flex-row md:items-center">
       <div className="min-w-0 flex-1">
         <Link
           to={`/applications/${id}`}
@@ -32,6 +33,6 @@ export default function ApplicationCard({ application, onStatusChange }) {
         </Link>
         <StatusSelect value={status} onChange={onStatusChange} />
       </div>
-    </li>
+    </Reveal>
   )
 }

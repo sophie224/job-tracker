@@ -15,6 +15,7 @@ import { STATUS_OPTIONS } from '../utils/statuses'
 import KanbanColumn from '../components/KanbanColumn'
 import KanbanCard from '../components/KanbanCard'
 import PageHeader from '../components/PageHeader'
+import PageLoading from '../components/PageLoading'
 import PageMessage from '../components/PageMessage'
 
 function firstByApplication(interviews) {
@@ -38,7 +39,7 @@ export default function Board() {
     useSensor(KeyboardSensor),
   )
 
-  if (loading) return <PageMessage>Loading board...</PageMessage>
+  if (loading) return <PageLoading>Loading board...</PageLoading>
 
   if (error) {
     return (
@@ -105,11 +106,12 @@ export default function Board() {
         >
           <div className="-mx-5 mt-8 overflow-x-auto px-5 pb-4 [scrollbar-color:var(--color-band-line-strong)_transparent] sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10">
             <div className="grid min-w-[70rem] grid-cols-5 gap-x-5">
-              {STATUS_OPTIONS.map(({ value, label }) => (
+              {STATUS_OPTIONS.map(({ value, label }, index) => (
                 <KanbanColumn
                   key={value}
                   status={value}
                   label={label}
+                delay={100 + index * 80}
                   applications={applications.filter((app) => app.status === value)}
                   interviewsByApplication={interviewsByApplication}
                 />

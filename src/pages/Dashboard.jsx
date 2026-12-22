@@ -5,7 +5,9 @@ import { computeStats, countByStatus, countByWeek } from '../utils/dashboardStat
 import Band from '../components/Band'
 import JourneyMap from '../components/JourneyMap'
 import NextInterview from '../components/NextInterview'
+import PageLoading from '../components/PageLoading'
 import PageMessage from '../components/PageMessage'
+import Reveal from '../components/Reveal'
 import StatCard from '../components/StatCard'
 import UpcomingInterviews from '../components/UpcomingInterviews'
 import WeeklyChart from '../components/WeeklyChart'
@@ -16,7 +18,7 @@ export default function Dashboard() {
   const { applications, loading, error, refetch } = useApplications()
   const upcoming = useUpcomingInterviews(5)
 
-  if (loading) return <PageMessage>Loading dashboard...</PageMessage>
+  if (loading) return <PageLoading>Loading dashboard...</PageLoading>
 
   if (error) {
     return (
@@ -45,11 +47,11 @@ export default function Dashboard() {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
           <div>
             <h1 className="headline text-[clamp(2.75rem,6.4vw,5.5rem)]">
-              <span className="block">{stats.applied} sent.</span>
-              <span className="block text-coral">{stats.interviewing} interviewing.</span>
-              <span className="block">{stats.offers} {stats.offers === 1 ? 'offer' : 'offers'}.</span>
+              <span className="block animate-rise">{stats.applied} sent.</span>
+              <span className="block animate-rise text-coral [animation-delay:90ms]">{stats.interviewing} interviewing.</span>
+              <span className="block animate-rise [animation-delay:180ms]">{stats.offers} {stats.offers === 1 ? 'offer' : 'offers'}.</span>
             </h1>
-            <Link to="/applications" state={ADD_FORM} className="btn-primary btn-lg mt-7">Add application</Link>
+            <Link to="/applications" state={ADD_FORM} className="btn-primary btn-lg mt-7 animate-rise [animation-delay:270ms]">Add application</Link>
           </div>
           <NextInterview interview={upcoming.interviews[0]} loading={upcoming.loading} error={upcoming.error} />
         </div>
@@ -64,7 +66,7 @@ export default function Dashboard() {
       </Band>
 
       <section className="bg-band-soft text-band-ink">
-        <dl className="shell grid grid-cols-2 gap-6 py-7 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-band-line">
+        <Reveal as="dl" className="shell grid grid-cols-2 gap-6 py-7 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-band-line">
           <StatCard label="Total" value={stats.total} hint="including wishlist" />
           <StatCard label="Applied" value={stats.applied} hint="sent to companies" />
           <StatCard label="Interviewing" value={stats.interviewing} hint="right now" />
@@ -73,12 +75,12 @@ export default function Dashboard() {
             value={stats.responseRate === null ? '—' : `${stats.responseRate}%`}
             hint="interview, offer or rejection"
           />
-        </dl>
+        </Reveal>
       </section>
 
       <div className="shell grid gap-12 py-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-18 lg:py-14">
-        <WeeklyChart data={countByWeek(applications)} />
-        <UpcomingInterviews {...upcoming} />
+        <Reveal className="min-w-0"><WeeklyChart data={countByWeek(applications)} /></Reveal>
+        <Reveal delay={120}><UpcomingInterviews {...upcoming} /></Reveal>
       </div>
     </>
   )

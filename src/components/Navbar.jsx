@@ -12,8 +12,8 @@ const LINKS = [
 ]
 
 function linkClass({ isActive }) {
-  return `border-b-4 py-2 text-base font-semibold ${
-    isActive ? 'border-coral' : 'border-transparent hover:border-band-line-strong'
+  return `relative py-2 text-base font-semibold after:absolute after:inset-x-0 after:-bottom-1 after:h-1 after:origin-left after:transition-[scale,background-color] after:duration-300 after:ease-glide ${
+    isActive ? 'after:bg-coral' : 'after:scale-x-0 after:bg-band-line-strong hover:after:scale-x-100'
   }`
 }
 

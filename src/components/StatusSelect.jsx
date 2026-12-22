@@ -20,7 +20,7 @@ export default function StatusSelect({ value, onChange }) {
     <span className="inline-flex flex-col gap-1">
       <span className="relative inline-flex">
         <select
-          className={`min-h-11 min-w-31 cursor-pointer appearance-none rounded-lg py-1 pr-8 pl-3.5 text-sm font-bold text-band disabled:cursor-wait disabled:opacity-60 ${statusStyle(value).solid}`}
+          className={`min-h-11 min-w-31 cursor-pointer appearance-none rounded-lg py-1 pr-8 pl-3.5 text-sm font-bold text-band transition-[background-color,opacity] duration-300 disabled:cursor-wait disabled:opacity-60 ${statusStyle(value).solid}`}
           value={value}
           onChange={handleChange}
           disabled={saving}

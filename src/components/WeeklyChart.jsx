@@ -1,4 +1,5 @@
 import { Bar, BarChart, LabelList, ResponsiveContainer, Tooltip, XAxis } from 'recharts'
+import { useInView } from '../hooks/useInView'
 
 const AXIS_TICK = { fill: 'var(--c-muted)', fontSize: 15 }
 const COUNT_LABEL = { fill: 'var(--c-ink)', fontSize: 20, fontWeight: 700 }
@@ -15,6 +16,7 @@ function renderTooltip({ active, payload, label }) {
 }
 
 export default function WeeklyChart({ data }) {
+  const { ref, inView } = useInView()
   const total = data.reduce((sum, week) => sum + week.count, 0)
 
   return (
@@ -24,21 +26,23 @@ export default function WeeklyChart({ data }) {
         <p className="mt-1.5 text-muted">Last {data.length} weeks, by applied date. {total} in total.</p>
       </figcaption>
 
-      <div className="mt-4" role="img" aria-label={`Applications per week. ${total} in the last ${data.length} weeks.`}>
-        <ResponsiveContainer width="100%" height={250}>
-          <BarChart data={data} margin={{ top: 28, right: 0, bottom: 0, left: 0 }}>
-            <XAxis dataKey="label" tickLine={false} axisLine={{ stroke: 'var(--c-ink)', strokeWidth: 2 }} tick={AXIS_TICK} />
-            <Tooltip content={renderTooltip} cursor={{ fill: 'var(--c-sunken)' }} />
-            <Bar
-              dataKey="count"
-              fill="var(--c-chart)"
-              maxBarSize={44}
-              radius={[4, 4, 0, 0]}
-            >
-              <LabelList dataKey="count" position="top" formatter={(count) => count || ''} style={COUNT_LABEL} />
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
+      <div ref={ref} className="mt-4 h-62.5" role="img" aria-label={`Applications per week. ${total} in the last ${data.length} weeks.`}>
+        {inView && (
+          <ResponsiveContainer width="100%" height={250}>
+            <BarChart data={data} margin={{ top: 28, right: 0, bottom: 0, left: 0 }}>
+              <XAxis dataKey="label" tickLine={false} axisLine={{ stroke: 'var(--c-ink)', strokeWidth: 2 }} tick={AXIS_TICK} />
+              <Tooltip content={renderTooltip} cursor={{ fill: 'var(--c-sunken)' }} />
+              <Bar
+                dataKey="count"
+                fill="var(--c-chart)"
+                maxBarSize={44}
+                radius={[4, 4, 0, 0]}
+              >
+                <LabelList dataKey="count" position="top" formatter={(count) => count || ''} style={COUNT_LABEL} />
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        )}
       </div>
 
       <details className="mt-3 text-sm">

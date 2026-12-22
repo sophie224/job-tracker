@@ -1,3 +1,4 @@
+import Reveal from './Reveal'
 import StageHeading from './StageHeading'
 
 const COLUMNS = [
@@ -32,7 +33,7 @@ function SampleCard({ card }) {
 
 function DraggedCard() {
   return (
-    <li className="relative z-1 -translate-x-8 translate-y-1 -rotate-4 rounded-lg bg-paper px-4 py-3 leading-snug text-band">
+    <li className="relative z-1 -translate-x-8 translate-y-1 -rotate-4 animate-carry rounded-lg [animation-delay:700ms] in-data-[shown=false]:paused bg-paper px-4 py-3 leading-snug text-band">
       <p className="font-bold">JavaScript Developer</p>
       <p className="text-sm">Fjord Analytics</p>
       <svg viewBox="0 0 30 34" className="absolute right-4 -bottom-3.5 h-8.5 w-7.5" aria-hidden="true">
@@ -50,7 +51,7 @@ function DraggedCard() {
 export default function HomeBoard() {
   return (
     <section className="shell py-16 lg:py-21">
-      <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+      <Reveal className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <h2 className="headline text-[clamp(2.6rem,5vw,4.25rem)]">
           One board instead <span className="lg:block">of a spreadsheet.</span>
         </h2>
@@ -58,9 +59,9 @@ export default function HomeBoard() {
           Each job sits in one column. When something happens, drag the card. The dashboard updates
           your response rate for you.
         </p>
-      </div>
+      </Reveal>
 
-      <div className="mt-10 overflow-x-auto rounded-xl bg-band text-band-ink [scrollbar-color:var(--color-band-line-strong)_transparent]" tabIndex={0} role="group" aria-label="Sample board">
+      <Reveal className="mt-10 overflow-x-auto rounded-xl bg-band text-band-ink [scrollbar-color:var(--color-band-line-strong)_transparent]" tabIndex={0} role="group" aria-label="Sample board">
         <div className="grid min-w-[58rem] grid-cols-4 gap-x-5 px-7 pt-7 pb-12">
           {COLUMNS.map(({ status, label, count, cards }) => (
             <div key={status}>
@@ -72,7 +73,7 @@ export default function HomeBoard() {
             </div>
           ))}
         </div>
-      </div>
+      </Reveal>
     </section>
   )
 }
