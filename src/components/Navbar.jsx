@@ -1,19 +1,19 @@
 import { useState } from 'react'
-import { NavLink, useNavigate } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { useTheme } from '../hooks/useTheme'
 import Icon from './Icon'
 import Logo from './Logo'
 
 const LINKS = [
-  { to: '/', label: 'Dashboard', icon: 'dashboard', end: true },
-  { to: '/applications', label: 'Applications', icon: 'list' },
-  { to: '/board', label: 'Board', icon: 'board' },
+  { to: '/dashboard', label: 'Dashboard' },
+  { to: '/applications', label: 'Applications' },
+  { to: '/board', label: 'Board' },
 ]
 
 function linkClass({ isActive }) {
-  return `flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-    isActive ? 'bg-white/10 text-white' : 'text-nav-ink hover:bg-white/5 hover:text-white'
+  return `border-b-4 py-2 text-base font-semibold ${
+    isActive ? 'border-coral' : 'border-transparent hover:border-band-line-strong'
   }`
 }
 
@@ -40,38 +40,34 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="sticky top-0 z-20 flex flex-wrap items-center gap-x-4 gap-y-2 bg-nav px-4 py-3 text-white lg:h-screen lg:flex-col lg:flex-nowrap lg:items-stretch lg:gap-8 lg:px-4 lg:py-6">
-      <Logo className="mr-auto lg:mr-0 lg:px-3" />
+    <header className="border-b border-band-line bg-band text-band-ink">
+      <div className="shell flex flex-wrap items-center gap-x-8 gap-y-1 py-3.5">
+        <Link to="/dashboard" className="mr-auto rounded-lg" aria-label="Job Tracker, dashboard">
+          <Logo className="max-sm:text-xl" />
+        </Link>
 
-      <div className="order-last flex w-full gap-1 lg:order-none lg:flex-col">
-        {LINKS.map((link) => (
-          <NavLink key={link.to} to={link.to} end={link.end} className={linkClass}>
-            <Icon name={link.icon} className="size-4 opacity-80" />
-            {link.label}
-          </NavLink>
-        ))}
-      </div>
+        <nav className="flex gap-6 max-md:order-last max-md:w-full lg:gap-8" aria-label="Main">
+          {LINKS.map((link) => (
+            <NavLink key={link.to} to={link.to} className={linkClass}>{link.label}</NavLink>
+          ))}
+        </nav>
 
-      <div className="flex items-center gap-3 lg:mt-auto lg:flex-col lg:items-stretch lg:gap-2 lg:border-t lg:border-white/10 lg:px-3 lg:pt-4">
-        {user && <span className="hidden truncate text-xs text-nav-ink sm:block">{user.email}</span>}
-        <button
-          onClick={toggleTheme}
-          className="flex cursor-pointer items-center justify-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-nav-ink transition-colors hover:bg-white/10 hover:text-white"
-          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-        >
-          <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
-          <span className="hidden lg:inline">{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
-        </button>
-        <button
-          onClick={handleLogout}
-          disabled={loggingOut}
-          className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-white/15 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-white/10 disabled:opacity-60"
-        >
-          <Icon name="logout" />
-          {loggingOut ? 'Logging out...' : 'Log out'}
-        </button>
-        {error && <span className="text-xs text-rejected">{error}</span>}
+        <div className="flex items-center gap-2">
+          {user && <span className="mr-2 hidden max-w-56 truncate text-sm text-band-muted lg:block">{user.email}</span>}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="flex size-11 cursor-pointer items-center justify-center rounded-lg hover:bg-band-soft"
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            <Icon name={theme === 'dark' ? 'sun' : 'moon'} className="size-5" />
+          </button>
+          <button type="button" onClick={handleLogout} disabled={loggingOut} className="btn-band">
+            {loggingOut ? 'Logging out...' : 'Log out'}
+          </button>
+        </div>
+        {error && <p className="notice-error w-full" role="alert">{error}</p>}
       </div>
-    </nav>
+    </header>
   )
 }

@@ -10,15 +10,25 @@ import {
   useSensors,
 } from '@dnd-kit/core'
 import { useApplications } from '../hooks/useApplications'
+import { useUpcomingInterviews } from '../hooks/useInterviews'
 import { STATUS_OPTIONS } from '../utils/statuses'
 import KanbanColumn from '../components/KanbanColumn'
 import KanbanCard from '../components/KanbanCard'
 import PageHeader from '../components/PageHeader'
 import PageMessage from '../components/PageMessage'
 
+function firstByApplication(interviews) {
+  const first = new Map()
+  for (const interview of interviews) {
+    if (!first.has(interview.application.id)) first.set(interview.application.id, interview)
+  }
+  return first
+}
+
 export default function Board() {
   const { applications, loading, error, updateApplicationOptimistic, refetch } =
     useApplications()
+  const { interviews, error: interviewsError } = useUpcomingInterviews(100)
   const [activeId, setActiveId] = useState(null)
   const [saveError, setSaveError] = useState(null)
 
@@ -41,13 +51,14 @@ export default function Board() {
 
   if (applications.length === 0) {
     return (
-      <PageMessage title="Your board is empty" icon="board">
+      <PageMessage title="Your board is empty">
         <p>Add an application and it shows up here in its status column.</p>
-        <Link to="/applications" className="btn-primary">Add your first application</Link>
+        <Link to="/applications" state={{ add: true }} className="btn-primary btn-lg">Add your first application</Link>
       </PageMessage>
     )
   }
 
+  const interviewsByApplication = firstByApplication(interviews)
   const activeApplication = applications.find((app) => app.id === activeId)
 
   function handleDragStart(event) {
@@ -73,34 +84,50 @@ export default function Board() {
   }
 
   return (
-    <section>
-      <PageHeader title="Board" description="Drag a card to another column to change its status." />
+    <section className="flex-1 bg-band text-band-ink">
+      <div className="shell py-9 lg:py-12">
+        <PageHeader title="Board" description="Drag a card to another column to change its status.">
+          <Link to="/applications" state={{ add: true }} className="btn-primary btn-lg">Add application</Link>
+        </PageHeader>
 
-      {saveError && (
-        <p className="mb-4 rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger">{saveError}</p>
-      )}
+        {saveError && (
+          <p className="notice-error mt-5" role="alert">{saveError}</p>
+        )}
+        {interviewsError && (
+          <p className="notice-error mt-5">Couldn't load interview dates: {interviewsError}</p>
+        )}
 
-      <DndContext
-        sensors={sensors}
-        onDragStart={handleDragStart}
-        onDragEnd={handleDragEnd}
-        onDragCancel={() => setActiveId(null)}
-      >
-        <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
-          {STATUS_OPTIONS.map(({ value, label }) => (
-            <KanbanColumn
-              key={value}
-              status={value}
-              label={label}
-              applications={applications.filter((app) => app.status === value)}
-            />
-          ))}
-        </div>
+        <DndContext
+          sensors={sensors}
+          onDragStart={handleDragStart}
+          onDragEnd={handleDragEnd}
+          onDragCancel={() => setActiveId(null)}
+        >
+          <div className="-mx-5 mt-8 overflow-x-auto px-5 pb-4 [scrollbar-color:var(--color-band-line-strong)_transparent] sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10">
+            <div className="grid min-w-[70rem] grid-cols-5 gap-x-5">
+              {STATUS_OPTIONS.map(({ value, label }) => (
+                <KanbanColumn
+                  key={value}
+                  status={value}
+                  label={label}
+                  applications={applications.filter((app) => app.status === value)}
+                  interviewsByApplication={interviewsByApplication}
+                />
+              ))}
+            </div>
+          </div>
 
-        <DragOverlay>
-          {activeApplication && <KanbanCard application={activeApplication} isOverlay />}
-        </DragOverlay>
-      </DndContext>
+          <DragOverlay>
+            {activeApplication && (
+              <KanbanCard
+                application={activeApplication}
+                nextInterview={interviewsByApplication.get(activeApplication.id)}
+                isOverlay
+              />
+            )}
+          </DragOverlay>
+        </DndContext>
+      </div>
     </section>
   )
 }

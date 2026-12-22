@@ -6,6 +6,8 @@ import PageMessage from '../components/PageMessage'
 import { isDemoUser } from '../utils/demo'
 import { passwordProblem } from '../utils/password'
 
+const HEADLINE = ['New password,', 'same job', 'hunt.']
+
 export default function ResetPassword() {
   const { user, loading, updatePassword } = useAuth()
   const { hash } = useLocation()
@@ -24,18 +26,18 @@ export default function ResetPassword() {
 
   if (linkFailed || !user) {
     return (
-      <AuthLayout title="This link doesn't work">
+      <AuthLayout title="This link doesn't work" headline={HEADLINE} scene="mail">
         <div className="flex flex-col gap-4 text-ink-soft">
           <p>Password reset links work once and expire after a while. Request a new one to continue.</p>
-          <Link to="/forgot-password" className="btn-primary py-2.5">Get a new link</Link>
-          <Link to="/login" className="text-center text-sm font-semibold text-accent hover:underline">Back to login</Link>
+          <Link to="/forgot-password" className="btn-primary btn-lg">Get a new link</Link>
+          <Link to="/login" className="text-center text-sm text-link">Back to login</Link>
         </div>
       </AuthLayout>
     )
   }
 
   if (isDemoUser(user)) {
-    return <Navigate to="/" replace />
+    return <Navigate to="/dashboard" replace />
   }
 
   async function handleSubmit(event) {
@@ -56,13 +58,13 @@ export default function ResetPassword() {
       setError(error.message)
       return
     }
-    navigate('/', { replace: true })
+    navigate('/dashboard', { replace: true })
   }
 
   return (
-    <AuthLayout title="Set a new password">
+    <AuthLayout title="Set a new password" headline={HEADLINE} scene="mail">
       <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
-        <p className="-mt-3 text-sm text-muted">For {user.email}</p>
+        <p className="-mt-1 text-sm text-muted">For {user.email}</p>
 
         <label className="field">
           New password
@@ -88,9 +90,9 @@ export default function ResetPassword() {
           />
         </label>
 
-        {error && <p className="rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger" role="alert">{error}</p>}
+        {error && <p className="notice-error" role="alert">{error}</p>}
 
-        <button type="submit" className="btn-primary mt-2 py-2.5" disabled={submitting}>
+        <button type="submit" className="btn-primary btn-lg mt-1" disabled={submitting}>
           {submitting ? 'Saving...' : 'Save new password'}
         </button>
       </form>

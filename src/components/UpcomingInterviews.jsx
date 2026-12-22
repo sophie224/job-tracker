@@ -1,35 +1,33 @@
 import { Link } from 'react-router-dom'
-import { useUpcomingInterviews } from '../hooks/useInterviews'
 import { interviewTypeLabel } from '../utils/interviewTypes'
-import { formatDateTime } from '../utils/dateTime'
+import { formatDayAndTime } from '../utils/dateTime'
+import CalendarLeaf from './CalendarLeaf'
 
-export default function UpcomingInterviews() {
-  const { interviews, loading, error } = useUpcomingInterviews(5)
+export default function UpcomingInterviews({ interviews, loading, error, onBand = false }) {
+  const muted = onBand ? 'text-band-muted' : 'text-muted'
 
   return (
-    <section className="rounded-xl border border-interview/40 bg-interview-soft/60 p-4">
-      <h2 className="text-base font-semibold">Upcoming interviews</h2>
+    <section>
+      <h2 className={onBand ? 'text-xl font-bold' : 'section-title'}>Upcoming interviews</h2>
 
-      {loading && <p className="mt-1 text-sm text-muted">Loading...</p>}
-      {error && <p className="mt-1 text-sm text-danger">Couldn't load interviews: {error}</p>}
+      {loading && <p className={`mt-2 ${muted}`}>Loading...</p>}
+      {error && <p className="notice-error mt-2">Couldn't load interviews: {error}</p>}
       {!loading && !error && interviews.length === 0 && (
-        <p className="mt-1 text-sm text-muted">No upcoming interviews.</p>
+        <p className={`mt-2 ${muted}`}>No upcoming interviews.</p>
       )}
 
       {interviews.length > 0 && (
-        <ul className="mt-2 divide-y divide-interview/20">
-          {interviews.map((interview) => (
-            <li key={interview.id} className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-2 text-sm">
-              <span className="w-full font-semibold text-ink tabular-nums sm:w-52">
-                {formatDateTime(interview.scheduled_at)}
-              </span>
-              <Link
-                to={`/applications/${interview.application.id}`}
-                className="font-medium text-accent hover:underline"
-              >
-                {interview.application.position} at {interview.application.company}
-              </Link>
-              <span className="text-muted">{interviewTypeLabel(interview.type)}</span>
+        <ul className={onBand ? 'mt-4 grid gap-x-10 gap-y-5 md:grid-cols-2 lg:grid-cols-3' : 'mt-6 flex flex-col gap-6'}>
+          {interviews.map(({ id, type, scheduled_at, application }) => (
+            <li key={id} className="flex items-center gap-4.5">
+              <CalendarLeaf date={scheduled_at} />
+              <div className="min-w-0 leading-snug">
+                <Link to={`/applications/${application.id}`} className="text-xl leading-tight font-bold underline underline-offset-3">
+                  {application.position}
+                </Link>
+                <p className={muted}>{application.company}, {interviewTypeLabel(type).toLowerCase()}</p>
+                <p className={muted}>{formatDayAndTime(scheduled_at)}</p>
+              </div>
             </li>
           ))}
         </ul>

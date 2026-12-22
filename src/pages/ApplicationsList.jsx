@@ -1,12 +1,14 @@
 import { useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useApplications } from '../hooks/useApplications'
 import { useApplicationFilters } from '../hooks/useApplicationFilters'
+import { useUpcomingInterviews } from '../hooks/useInterviews'
 import { filterApplications } from '../utils/filterApplications'
 import ApplicationCard from '../components/ApplicationCard'
 import ApplicationFilters from '../components/ApplicationFilters'
+import Band from '../components/Band'
 import UpcomingInterviews from '../components/UpcomingInterviews'
 import ApplicationForm from '../components/ApplicationForm'
-import Icon from '../components/Icon'
 import Modal from '../components/Modal'
 import PageHeader from '../components/PageHeader'
 import PageMessage from '../components/PageMessage'
@@ -15,13 +17,21 @@ export default function ApplicationsList() {
   const { applications, loading, error, addApplication, updateApplication, refetch } =
     useApplications()
   const { filters, setFilter, clearFilters, isFiltered } = useApplicationFilters()
-  const [showForm, setShowForm] = useState(false)
+  const upcoming = useUpcomingInterviews(5)
+  const location = useLocation()
+  const navigate = useNavigate()
+  const [showForm, setShowForm] = useState(location.state?.add === true)
 
   const visibleApplications = filterApplications(applications, filters)
 
+  function closeForm() {
+    setShowForm(false)
+    if (location.state?.add) navigate({ search: location.search }, { replace: true })
+  }
+
   async function handleAdd(values) {
     const result = await addApplication(values)
-    if (!result.error) setShowForm(false)
+    if (!result.error) closeForm()
     return result
   }
 
@@ -41,10 +51,9 @@ export default function ApplicationsList() {
 
     if (applications.length === 0) {
       return (
-        <PageMessage title="No applications yet" icon="briefcase">
+        <PageMessage title="No applications yet">
           <p>Save a job you like, or one you already applied to, and track it from here.</p>
-          <button className="btn-primary" onClick={() => setShowForm(true)}>
-            <Icon name="plus" />
+          <button className="btn-primary btn-lg" onClick={() => setShowForm(true)}>
             Add your first application
           </button>
         </PageMessage>
@@ -53,7 +62,7 @@ export default function ApplicationsList() {
 
     if (visibleApplications.length === 0) {
       return (
-        <PageMessage icon="search">
+        <PageMessage>
           <p>No applications match your search.</p>
           <button className="btn-secondary" onClick={clearFilters}>Clear filters</button>
         </PageMessage>
@@ -61,7 +70,7 @@ export default function ApplicationsList() {
     }
 
     return (
-      <div className="flex flex-col gap-2.5">
+      <ul className="mt-2.5">
         {visibleApplications.map((application) => (
           <ApplicationCard
             key={application.id}
@@ -69,46 +78,43 @@ export default function ApplicationsList() {
             onStatusChange={(status) => updateApplication(application.id, { status })}
           />
         ))}
-      </div>
+      </ul>
     )
   }
 
-  const count = loading || error
-    ? null
-    : isFiltered
-      ? `${visibleApplications.length} of ${applications.length}`
-      : applications.length
+  const total = applications.length
+  const hasApplications = !loading && !error && total > 0
+  const title = hasApplications ? `${total} ${total === 1 ? 'application' : 'applications'}` : 'Applications'
 
   return (
-    <section>
-      <PageHeader title="Applications" count={count}>
-        <button className="btn-primary" onClick={() => setShowForm(true)}>
-          <Icon name="plus" />
-          Add application
-        </button>
-      </PageHeader>
+    <>
+      <Band>
+        <PageHeader title={title}>
+          <button className="btn-primary btn-lg" onClick={() => setShowForm(true)}>Add application</button>
+        </PageHeader>
+        {hasApplications && (
+          <div className="mt-8">
+            <UpcomingInterviews {...upcoming} onBand />
+          </div>
+        )}
+      </Band>
+
+      <div className="shell w-full py-8 lg:pb-16">
+        {hasApplications && <ApplicationFilters filters={filters} onChange={setFilter} />}
+        {hasApplications && isFiltered && visibleApplications.length > 0 && (
+          <p className="mt-4 text-muted" role="status">Showing {visibleApplications.length} of {total}</p>
+        )}
+        {renderContent()}
+      </div>
 
       <Modal
         open={showForm}
-        onClose={() => setShowForm(false)}
-        title="New application"
+        onClose={closeForm}
+        title="Add application"
         description="Only company and position are required. You can fill in the rest later."
       >
-        <ApplicationForm
-          onSubmit={handleAdd}
-          onCancel={() => setShowForm(false)}
-          submitLabel="Add application"
-        />
+        <ApplicationForm onSubmit={handleAdd} onCancel={closeForm} submitLabel="Add application" />
       </Modal>
-
-      {!loading && !error && applications.length > 0 && (
-        <div className="mb-5 flex flex-col gap-4">
-          <UpcomingInterviews />
-          <ApplicationFilters filters={filters} onChange={setFilter} />
-        </div>
-      )}
-
-      {renderContent()}
-    </section>
+    </>
   )
 }

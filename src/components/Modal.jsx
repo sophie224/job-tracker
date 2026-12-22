@@ -26,16 +26,16 @@ export default function Modal({ open, onClose, title, description, size = 'md', 
       onCancel={handleCancel}
       onClick={handleBackdropClick}
       aria-labelledby="modal-title"
-      className={`m-auto w-[calc(100%-2rem)] rounded-2xl border border-line bg-surface p-0 text-ink shadow-2xl backdrop:bg-nav/60 backdrop:backdrop-blur-sm open:animate-[pop_180ms_ease-out] ${
+      className={`m-auto w-[calc(100%-2rem)] rounded-xl bg-canvas p-0 text-ink backdrop:bg-[#080d20]/80 open:animate-[pop_180ms_ease-out] ${
         size === 'sm' ? 'max-w-md' : 'max-w-2xl'
       }`}
     >
       {open && (
-        <div className="p-6 sm:p-7">
+        <div className="p-6 sm:p-9">
           <header className="mb-5 flex items-start justify-between gap-4">
             <div>
-              <h2 id="modal-title" className="text-xl font-semibold">{title}</h2>
-              {description && <p className="mt-1 text-sm text-muted">{description}</p>}
+              <h2 id="modal-title" className="text-4xl leading-none font-extrabold tracking-tight">{title}</h2>
+              {description && <p className="mt-2 text-sm text-muted">{description}</p>}
             </div>
             <button
               type="button"

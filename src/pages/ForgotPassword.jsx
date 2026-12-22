@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import AuthLayout from '../components/AuthLayout'
 
+const HEADLINE = ['Locked out?', 'A link gets', 'you back in.']
+
 export default function ForgotPassword() {
   const { requestPasswordReset } = useAuth()
 
@@ -28,25 +30,25 @@ export default function ForgotPassword() {
 
   if (sent) {
     return (
-      <AuthLayout title="Check your email">
+      <AuthLayout title="Check your email" headline={HEADLINE} scene="mail">
         <div className="flex flex-col gap-4 text-ink-soft">
           <p>
             If there's an account for <strong>{email}</strong>, we sent it a link to set a new password.
             It can take a few minutes, so check your spam folder too.
           </p>
-          <button type="button" className="btn-secondary py-2.5" onClick={() => setSent(false)}>
+          <button type="button" className="btn-secondary btn-lg" onClick={() => setSent(false)}>
             Try a different email
           </button>
-          <Link to="/login" className="text-center text-sm font-semibold text-accent hover:underline">Back to login</Link>
+          <Link to="/login" className="text-center text-sm text-link">Back to login</Link>
         </div>
       </AuthLayout>
     )
   }
 
   return (
-    <AuthLayout title="Forgot your password?">
+    <AuthLayout title="Forgot your password?" headline={HEADLINE} scene="mail">
       <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
-        <p className="-mt-3 text-sm text-muted">
+        <p className="-mt-1 text-sm text-muted">
           Enter the email you signed up with and we'll send you a link to set a new password.
         </p>
 
@@ -62,13 +64,13 @@ export default function ForgotPassword() {
           />
         </label>
 
-        {error && <p className="rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger" role="alert">{error}</p>}
+        {error && <p className="notice-error" role="alert">{error}</p>}
 
-        <button type="submit" className="btn-primary mt-2 py-2.5" disabled={submitting}>
+        <button type="submit" className="btn-primary btn-lg mt-1" disabled={submitting}>
           {submitting ? 'Sending link...' : 'Send reset link'}
         </button>
 
-        <Link to="/login" className="text-center text-sm font-semibold text-accent hover:underline">Back to login</Link>
+        <Link to="/login" className="text-center text-sm text-link">Back to login</Link>
       </form>
     </AuthLayout>
   )

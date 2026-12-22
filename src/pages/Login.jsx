@@ -13,7 +13,7 @@ export default function Login() {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState(null)
 
-  const from = location.state?.from?.pathname || '/'
+  const from = location.state?.from?.pathname || '/dashboard'
 
   if (loading) {
     return <PageMessage>Loading...</PageMessage>
@@ -49,7 +49,7 @@ export default function Login() {
   }
 
   return (
-    <AuthLayout title="Log in">
+    <AuthLayout title="Log in" headline={['Pick up', 'where you', 'left off.']} scene="cv">
       <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
         <label className="field">
           Email
@@ -75,31 +75,25 @@ export default function Login() {
           />
         </label>
 
-        <Link to="/forgot-password" className="-mt-1 self-end text-sm font-semibold text-accent hover:underline">
+        <Link to="/forgot-password" className="-mt-1 self-end text-sm text-link">
           Forgot password?
         </Link>
 
-        {error && <p className="rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger">{error}</p>}
+        {error && <p className="notice-error" role="alert">{error}</p>}
 
-        <button type="submit" className="btn-primary mt-2 py-2.5" disabled={submitting}>
+        <button type="submit" className="btn-primary btn-lg mt-1" disabled={submitting}>
           {submitting ? 'Logging in...' : 'Log in'}
         </button>
 
-        <div className="flex items-center gap-3 text-xs text-faint" aria-hidden="true">
-          <span className="h-px flex-1 bg-line" />
-          or
-          <span className="h-px flex-1 bg-line" />
-        </div>
-
-        <button type="button" className="btn-secondary py-2.5" onClick={handleDemo} disabled={submitting}>
+        <button type="button" className="btn-secondary btn-lg" onClick={handleDemo} disabled={submitting}>
           Explore the demo
         </button>
-        <p className="-mt-2 text-center text-xs text-muted">
-          Logs you in to a sample account with applications, interviews and stats. No sign-up needed.
+        <p className="-mt-2 text-center text-sm text-muted">
+          Opens a sample account. No sign-up needed.
         </p>
 
-        <p className="text-center text-sm text-muted">
-          No account yet? <Link to="/signup" className="font-semibold text-accent hover:underline">Sign up</Link>
+        <p className="text-center text-ink">
+          No account yet? <Link to="/signup" className="text-link">Sign up</Link>
         </p>
       </form>
     </AuthLayout>

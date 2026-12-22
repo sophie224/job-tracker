@@ -18,10 +18,10 @@ export default function ProtectedRoute() {
   }
 
   return (
-    <div className="min-h-screen lg:grid lg:grid-cols-[15rem_1fr] lg:bg-[linear-gradient(to_right,var(--c-nav)_15rem,transparent_15rem)]">
+    <div className="flex min-h-screen flex-col">
       <Navbar />
-      <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
-        <DemoBanner />
+      <DemoBanner />
+      <main className="flex flex-1 flex-col">
         <Suspense fallback={<PageMessage>Loading...</PageMessage>}>
           <Outlet />
         </Suspense>

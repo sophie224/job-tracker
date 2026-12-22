@@ -1,29 +1,26 @@
 import { Link } from 'react-router-dom'
-import { useUpcomingInterviews } from '../hooks/useInterviews'
 import { interviewTypeLabel } from '../utils/interviewTypes'
-import { formatDateTime } from '../utils/dateTime'
+import { relativeDay } from '../utils/dateTime'
+import CalendarPage from './CalendarPage'
 
-export default function NextInterview() {
-  const { interviews, loading, error } = useUpcomingInterviews(1)
-  const next = interviews[0]
+export default function NextInterview({ interview, loading, error }) {
+  if (interview) {
+    const { application, scheduled_at, type } = interview
+    return (
+      <CalendarPage date={scheduled_at}>
+        <Link to={`/applications/${application.id}`} className="font-bold underline underline-offset-3">
+          {application.position} at {application.company}
+        </Link>
+        <p>{interviewTypeLabel(type)}. {relativeDay(scheduled_at)}.</p>
+      </CalendarPage>
+    )
+  }
 
   return (
-    <section className="panel flex flex-col gap-2 border-l-4 border-l-interview p-5 sm:p-6">
-      <h2 className="text-lg font-semibold">Next interview</h2>
-      {loading && <p className="text-sm text-muted">Loading...</p>}
-      {error && <p className="text-sm text-danger">Couldn't load interviews: {error}</p>}
-      {!loading && !error && !next && (
-        <p className="text-sm text-muted">Nothing scheduled. Add one on an application's page.</p>
-      )}
-      {next && (
-        <>
-          <p className="font-display text-2xl font-bold tabular-nums">{formatDateTime(next.scheduled_at)}</p>
-          <Link to={`/applications/${next.application.id}`} className="font-medium text-accent hover:underline">
-            {next.application.position} at {next.application.company}
-          </Link>
-          <p className="text-sm text-muted">{interviewTypeLabel(next.type)}</p>
-        </>
-      )}
-    </section>
+    <CalendarPage date={new Date()} circled={false}>
+      {loading && <p>Loading...</p>}
+      {error && <p>Couldn't load interviews: {error}</p>}
+      {!loading && !error && <p>Nothing scheduled. Add an interview on an application's page.</p>}
+    </CalendarPage>
   )
 }

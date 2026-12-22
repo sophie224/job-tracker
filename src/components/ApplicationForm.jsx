@@ -112,7 +112,7 @@ export default function ApplicationForm({ initialValues, onSubmit, onCancel, sub
         <textarea className="input" rows="3" {...register('notes')} />
       </label>
 
-      {errors.root?.server && <p className="rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger sm:col-span-2">{errors.root.server.message}</p>}
+      {errors.root?.server && <p className="notice-error sm:col-span-2">{errors.root.server.message}</p>}
 
       <div className="flex justify-end gap-2 sm:col-span-2">
         {onCancel && (
@@ -120,7 +120,7 @@ export default function ApplicationForm({ initialValues, onSubmit, onCancel, sub
             Cancel
           </button>
         )}
-        <button type="submit" className="btn-primary" disabled={isSubmitting}>
+        <button type="submit" className="btn-primary px-7" disabled={isSubmitting}>
           {isSubmitting ? 'Saving...' : submitLabel}
         </button>
       </div>

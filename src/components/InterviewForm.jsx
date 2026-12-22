@@ -26,7 +26,7 @@ export default function InterviewForm({ initialValues, onSubmit, onCancel, submi
   }
 
   return (
-    <form className="grid gap-4 rounded-xl border border-line bg-sunken p-4 sm:grid-cols-2" onSubmit={handleSubmit(submit)} noValidate>
+    <form className="grid gap-4 rounded-lg bg-sunken p-5 sm:grid-cols-2" onSubmit={handleSubmit(submit)} noValidate>
       <label className="field">
         Type
         <select className="input" {...register('type')}>
@@ -50,7 +50,7 @@ export default function InterviewForm({ initialValues, onSubmit, onCancel, submi
         <textarea className="input" rows="2" {...register('notes')} placeholder="Who you'll meet, what to prepare..." />
       </label>
 
-      {errors.root?.server && <p className="rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger sm:col-span-2">{errors.root.server.message}</p>}
+      {errors.root?.server && <p className="notice-error sm:col-span-2">{errors.root.server.message}</p>}
 
       <div className="flex justify-end gap-2 sm:col-span-2">
         <button type="button" className="btn-secondary" onClick={onCancel} disabled={isSubmitting}>

@@ -5,6 +5,8 @@ application from wishlist to offer, schedule interviews, and see your progress o
 
 **Live demo:** [sophie-job-tracker.vercel.app](https://sophie-job-tracker.vercel.app)
 
+![Home page](docs/home.png)
+
 ![Dashboard](docs/dashboard.png)
 
 | Applications | Application details |
@@ -15,6 +17,7 @@ application from wishlist to offer, schedule interviews, and see your progress o
 
 ## Features
 
+- **Home page:** introduces the app to visitors; logged-in users go straight to their dashboard
 - **Accounts:** sign up, log in, log out and reset a forgotten password with Supabase Auth; the app's pages are protected
 - **Applications:** add, edit and delete applications (company, position, status, location,
   salary, link, applied date, notes) with form validation
@@ -23,11 +26,11 @@ application from wishlist to offer, schedule interviews, and see your progress o
   with optimistic updates (the card moves instantly and moves back if saving fails)
 - **Interviews:** each application can have many interviews (type, date and time, notes),
   plus an "Upcoming interviews" list
-- **Dashboard:** totals, response rate, applications per week, applications by status, next interview
+- **Dashboard:** totals, response rate, applications per week, a route map of applications by status, next interview
 - **CV upload:** attach a PDF or Word CV to each application, stored privately
 - **Security:** Row Level Security on every table and on file storage, so users only ever see their own data
-- **Demo account:** one click on the login page opens a sample account for visitors, reset nightly
-- **Light and dark mode** with a toggle in the sidebar (light by default, remembered per browser) and a responsive layout for phones
+- **Demo account:** one click on the home or login page opens a sample account for visitors, reset nightly
+- **Light and dark mode** with a toggle in the header (light by default, remembered per browser) and a responsive layout for phones
 
 ## Tech stack
 
@@ -38,6 +41,7 @@ application from wishlist to offer, schedule interviews, and see your progress o
 - [dnd-kit](https://dndkit.com/) for drag and drop
 - [Recharts](https://recharts.org/) for charts
 - [Tailwind CSS v4](https://tailwindcss.com/) for styling, with light and dark themes
+- [Barlow Semi Condensed](https://github.com/jpt/barlow) font (SIL Open Font License), served from `src/assets/fonts`
 
 ## Run it locally
 
@@ -57,7 +61,7 @@ application from wishlist to offer, schedule interviews, and see your progress o
 
 ## Demo account
 
-Anyone can try the app without signing up: the login page has an **Explore the demo** button
+Anyone can try the app without signing up: the home and login pages have an **Explore the demo** button
 that logs in to `demo@jobtracker.dev` (password `try-the-demo-2026`). That account is filled with
 sample applications in every status, past and upcoming interviews, and a few weeks of activity,
 and a banner tells visitors that changes reset every night.

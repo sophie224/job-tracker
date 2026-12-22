@@ -1,19 +1,27 @@
 import { Link } from 'react-router-dom'
+import { interviewTypeLabel } from '../utils/interviewTypes'
+import { formatMonthDay } from '../utils/dateTime'
 
-export default function KanbanCard({ application, isOverlay = false }) {
+export default function KanbanCard({ application, nextInterview, isOverlay = false }) {
   const { id, company, position, location } = application
 
   return (
     <div
-      className={`rounded-lg border border-line bg-surface p-3 ${
-        isOverlay ? 'rotate-2 cursor-grabbing shadow-xl ring-2 ring-accent/40' : 'hover:border-line-strong'
+      className={`rounded-lg px-4 py-3 leading-snug ${
+        isOverlay ? '-rotate-4 cursor-grabbing bg-paper text-band' : 'bg-band-soft'
       }`}
     >
-      <Link to={`/applications/${id}`} className="text-sm leading-snug font-semibold text-ink hover:text-accent">
+      <Link to={`/applications/${id}`} className="font-bold break-words hover:underline hover:underline-offset-3">
         {position}
       </Link>
-      <p className="mt-0.5 text-sm text-ink-soft">{company}</p>
-      {location && <p className="mt-1 text-xs text-muted">{location}</p>}
+      <p className={`text-sm ${isOverlay ? '' : 'text-band-muted'}`}>{company}</p>
+      {nextInterview ? (
+        <p className={`mt-1 text-sm font-semibold ${isOverlay ? '' : 'text-interview'}`}>
+          {interviewTypeLabel(nextInterview.type)} on {formatMonthDay(nextInterview.scheduled_at)}
+        </p>
+      ) : (
+        location && <p className={`mt-1 text-sm font-semibold ${isOverlay ? '' : 'text-band-muted'}`}>{location}</p>
+      )}
     </div>
   )
 }
