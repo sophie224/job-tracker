@@ -3,6 +3,7 @@ import { supabase } from '../lib/supabaseClient'
 import { deleteApplicationRow, updateApplicationRow } from './useApplications'
 import { deleteInterviewRow, insertInterview, updateInterviewRow } from './useInterviews'
 import { removeCvFile } from './useCv'
+import { withAppliedDate } from '../utils/appliedDate'
 
 async function fetchApplicationById(id) {
   if (!/^\d+$/.test(id)) return { data: null, error: null }
@@ -48,7 +49,10 @@ export function useApplication(id) {
   }
 
   async function updateApplication(changes) {
-    const { data, error } = await updateApplicationRow(result.application.id, changes)
+    const { data, error } = await updateApplicationRow(
+      result.application.id,
+      withAppliedDate(result.application, changes),
+    )
     if (error) return { data: null, error }
 
     setResult((prev) => ({

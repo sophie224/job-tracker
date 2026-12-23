@@ -1,5 +1,7 @@
 import { useForm } from 'react-hook-form'
 import { STATUSES, statusLabel } from '../utils/statuses'
+import { withAppliedDate } from '../utils/appliedDate'
+import { toDateString } from '../utils/dateTime'
 import { t } from '../i18n'
 
 const EMPTY_FORM = {
@@ -30,13 +32,6 @@ function toDatabaseValues(form) {
   return values
 }
 
-function todayString() {
-  const now = new Date()
-  const month = String(now.getMonth() + 1).padStart(2, '0')
-  const day = String(now.getDate()).padStart(2, '0')
-  return `${now.getFullYear()}-${month}-${day}`
-}
-
 function buildRules() {
   return {
     company: {
@@ -54,7 +49,7 @@ function buildRules() {
       },
     },
     applied_at: {
-      validate: (value) => !value || value <= todayString() || t('form.futureDate'),
+      validate: (value) => !value || value <= toDateString() || t('form.futureDate'),
     },
   }
 }
@@ -64,10 +59,18 @@ export default function ApplicationForm({ initialValues, onSubmit, onCancel, sub
     register,
     handleSubmit,
     setError,
+    getValues,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm({ defaultValues: toFormValues(initialValues) })
 
   const rules = buildRules()
+
+  function fillAppliedDate(event) {
+    const current = { applied_at: getValues('applied_at') }
+    const { applied_at } = withAppliedDate(current, { status: event.target.value })
+    if (applied_at) setValue('applied_at', applied_at)
+  }
 
   async function submit(form) {
     const { error } = await onSubmit(toDatabaseValues(form))
@@ -88,7 +91,7 @@ export default function ApplicationForm({ initialValues, onSubmit, onCancel, sub
       </label>
       <label className="field">
         {t('status.label')}
-        <select className="input" {...register('status')}>
+        <select className="input" {...register('status', { onChange: fillAppliedDate })}>
           {STATUSES.map((status) => (
             <option key={status} value={status}>{statusLabel(status)}</option>
           ))}
@@ -96,7 +99,7 @@ export default function ApplicationForm({ initialValues, onSubmit, onCancel, sub
       </label>
       <label className="field">
         {t('form.appliedOn')}
-        <input className="input" type="date" max={todayString()} {...register('applied_at', rules.applied_at)} aria-invalid={!!errors.applied_at} />
+        <input className="input" type="date" max={toDateString()} {...register('applied_at', rules.applied_at)} aria-invalid={!!errors.applied_at} />
         {errors.applied_at && <span className="text-xs font-normal text-danger">{errors.applied_at.message}</span>}
       </label>
       <label className="field">
