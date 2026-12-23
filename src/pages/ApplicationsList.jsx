@@ -14,6 +14,7 @@ import Modal from '../components/Modal'
 import PageHeader from '../components/PageHeader'
 import PageLoading from '../components/PageLoading'
 import PageMessage from '../components/PageMessage'
+import { t } from '../i18n'
 
 export default function ApplicationsList() {
   const { applications, loading, error, addApplication, updateApplication, refetch } =
@@ -41,18 +42,18 @@ export default function ApplicationsList() {
     if (error) {
       return (
         <PageMessage tone="error">
-          <p>Couldn't load applications: {error}</p>
-          <button className="btn-secondary" onClick={refetch}>Retry</button>
+          <p>{t('applications.loadError', { message: error })}</p>
+          <button className="btn-secondary" onClick={refetch}>{t('common.retry')}</button>
         </PageMessage>
       )
     }
 
     if (applications.length === 0) {
       return (
-        <PageMessage title="No applications yet">
-          <p>Save a job you like, or one you already applied to, and track it from here.</p>
+        <PageMessage title={t('applications.emptyTitle')}>
+          <p>{t('applications.emptyText')}</p>
           <button className="btn-primary btn-lg" onClick={() => setShowForm(true)}>
-            Add your first application
+            {t('applications.addFirst')}
           </button>
         </PageMessage>
       )
@@ -61,8 +62,8 @@ export default function ApplicationsList() {
     if (visibleApplications.length === 0) {
       return (
         <PageMessage>
-          <p>No applications match your search.</p>
-          <button className="btn-secondary" onClick={clearFilters}>Clear filters</button>
+          <p>{t('applications.noMatch')}</p>
+          <button className="btn-secondary" onClick={clearFilters}>{t('applications.clearFilters')}</button>
         </PageMessage>
       )
     }
@@ -81,17 +82,17 @@ export default function ApplicationsList() {
     )
   }
 
-  if (loading) return <PageLoading>Loading applications...</PageLoading>
+  if (loading) return <PageLoading>{t('applications.loading')}</PageLoading>
 
   const total = applications.length
   const hasApplications = !error && total > 0
-  const title = hasApplications ? `${total} ${total === 1 ? 'application' : 'applications'}` : 'Applications'
+  const title = hasApplications ? t('applications.count', { count: total }) : t('applications.title')
 
   return (
     <>
       <Band>
         <PageHeader title={title}>
-          <button className="btn-primary btn-lg" onClick={() => setShowForm(true)}>Add application</button>
+          <button className="btn-primary btn-lg" onClick={() => setShowForm(true)}>{t('applications.add')}</button>
         </PageHeader>
         {hasApplications && (
           <div className="mt-8 animate-rise [animation-delay:120ms]">
@@ -107,7 +108,7 @@ export default function ApplicationsList() {
           </Reveal>
         )}
         {hasApplications && isFiltered && visibleApplications.length > 0 && (
-          <p className="mt-4 text-muted" role="status">Showing {visibleApplications.length} of {total}</p>
+          <p className="mt-4 text-muted" role="status">{t('applications.showing', { visible: visibleApplications.length, total })}</p>
         )}
         {renderContent()}
       </div>
@@ -115,10 +116,10 @@ export default function ApplicationsList() {
       <Modal
         open={showForm}
         onClose={closeForm}
-        title="Add application"
-        description="Only company and position are required. You can fill in the rest later."
+        title={t('applications.add')}
+        description={t('applications.addHint')}
       >
-        <ApplicationForm onSubmit={handleAdd} onCancel={closeForm} submitLabel="Add application" />
+        <ApplicationForm onSubmit={handleAdd} onCancel={closeForm} submitLabel={t('applications.add')} />
       </Modal>
     </>
   )

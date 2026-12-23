@@ -1,5 +1,6 @@
 import { useForm } from 'react-hook-form'
-import { STATUS_OPTIONS } from '../utils/statuses'
+import { STATUSES, statusLabel } from '../utils/statuses'
+import { t } from '../i18n'
 
 const EMPTY_FORM = {
   company: '',
@@ -36,33 +37,37 @@ function todayString() {
   return `${now.getFullYear()}-${month}-${day}`
 }
 
-const rules = {
-  company: {
-    validate: (value) => value.trim() !== '' || 'Company is required',
-    maxLength: { value: 100, message: 'Keep it under 100 characters' },
-  },
-  position: {
-    validate: (value) => value.trim() !== '' || 'Position is required',
-    maxLength: { value: 100, message: 'Keep it under 100 characters' },
-  },
-  job_url: {
-    pattern: {
-      value: /^https?:\/\/\S+$/i,
-      message: 'Enter a full link starting with http:// or https://',
+function buildRules() {
+  return {
+    company: {
+      validate: (value) => value.trim() !== '' || t('form.companyRequired'),
+      maxLength: { value: 100, message: t('form.tooLong') },
     },
-  },
-  applied_at: {
-    validate: (value) => !value || value <= todayString() || "Date can't be in the future",
-  },
+    position: {
+      validate: (value) => value.trim() !== '' || t('form.positionRequired'),
+      maxLength: { value: 100, message: t('form.tooLong') },
+    },
+    job_url: {
+      pattern: {
+        value: /^https?:\/\/\S+$/i,
+        message: t('form.badUrl'),
+      },
+    },
+    applied_at: {
+      validate: (value) => !value || value <= todayString() || t('form.futureDate'),
+    },
+  }
 }
 
-export default function ApplicationForm({ initialValues, onSubmit, onCancel, submitLabel = 'Save' }) {
+export default function ApplicationForm({ initialValues, onSubmit, onCancel, submitLabel }) {
   const {
     register,
     handleSubmit,
     setError,
     formState: { errors, isSubmitting },
   } = useForm({ defaultValues: toFormValues(initialValues) })
+
+  const rules = buildRules()
 
   async function submit(form) {
     const { error } = await onSubmit(toDatabaseValues(form))
@@ -72,43 +77,43 @@ export default function ApplicationForm({ initialValues, onSubmit, onCancel, sub
   return (
     <form className="grid gap-4 sm:grid-cols-2" onSubmit={handleSubmit(submit)} noValidate>
       <label className="field">
-        Company *
+        {t('form.company')} *
         <input className="input" {...register('company', rules.company)} aria-invalid={!!errors.company} />
         {errors.company && <span className="text-xs font-normal text-danger">{errors.company.message}</span>}
       </label>
       <label className="field">
-        Position *
+        {t('form.position')} *
         <input className="input" {...register('position', rules.position)} aria-invalid={!!errors.position} />
         {errors.position && <span className="text-xs font-normal text-danger">{errors.position.message}</span>}
       </label>
       <label className="field">
-        Status
+        {t('status.label')}
         <select className="input" {...register('status')}>
-          {STATUS_OPTIONS.map((option) => (
-            <option key={option.value} value={option.value}>{option.label}</option>
+          {STATUSES.map((status) => (
+            <option key={status} value={status}>{statusLabel(status)}</option>
           ))}
         </select>
       </label>
       <label className="field">
-        Applied on
+        {t('form.appliedOn')}
         <input className="input" type="date" max={todayString()} {...register('applied_at', rules.applied_at)} aria-invalid={!!errors.applied_at} />
         {errors.applied_at && <span className="text-xs font-normal text-danger">{errors.applied_at.message}</span>}
       </label>
       <label className="field">
-        Location
-        <input className="input" {...register('location')} placeholder="Remote, Berlin..." />
+        {t('form.location')}
+        <input className="input" {...register('location')} placeholder={t('form.locationHint')} />
       </label>
       <label className="field">
-        Salary
+        {t('form.salary')}
         <input className="input" {...register('salary')} placeholder="€50–60k" />
       </label>
       <label className="field sm:col-span-2">
-        Job URL
+        {t('form.jobUrl')}
         <input className="input" type="url" {...register('job_url', rules.job_url)} placeholder="https://..." aria-invalid={!!errors.job_url} />
         {errors.job_url && <span className="text-xs font-normal text-danger">{errors.job_url.message}</span>}
       </label>
       <label className="field sm:col-span-2">
-        Notes
+        {t('common.notes')}
         <textarea className="input" rows="3" {...register('notes')} />
       </label>
 
@@ -117,11 +122,11 @@ export default function ApplicationForm({ initialValues, onSubmit, onCancel, sub
       <div className="flex justify-end gap-2 sm:col-span-2">
         {onCancel && (
           <button type="button" className="btn-secondary" onClick={onCancel} disabled={isSubmitting}>
-            Cancel
+            {t('common.cancel')}
           </button>
         )}
         <button type="submit" className="btn-primary px-7" disabled={isSubmitting}>
-          {isSubmitting ? 'Saving...' : submitLabel}
+          {isSubmitting ? t('common.saving') : submitLabel}
         </button>
       </div>
     </form>

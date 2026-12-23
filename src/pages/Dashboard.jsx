@@ -11,6 +11,7 @@ import Reveal from '../components/Reveal'
 import StatCard from '../components/StatCard'
 import UpcomingInterviews from '../components/UpcomingInterviews'
 import WeeklyChart from '../components/WeeklyChart'
+import { t } from '../i18n'
 
 const ADD_FORM = { add: true }
 
@@ -18,22 +19,22 @@ export default function Dashboard() {
   const { applications, loading, error, refetch } = useApplications()
   const upcoming = useUpcomingInterviews(5)
 
-  if (loading) return <PageLoading>Loading dashboard...</PageLoading>
+  if (loading) return <PageLoading>{t('dashboard.loading')}</PageLoading>
 
   if (error) {
     return (
       <PageMessage tone="error">
-        <p>Couldn't load your data: {error}</p>
-        <button className="btn-secondary" onClick={refetch}>Retry</button>
+        <p>{t('dashboard.loadError', { message: error })}</p>
+        <button className="btn-secondary" onClick={refetch}>{t('common.retry')}</button>
       </PageMessage>
     )
   }
 
   if (applications.length === 0) {
     return (
-      <PageMessage title="Welcome to Job Tracker">
-        <p>Your stats will show up here once you add applications.</p>
-        <Link to="/applications" state={ADD_FORM} className="btn-primary btn-lg">Add your first application</Link>
+      <PageMessage title={t('dashboard.welcome')}>
+        <p>{t('dashboard.welcomeText')}</p>
+        <Link to="/applications" state={ADD_FORM} className="btn-primary btn-lg">{t('applications.addFirst')}</Link>
       </PageMessage>
     )
   }
@@ -47,11 +48,11 @@ export default function Dashboard() {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
           <div>
             <h1 className="headline text-[clamp(2.75rem,6.4vw,5.5rem)]">
-              <span className="block animate-rise">{stats.applied} sent.</span>
-              <span className="block animate-rise text-coral [animation-delay:90ms]">{stats.interviewing} interviewing.</span>
-              <span className="block animate-rise [animation-delay:180ms]">{stats.offers} {stats.offers === 1 ? 'offer' : 'offers'}.</span>
+              <span className="block animate-rise">{t('dashboard.sent', { count: stats.applied })}</span>
+              <span className="block animate-rise text-coral [animation-delay:90ms]">{t('dashboard.interviewing', { count: stats.interviewing })}</span>
+              <span className="block animate-rise [animation-delay:180ms]">{t('dashboard.offers', { count: stats.offers })}</span>
             </h1>
-            <Link to="/applications" state={ADD_FORM} className="btn-primary btn-lg mt-7 animate-rise [animation-delay:270ms]">Add application</Link>
+            <Link to="/applications" state={ADD_FORM} className="btn-primary btn-lg mt-7 animate-rise [animation-delay:270ms]">{t('applications.add')}</Link>
           </div>
           <NextInterview interview={upcoming.interviews[0]} loading={upcoming.loading} error={upcoming.error} />
         </div>
@@ -67,13 +68,13 @@ export default function Dashboard() {
 
       <section className="bg-band-soft text-band-ink">
         <Reveal as="dl" className="shell grid grid-cols-2 gap-6 py-7 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-band-line">
-          <StatCard label="Total" value={stats.total} hint="including wishlist" />
-          <StatCard label="Applied" value={stats.applied} hint="sent to companies" />
-          <StatCard label="Interviewing" value={stats.interviewing} hint="right now" />
+          <StatCard label={t('dashboard.total')} value={stats.total} hint={t('dashboard.totalHint')} />
+          <StatCard label={t('status.applied')} value={stats.applied} hint={t('dashboard.appliedHint')} />
+          <StatCard label={t('dashboard.interviewingLabel')} value={stats.interviewing} hint={t('dashboard.interviewingHint')} />
           <StatCard
-            label="Response rate"
+            label={t('dashboard.responseRate')}
             value={stats.responseRate === null ? '—' : `${stats.responseRate}%`}
-            hint="interview, offer or rejection"
+            hint={t('dashboard.responseRateHint')}
           />
         </Reveal>
       </section>

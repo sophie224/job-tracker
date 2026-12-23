@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import AuthLayout from '../components/AuthLayout'
-
-const HEADLINE = ['Locked out?', 'A link gets', 'you back in.']
+import { errorText } from '../utils/errorText'
+import { t } from '../i18n'
 
 export default function ForgotPassword() {
   const { requestPasswordReset } = useAuth()
@@ -13,6 +13,8 @@ export default function ForgotPassword() {
   const [error, setError] = useState(null)
   const [sent, setSent] = useState(false)
 
+  const headline = [t('auth.forgot1'), t('auth.forgot2'), t('auth.forgot3')]
+
   async function handleSubmit(event) {
     event.preventDefault()
     setSubmitting(true)
@@ -21,7 +23,7 @@ export default function ForgotPassword() {
     const { error } = await requestPasswordReset(email)
 
     if (error) {
-      setError(error.message)
+      setError(errorText(error))
     } else {
       setSent(true)
     }
@@ -30,30 +32,29 @@ export default function ForgotPassword() {
 
   if (sent) {
     return (
-      <AuthLayout title="Check your email" headline={HEADLINE} scene="mail">
+      <AuthLayout title={t('auth.checkEmail')} headline={headline} scene="mail">
         <div className="flex flex-col gap-4 text-ink-soft">
           <p>
-            If there's an account for <strong>{email}</strong>, we sent it a link to set a new password.
-            It can take a few minutes, so check your spam folder too.
+            {t('auth.resetSent')} <strong>{email}</strong>
           </p>
           <button type="button" className="btn-secondary btn-lg" onClick={() => setSent(false)}>
-            Try a different email
+            {t('auth.differentEmail')}
           </button>
-          <Link to="/login" className="text-center text-sm text-link">Back to login</Link>
+          <Link to="/login" className="text-center text-sm text-link">{t('auth.backToLogin')}</Link>
         </div>
       </AuthLayout>
     )
   }
 
   return (
-    <AuthLayout title="Forgot your password?" headline={HEADLINE} scene="mail">
+    <AuthLayout title={t('auth.forgotTitle')} headline={headline} scene="mail">
       <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
         <p className="-mt-1 text-sm text-muted">
-          Enter the email you signed up with and we'll send you a link to set a new password.
+          {t('auth.forgotText')}
         </p>
 
         <label className="field">
-          Email
+          {t('auth.email')}
           <input
             className="input"
             type="email"
@@ -67,10 +68,10 @@ export default function ForgotPassword() {
         {error && <p className="notice-error" role="alert">{error}</p>}
 
         <button type="submit" className="btn-primary btn-lg mt-1" disabled={submitting}>
-          {submitting ? 'Sending link...' : 'Send reset link'}
+          {submitting ? t('auth.sendingLink') : t('auth.sendLink')}
         </button>
 
-        <Link to="/login" className="text-center text-sm text-link">Back to login</Link>
+        <Link to="/login" className="text-center text-sm text-link">{t('auth.backToLogin')}</Link>
       </form>
     </AuthLayout>
   )

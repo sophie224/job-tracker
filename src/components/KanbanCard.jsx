@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { interviewTypeLabel } from '../utils/interviewTypes'
 import { formatMonthDay } from '../utils/dateTime'
+import { t } from '../i18n'
 
 export default function KanbanCard({ application, nextInterview, isOverlay = false }) {
   const { id, company, position, location } = application
@@ -17,7 +18,10 @@ export default function KanbanCard({ application, nextInterview, isOverlay = fal
       <p className={`text-sm ${isOverlay ? '' : 'text-band-muted'}`}>{company}</p>
       {nextInterview ? (
         <p className={`mt-1 text-sm font-semibold ${isOverlay ? '' : 'text-interview'}`}>
-          {interviewTypeLabel(nextInterview.type)} on {formatMonthDay(nextInterview.scheduled_at)}
+          {t('board.interviewOn', {
+            type: interviewTypeLabel(nextInterview.type),
+            date: formatMonthDay(nextInterview.scheduled_at),
+          })}
         </p>
       ) : (
         location && <p className={`mt-1 text-sm font-semibold ${isOverlay ? '' : 'text-band-muted'}`}>{location}</p>

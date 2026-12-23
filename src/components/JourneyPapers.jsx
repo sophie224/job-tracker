@@ -1,4 +1,5 @@
 import PaperSheet from './PaperSheet'
+import { t } from '../i18n'
 
 function Drop({ delay, children }) {
   return (
@@ -28,14 +29,14 @@ export default function JourneyPapers() {
       </Drop>
       <Drop delay={1000}>
         <path d="M716 62h88v48h-50l-16 18v-18h-22z" className="fill-paper" />
-        <text x="729" y="92" fontSize="18" fontWeight="700" className="fill-band">Why us?</text>
+        <text x="729" y="92" fontSize="18" fontWeight="700" className="fill-band">{t('home.question')}</text>
       </Drop>
       <Drop delay={1350}>
         <path d="M832 98h84v44h-14v16l-16-16h-54z" className="fill-interview" />
-        <text x="845" y="126" fontSize="18" fontWeight="700" className="fill-band">Gladly.</text>
+        <text x="845" y="126" fontSize="18" fontWeight="700" className="fill-band">{t('home.answer')}</text>
       </Drop>
       <Drop delay={1500}>
-        <PaperSheet x={1000} y={158} rotate={-5} width={92} height={106} title="Offer" lines={[62, 46]}>
+        <PaperSheet x={1000} y={158} rotate={-5} width={92} height={106} title={t('home.offerPaper')} lines={[62, 46]}>
           <path
             d="M12 88c8-16 14-14 12-2s8 0 14-7 6 9 14 3 10-2 16-4"
             fill="none"

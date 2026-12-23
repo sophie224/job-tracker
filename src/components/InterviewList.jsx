@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import InterviewForm from './InterviewForm'
 import InterviewItem from './InterviewItem'
+import { t } from '../i18n'
 
 function heading(count) {
-  if (count === 0) return 'Interviews'
-  return `${count} ${count === 1 ? 'interview' : 'interviews'}`
+  return count === 0 ? t('interviews.title') : t('interviews.count', { count })
 }
 
 export default function InterviewList({ interviews, onAdd, onUpdate, onDelete, startAdding = false }) {
@@ -21,17 +21,17 @@ export default function InterviewList({ interviews, onAdd, onUpdate, onDelete, s
     <section>
       <header className="mb-6 flex min-h-11 flex-wrap items-center justify-between gap-3">
         <h2 className="section-title">{heading(interviews.length)}</h2>
-        {!adding && <button className="btn-primary" onClick={() => setAdding(true)}>Add interview</button>}
+        {!adding && <button className="btn-primary" onClick={() => setAdding(true)}>{t('interviews.add')}</button>}
       </header>
 
       {adding && (
         <div className="mb-7">
-          <InterviewForm onSubmit={handleAdd} onCancel={() => setAdding(false)} submitLabel="Add interview" />
+          <InterviewForm onSubmit={handleAdd} onCancel={() => setAdding(false)} submitLabel={t('interviews.add')} />
         </div>
       )}
 
       {interviews.length === 0 && !adding && (
-        <p className="text-muted">No interviews yet. Add one when a company gets back to you.</p>
+        <p className="text-muted">{t('interviews.empty')}</p>
       )}
 
       {interviews.length > 0 && (

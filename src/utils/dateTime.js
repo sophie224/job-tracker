@@ -1,3 +1,5 @@
+import { getLocale, t } from '../i18n/index.js'
+
 function pad(number) {
   return String(number).padStart(2, '0')
 }
@@ -13,7 +15,7 @@ export function fromDateTimeLocal(value) {
 }
 
 export function formatDateTime(timestamp) {
-  return new Date(timestamp).toLocaleString(undefined, {
+  return new Date(timestamp).toLocaleString(getLocale(), {
     weekday: 'short',
     year: 'numeric',
     month: 'short',
@@ -24,11 +26,11 @@ export function formatDateTime(timestamp) {
 }
 
 export function formatTime(value) {
-  return new Date(value).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
+  return new Date(value).toLocaleTimeString(getLocale(), { hour: 'numeric', minute: '2-digit' })
 }
 
 export function formatDayAndTime(value) {
-  const weekday = new Date(value).toLocaleDateString(undefined, { weekday: 'short' })
+  const weekday = new Date(value).toLocaleDateString(getLocale(), { weekday: 'short' })
   return `${weekday}, ${formatTime(value)}`
 }
 
@@ -39,12 +41,12 @@ function startOfDay(value) {
 
 export function relativeDay(value, today = new Date()) {
   const days = Math.round((startOfDay(value) - startOfDay(today)) / 86400000)
-  if (days === 0) return 'Today'
-  if (days === 1) return 'Tomorrow'
-  if (days > 1) return `In ${days} days`
-  return 'Past'
+  if (days === 0) return t('day.today')
+  if (days === 1) return t('day.tomorrow')
+  if (days > 1) return t('day.inDays', { count: days })
+  return t('day.past')
 }
 
 export function formatMonthDay(value) {
-  return new Date(value).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
+  return new Date(value).toLocaleDateString(getLocale(), { month: 'short', day: 'numeric' })
 }

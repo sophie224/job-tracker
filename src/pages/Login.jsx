@@ -3,6 +3,8 @@ import { Link, Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import AuthLayout from '../components/AuthLayout'
 import PageLoading from '../components/PageLoading'
+import { errorText } from '../utils/errorText'
+import { t } from '../i18n'
 
 export default function Login() {
   const { user, loading, signIn, signInAsDemo } = useAuth()
@@ -31,7 +33,7 @@ export default function Login() {
     const { error } = await signIn(email, password)
 
     if (error) {
-      setError(error.message)
+      setError(errorText(error))
     }
     setSubmitting(false)
   }
@@ -43,16 +45,16 @@ export default function Login() {
     const { error } = await signInAsDemo()
 
     if (error) {
-      setError(`The demo account isn't available right now (${error.message}).`)
+      setError(t('demo.unavailable', { message: error.message }))
     }
     setSubmitting(false)
   }
 
   return (
-    <AuthLayout title="Log in" headline={['Pick up', 'where you', 'left off.']} scene="cv">
+    <AuthLayout title={t('auth.logIn')} headline={[t('auth.login1'), t('auth.login2'), t('auth.login3')]} scene="cv">
       <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
         <label className="field">
-          Email
+          {t('auth.email')}
           <input
             className="input"
             type="email"
@@ -64,7 +66,7 @@ export default function Login() {
         </label>
 
         <label className="field">
-          Password
+          {t('auth.password')}
           <input
             className="input"
             type="password"
@@ -76,24 +78,24 @@ export default function Login() {
         </label>
 
         <Link to="/forgot-password" className="-mt-1 self-end text-sm text-link">
-          Forgot password?
+          {t('auth.forgotLink')}
         </Link>
 
         {error && <p className="notice-error" role="alert">{error}</p>}
 
         <button type="submit" className="btn-primary btn-lg mt-1" disabled={submitting}>
-          {submitting ? 'Logging in...' : 'Log in'}
+          {submitting ? t('auth.loggingIn') : t('auth.logIn')}
         </button>
 
         <button type="button" className="btn-secondary btn-lg" onClick={handleDemo} disabled={submitting}>
-          Explore the demo
+          {t('demo.open')}
         </button>
         <p className="-mt-2 text-center text-sm text-muted">
-          Opens a sample account. No sign-up needed.
+          {t('demo.hint')}
         </p>
 
         <p className="text-center text-ink">
-          No account yet? <Link to="/signup" className="text-link">Sign up</Link>
+          {t('auth.noAccount')} <Link to="/signup" className="text-link">{t('auth.signUp')}</Link>
         </p>
       </form>
     </AuthLayout>

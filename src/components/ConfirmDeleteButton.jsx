@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import Modal from './Modal'
+import { t } from '../i18n'
 
 export default function ConfirmDeleteButton({
   onConfirm,
-  label = 'Delete',
-  title = 'Delete this?',
-  description = "You can't undo this.",
-  confirmLabel = 'Delete',
+  label = t('common.delete'),
+  title,
+  description,
+  confirmLabel,
   className = 'btn-secondary',
 }) {
   const [open, setOpen] = useState(false)
@@ -52,10 +53,10 @@ export default function ConfirmDeleteButton({
 
         <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <button type="button" className="btn-secondary" onClick={close} disabled={deleting} autoFocus>
-            Cancel
+            {t('common.cancel')}
           </button>
           <button type="button" className="btn-primary" onClick={handleConfirm} disabled={deleting}>
-            {deleting ? 'Deleting...' : confirmLabel}
+            {deleting ? t('common.deleting') : confirmLabel}
           </button>
         </div>
       </Modal>

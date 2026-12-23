@@ -3,10 +3,10 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import AuthLayout from '../components/AuthLayout'
 import PageLoading from '../components/PageLoading'
+import { errorText } from '../utils/errorText'
 import { isDemoUser } from '../utils/demo'
 import { passwordProblem } from '../utils/password'
-
-const HEADLINE = ['New password,', 'same job', 'hunt.']
+import { t } from '../i18n'
 
 export default function ResetPassword() {
   const { user, loading, updatePassword } = useAuth()
@@ -20,17 +20,19 @@ export default function ResetPassword() {
 
   const linkFailed = new URLSearchParams(hash.slice(1)).has('error')
 
+  const headline = [t('auth.reset1'), t('auth.reset2'), t('auth.reset3')]
+
   if (loading) {
     return <PageLoading />
   }
 
   if (linkFailed || !user) {
     return (
-      <AuthLayout title="This link doesn't work" headline={HEADLINE} scene="mail">
+      <AuthLayout title={t('auth.linkFailed')} headline={headline} scene="mail">
         <div className="flex flex-col gap-4 text-ink-soft">
-          <p>Password reset links work once and expire after a while. Request a new one to continue.</p>
-          <Link to="/forgot-password" className="btn-primary btn-lg">Get a new link</Link>
-          <Link to="/login" className="text-center text-sm text-link">Back to login</Link>
+          <p>{t('auth.linkFailedText')}</p>
+          <Link to="/forgot-password" className="btn-primary btn-lg">{t('auth.newLink')}</Link>
+          <Link to="/login" className="text-center text-sm text-link">{t('auth.backToLogin')}</Link>
         </div>
       </AuthLayout>
     )
@@ -55,19 +57,19 @@ export default function ResetPassword() {
     setSubmitting(false)
 
     if (error) {
-      setError(error.message)
+      setError(errorText(error))
       return
     }
     navigate('/dashboard', { replace: true })
   }
 
   return (
-    <AuthLayout title="Set a new password" headline={HEADLINE} scene="mail">
+    <AuthLayout title={t('auth.resetTitle')} headline={headline} scene="mail">
       <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
-        <p className="-mt-1 text-sm text-muted">For {user.email}</p>
+        <p className="-mt-1 text-sm text-muted">{t('auth.resetFor', { email: user.email })}</p>
 
         <label className="field">
-          New password
+          {t('auth.newPassword')}
           <input
             className="input"
             type="password"
@@ -79,7 +81,7 @@ export default function ResetPassword() {
         </label>
 
         <label className="field">
-          Confirm new password
+          {t('auth.confirmNewPassword')}
           <input
             className="input"
             type="password"
@@ -93,7 +95,7 @@ export default function ResetPassword() {
         {error && <p className="notice-error" role="alert">{error}</p>}
 
         <button type="submit" className="btn-primary btn-lg mt-1" disabled={submitting}>
-          {submitting ? 'Saving...' : 'Save new password'}
+          {submitting ? t('common.saving') : t('auth.savePassword')}
         </button>
       </form>
     </AuthLayout>

@@ -11,12 +11,13 @@ import {
 } from '@dnd-kit/core'
 import { useApplications } from '../hooks/useApplications'
 import { useUpcomingInterviews } from '../hooks/useInterviews'
-import { STATUS_OPTIONS } from '../utils/statuses'
+import { STATUSES, statusLabel } from '../utils/statuses'
 import KanbanColumn from '../components/KanbanColumn'
 import KanbanCard from '../components/KanbanCard'
 import PageHeader from '../components/PageHeader'
 import PageLoading from '../components/PageLoading'
 import PageMessage from '../components/PageMessage'
+import { t } from '../i18n'
 
 function firstByApplication(interviews) {
   const first = new Map()
@@ -39,22 +40,22 @@ export default function Board() {
     useSensor(KeyboardSensor),
   )
 
-  if (loading) return <PageLoading>Loading board...</PageLoading>
+  if (loading) return <PageLoading>{t('board.loading')}</PageLoading>
 
   if (error) {
     return (
       <PageMessage tone="error">
-        <p>Couldn't load applications: {error}</p>
-        <button className="btn-secondary" onClick={refetch}>Retry</button>
+        <p>{t('applications.loadError', { message: error })}</p>
+        <button className="btn-secondary" onClick={refetch}>{t('common.retry')}</button>
       </PageMessage>
     )
   }
 
   if (applications.length === 0) {
     return (
-      <PageMessage title="Your board is empty">
-        <p>Add an application and it shows up here in its status column.</p>
-        <Link to="/applications" state={{ add: true }} className="btn-primary btn-lg">Add your first application</Link>
+      <PageMessage title={t('board.emptyTitle')}>
+        <p>{t('board.emptyText')}</p>
+        <Link to="/applications" state={{ add: true }} className="btn-primary btn-lg">{t('applications.addFirst')}</Link>
       </PageMessage>
     )
   }
@@ -80,22 +81,22 @@ export default function Board() {
 
     const { error } = await updateApplicationOptimistic(application.id, { status: newStatus })
     if (error) {
-      setSaveError(`Couldn't move "${application.position}": ${error.message}`)
+      setSaveError(t('board.moveError', { name: application.position, message: error.message }))
     }
   }
 
   return (
     <section className="flex-1 bg-band text-band-ink">
       <div className="shell py-9 lg:py-12">
-        <PageHeader title="Board" description="Drag a card to another column to change its status.">
-          <Link to="/applications" state={{ add: true }} className="btn-primary btn-lg">Add application</Link>
+        <PageHeader title={t('board.title')} description={t('board.hint')}>
+          <Link to="/applications" state={{ add: true }} className="btn-primary btn-lg">{t('applications.add')}</Link>
         </PageHeader>
 
         {saveError && (
           <p className="notice-error mt-5" role="alert">{saveError}</p>
         )}
         {interviewsError && (
-          <p className="notice-error mt-5">Couldn't load interview dates: {interviewsError}</p>
+          <p className="notice-error mt-5">{t('board.datesError', { message: interviewsError })}</p>
         )}
 
         <DndContext
@@ -106,13 +107,13 @@ export default function Board() {
         >
           <div className="-mx-5 mt-8 overflow-x-auto px-5 pb-4 [scrollbar-color:var(--color-band-line-strong)_transparent] sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10">
             <div className="grid min-w-[70rem] grid-cols-5 gap-x-5">
-              {STATUS_OPTIONS.map(({ value, label }, index) => (
+              {STATUSES.map((status, index) => (
                 <KanbanColumn
-                  key={value}
-                  status={value}
-                  label={label}
-                delay={100 + index * 80}
-                  applications={applications.filter((app) => app.status === value)}
+                  key={status}
+                  status={status}
+                  label={statusLabel(status)}
+                  delay={100 + index * 80}
+                  applications={applications.filter((app) => app.status === status)}
                   interviewsByApplication={interviewsByApplication}
                 />
               ))}

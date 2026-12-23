@@ -1,4 +1,5 @@
-import { STATUS_OPTIONS } from './statuses'
+import { getLocale } from '../i18n/index.js'
+import { STATUSES, statusLabel } from './statuses.js'
 
 const RESPONDED = ['interview', 'offer', 'rejected']
 
@@ -18,10 +19,10 @@ export function computeStats(applications) {
 }
 
 export function countByStatus(applications) {
-  return STATUS_OPTIONS.map(({ value, label }) => ({
-    status: value,
-    label,
-    count: applications.filter((app) => app.status === value).length,
+  return STATUSES.map((status) => ({
+    status,
+    label: statusLabel(status),
+    count: applications.filter((app) => app.status === status).length,
   }))
 }
 
@@ -49,7 +50,7 @@ export function countByWeek(applications, weeks = 8, today = new Date()) {
     start.setDate(thisWeek.getDate() - i * 7)
     buckets.push({
       key: toKey(start),
-      label: start.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
+      label: start.toLocaleDateString(getLocale(), { month: 'short', day: 'numeric' }),
       count: 0,
     })
   }
