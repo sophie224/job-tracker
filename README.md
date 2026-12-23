@@ -68,14 +68,6 @@ application from wishlist to offer, schedule interviews, and see your progress o
    ```
    and open http://localhost:5173.
 
-## Database security
-
-[`supabase/security.sql`](supabase/security.sql) brings an existing database in line with the rules in `schema.sql`:
-it replaces the policies on `applications` and `interviews`, sets up the private `documents` bucket and lists
-every policy at the end. It is safe to run more than once.
-
-If you deploy with your own Supabase project, change its address in the `Content-Security-Policy` in `vercel.json`.
-
 ## Demo account
 
 Anyone can try the app without signing up: the home and login pages have an **Explore the demo** button
@@ -95,6 +87,14 @@ and the script marks the demo user with `demo: true` in its app metadata (which 
 storage policies that refuse uploads from it.
 
 To reset the demo by hand, run `select private.reset_demo_data();` in the SQL Editor.
+
+## Database security
+
+[`supabase/security.sql`](supabase/security.sql) brings an existing database in line with the rules in `schema.sql`:
+it replaces the policies on `applications` and `interviews`, sets up the private `documents` bucket and lists
+every policy at the end. It is safe to run more than once.
+
+If you deploy with your own Supabase project, change its address in the `Content-Security-Policy` in `vercel.json`.
 
 ## Tests
 
