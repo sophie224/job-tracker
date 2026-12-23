@@ -16,7 +16,7 @@ export default function StageTabs({ active, counts, onSelect }) {
             type="button"
             onClick={() => onSelect(status)}
             aria-pressed={selected}
-            className={`relative flex cursor-pointer flex-col items-center gap-2 rounded-lg pt-2 pb-1.5 text-[0.8125rem] leading-tight font-bold ${
+            className={`relative flex cursor-pointer flex-col items-center gap-2 rounded-lg pt-2 pb-1.5 text-[0.8125rem] leading-tight font-bold [font-stretch:62.5%] ${
               selected ? 'text-band-ink' : 'text-band-muted'
             }`}
           >

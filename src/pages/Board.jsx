@@ -9,6 +9,7 @@ import {
   useSensor,
   useSensors,
 } from '@dnd-kit/core'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { useApplications } from '../hooks/useApplications'
 import { useUpcomingInterviews } from '../hooks/useInterviews'
 import { STATUSES, statusLabel } from '../utils/statuses'
@@ -29,6 +30,7 @@ function firstByApplication(interviews) {
 }
 
 export default function Board() {
+  usePageTitle(t('board.title'))
   const { applications, loading, error, updateApplicationOptimistic, refetch } =
     useApplications()
   const { interviews, error: interviewsError } = useUpcomingInterviews(100)

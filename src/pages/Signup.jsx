@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { useAuth } from '../hooks/useAuth'
 import AuthLayout from '../components/AuthLayout'
 import PageLoading from '../components/PageLoading'
@@ -8,6 +9,7 @@ import { passwordProblem } from '../utils/password'
 import { t } from '../i18n'
 
 export default function Signup() {
+  usePageTitle(t('auth.createAccount'))
   const { user, loading, signUp } = useAuth()
 
   const [email, setEmail] = useState('')
@@ -108,6 +110,10 @@ export default function Signup() {
         <button type="submit" className="btn-primary btn-lg mt-1" disabled={submitting}>
           {submitting ? t('auth.creatingAccount') : t('auth.signUp')}
         </button>
+
+        <p className="text-center text-sm text-muted">
+          {t('privacy.signupNote')} <Link to="/privacy" className="text-link">{t('privacy.link')}</Link>
+        </p>
 
         <p className="text-center text-ink">
           {t('auth.haveAccount')} <Link to="/login" className="text-link">{t('auth.logIn')}</Link>

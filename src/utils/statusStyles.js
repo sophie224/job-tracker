@@ -1,6 +1,7 @@
 export const STATUS_STYLES = {
   wishlist: {
     solid: 'bg-wishlist',
+    stage: 'bg-stage-wishlist',
     fill: 'fill-wishlist',
     stroke: 'stroke-wishlist',
     stageFill: 'fill-stage-wishlist',
@@ -8,6 +9,7 @@ export const STATUS_STYLES = {
   },
   applied: {
     solid: 'bg-applied',
+    stage: 'bg-stage-applied',
     fill: 'fill-applied',
     stroke: 'stroke-applied',
     stageFill: 'fill-stage-applied',
@@ -15,6 +17,7 @@ export const STATUS_STYLES = {
   },
   interview: {
     solid: 'bg-interview',
+    stage: 'bg-stage-interview',
     fill: 'fill-interview',
     stroke: 'stroke-interview',
     stageFill: 'fill-stage-interview',
@@ -22,6 +25,7 @@ export const STATUS_STYLES = {
   },
   offer: {
     solid: 'bg-offer',
+    stage: 'bg-stage-offer',
     fill: 'fill-offer',
     stroke: 'stroke-offer',
     stageFill: 'fill-stage-offer',
@@ -29,6 +33,7 @@ export const STATUS_STYLES = {
   },
   rejected: {
     solid: 'bg-rejected',
+    stage: 'bg-stage-rejected',
     fill: 'fill-rejected',
     stroke: 'stroke-rejected',
     stageFill: 'fill-stage-rejected',

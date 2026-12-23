@@ -1,5 +1,4 @@
-import { getLocale } from '../i18n/index.js'
-import { toDateString } from './dateTime.js'
+import { formatMonthDay, toDateString } from './dateTime.js'
 import { STATUSES, statusLabel } from './statuses.js'
 
 const RESPONDED = ['interview', 'offer', 'rejected']
@@ -43,7 +42,7 @@ export function countByWeek(applications, weeks = 8, today = new Date()) {
     start.setDate(thisWeek.getDate() - i * 7)
     buckets.push({
       key: toDateString(start),
-      label: start.toLocaleDateString(getLocale(), { month: 'short', day: 'numeric' }),
+      label: formatMonthDay(start),
       count: 0,
     })
   }

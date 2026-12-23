@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { useAuth } from '../hooks/useAuth'
 import AuthLayout from '../components/AuthLayout'
 import { errorText } from '../utils/errorText'
 import { t } from '../i18n'
 
 export default function ForgotPassword() {
+  usePageTitle(t('auth.forgotTitle'))
   const { requestPasswordReset } = useAuth()
 
   const [email, setEmail] = useState('')

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { useAuth } from '../hooks/useAuth'
 import AuthLayout from '../components/AuthLayout'
 import PageLoading from '../components/PageLoading'
@@ -9,6 +10,7 @@ import { passwordProblem } from '../utils/password'
 import { t } from '../i18n'
 
 export default function ResetPassword() {
+  usePageTitle(t('auth.resetTitle'))
   const { user, loading, updatePassword } = useAuth()
   const { hash } = useLocation()
   const navigate = useNavigate()

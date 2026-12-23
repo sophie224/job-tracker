@@ -1,13 +1,19 @@
 import { Link } from 'react-router-dom'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { useApplications } from '../hooks/useApplications'
+import { useStatusChanges } from '../hooks/useStatusChanges'
 import { useUpcomingInterviews } from '../hooks/useInterviews'
 import { computeStats, countByStatus, countByWeek } from '../utils/dashboardStats'
+import { toDateString } from '../utils/dateTime'
+import { findFollowUps } from '../utils/followUps'
 import Band from '../components/Band'
+import FollowUps from '../components/FollowUps'
 import JourneyMap from '../components/JourneyMap'
 import NextInterview from '../components/NextInterview'
 import PageLoading from '../components/PageLoading'
 import PageMessage from '../components/PageMessage'
 import Reveal from '../components/Reveal'
+import StageTimes from '../components/StageTimes'
 import StatCard from '../components/StatCard'
 import UpcomingInterviews from '../components/UpcomingInterviews'
 import WeeklyChart from '../components/WeeklyChart'
@@ -16,8 +22,10 @@ import { t } from '../i18n'
 const ADD_FORM = { add: true }
 
 export default function Dashboard() {
-  const { applications, loading, error, refetch } = useApplications()
-  const upcoming = useUpcomingInterviews(5)
+  usePageTitle(t('nav.dashboard'))
+  const { applications, loading, error, refetch, updateApplication } = useApplications()
+  const upcoming = useUpcomingInterviews(100)
+  const history = useStatusChanges()
 
   if (loading) return <PageLoading>{t('dashboard.loading')}</PageLoading>
 
@@ -41,6 +49,11 @@ export default function Dashboard() {
 
   const stats = computeStats(applications)
   const counts = countByStatus(applications)
+  const followUps = upcoming.loading ? [] : findFollowUps(applications, upcoming.interviews)
+
+  function markFollowedUp(application) {
+    return updateApplication(application.id, { followed_up_at: toDateString() })
+  }
 
   return (
     <>
@@ -79,9 +92,18 @@ export default function Dashboard() {
         </Reveal>
       </section>
 
-      <div className="shell grid gap-12 py-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-18 lg:py-14">
-        <Reveal className="min-w-0"><WeeklyChart data={countByWeek(applications)} /></Reveal>
-        <Reveal delay={120}><UpcomingInterviews {...upcoming} /></Reveal>
+      <div className="shell flex flex-col gap-12 py-12 lg:gap-16 lg:py-14">
+        <FollowUps followUps={followUps} onDone={markFollowedUp} />
+
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-18">
+          <div className="flex min-w-0 flex-col gap-12 lg:gap-16">
+            <Reveal><WeeklyChart data={countByWeek(applications)} /></Reveal>
+            <Reveal><StageTimes {...history} /></Reveal>
+          </div>
+          <Reveal delay={120}>
+            <UpcomingInterviews {...upcoming} interviews={upcoming.interviews.slice(0, 5)} />
+          </Reveal>
+        </div>
       </div>
     </>
   )

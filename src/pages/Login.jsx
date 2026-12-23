@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { useAuth } from '../hooks/useAuth'
 import AuthLayout from '../components/AuthLayout'
 import PageLoading from '../components/PageLoading'
@@ -7,6 +8,7 @@ import { errorText } from '../utils/errorText'
 import { t } from '../i18n'
 
 export default function Login() {
+  usePageTitle(t('auth.logIn'))
   const { user, loading, signIn, signInAsDemo } = useAuth()
   const location = useLocation()
 

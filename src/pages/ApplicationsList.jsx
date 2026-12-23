@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useApplications } from '../hooks/useApplications'
 import { useApplicationFilters } from '../hooks/useApplicationFilters'
@@ -17,6 +18,7 @@ import PageMessage from '../components/PageMessage'
 import { t } from '../i18n'
 
 export default function ApplicationsList() {
+  usePageTitle(t('applications.title'))
   const { applications, loading, error, addApplication, updateApplication, refetch } =
     useApplications()
   const { filters, setFilter, clearFilters, isFiltered } = useApplicationFilters()

@@ -7,7 +7,8 @@ function heading(count) {
   return count === 0 ? t('interviews.title') : t('interviews.count', { count })
 }
 
-export default function InterviewList({ interviews, onAdd, onUpdate, onDelete, startAdding = false }) {
+export default function InterviewList({ application, onAdd, onUpdate, onDelete, startAdding = false }) {
+  const { interviews } = application
   const [adding, setAdding] = useState(startAdding)
   const [now] = useState(() => Date.now())
 
@@ -40,6 +41,7 @@ export default function InterviewList({ interviews, onAdd, onUpdate, onDelete, s
             <InterviewItem
               key={interview.id}
               interview={interview}
+              application={application}
               isPast={new Date(interview.scheduled_at).getTime() < now}
               onUpdate={onUpdate}
               onDelete={onDelete}

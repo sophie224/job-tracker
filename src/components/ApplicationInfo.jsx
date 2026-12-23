@@ -1,4 +1,4 @@
-import { formatDate } from '../utils/formatDate'
+import { formatDate } from '../utils/dateTime'
 import { t } from '../i18n'
 
 function Fact({ label, children }) {

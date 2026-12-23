@@ -1,4 +1,4 @@
-import { getLocale } from '../i18n'
+import { monthName } from '../utils/dateTime'
 
 export default function CalendarLeaf({ date, muted = false }) {
   const day = new Date(date)
@@ -10,7 +10,7 @@ export default function CalendarLeaf({ date, muted = false }) {
       }`}
     >
       <span className="block bg-brand text-sm leading-5 font-bold text-white">
-        {day.toLocaleDateString(getLocale(), { month: 'short' })}
+        {monthName(day, 'short')}
       </span>
       <span className="block text-3xl leading-9.5 font-extrabold">{day.getDate()}</span>
     </span>

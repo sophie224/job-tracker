@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useApplication } from '../hooks/useApplication'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { useAuth } from '../hooks/useAuth'
 import ApplicationInfo from '../components/ApplicationInfo'
 import ApplicationForm from '../components/ApplicationForm'
@@ -14,6 +15,7 @@ import PageHeader from '../components/PageHeader'
 import PageLoading from '../components/PageLoading'
 import PageMessage from '../components/PageMessage'
 import Reveal from '../components/Reveal'
+import StatusHistory from '../components/StatusHistory'
 import StageProgress from '../components/StageProgress'
 import { isDemoUser } from '../utils/demo'
 import { t } from '../i18n'
@@ -34,6 +36,7 @@ export default function ApplicationDetail() {
     updateInterview,
     deleteInterview,
   } = useApplication(id)
+  usePageTitle(application ? t('applications.positionAt', application) : t('applications.title'))
   const [editing, setEditing] = useState(false)
 
   const backLink = (
@@ -111,10 +114,11 @@ export default function ApplicationDetail() {
           {!isDemoUser(user) && (
             <CvSection application={application} updateApplication={updateApplication} />
           )}
+          <StatusHistory applicationId={application.id} currentStatus={application.status} />
         </Reveal>
         <Reveal delay={120}>
           <InterviewList
-            interviews={application.interviews}
+            application={application}
             onAdd={addInterview}
             onUpdate={updateInterview}
             onDelete={deleteInterview}

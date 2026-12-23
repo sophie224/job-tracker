@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import Reveal from './Reveal'
 import StageTrack from './StageTrack'
 import StatusSelect from './StatusSelect'
-import { formatDate } from '../utils/formatDate'
+import { formatDate } from '../utils/dateTime'
 import { t } from '../i18n'
 
 export default function ApplicationCard({ application, onStatusChange, delay }) {
@@ -31,7 +31,7 @@ export default function ApplicationCard({ application, onStatusChange, delay }) 
 
       <StageTrack status={status} />
 
-      <div className="flex items-start gap-2.5">
+      <div className="flex flex-wrap items-start gap-2.5">
         <Link to={`/applications/${id}`} state={{ addInterview: true }} className="btn-secondary">
           {t('interviews.add')}
         </Link>

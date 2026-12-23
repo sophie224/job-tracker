@@ -15,7 +15,7 @@ export default function PublicHeader() {
           <Link to="/#features" className={`${LINK} hidden md:inline`}>{t('nav.features')}</Link>
           <LanguageButton />
           <Link to="/login" className={LINK}>{t('nav.logIn')}</Link>
-          <Link to="/signup" className="btn-primary">{t('nav.signUp')}</Link>
+          <Link to="/signup" className="btn-primary max-sm:hidden">{t('nav.signUp')}</Link>
         </nav>
       </div>
     </header>
