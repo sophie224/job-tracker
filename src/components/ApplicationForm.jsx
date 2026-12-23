@@ -1,4 +1,5 @@
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
+import DateInput from './DateInput'
 import { STATUSES, statusLabel } from '../utils/statuses'
 import { withAppliedDate } from '../utils/appliedDate'
 import { toDateString } from '../utils/dateTime'
@@ -57,6 +58,7 @@ function buildRules() {
 export default function ApplicationForm({ initialValues, draft, onSubmit, onCancel, submitLabel }) {
   const {
     register,
+    control,
     handleSubmit,
     setError,
     getValues,
@@ -65,6 +67,7 @@ export default function ApplicationForm({ initialValues, draft, onSubmit, onCanc
   } = useForm({ defaultValues: { ...toFormValues(initialValues), ...draft.read() } })
 
   const rules = buildRules()
+  const appliedAt = useWatch({ control, name: 'applied_at' })
 
   function fillAppliedDate(event) {
     const current = { applied_at: getValues('applied_at') }
@@ -99,7 +102,7 @@ export default function ApplicationForm({ initialValues, draft, onSubmit, onCanc
       </label>
       <label className="field">
         {t('form.appliedOn')}
-        <input className="input" type="date" max={toDateString()} {...register('applied_at', rules.applied_at)} aria-invalid={!!errors.applied_at} />
+        <DateInput empty={!appliedAt} max={toDateString()} {...register('applied_at', rules.applied_at)} aria-invalid={!!errors.applied_at} />
         {errors.applied_at && <span className="text-xs font-normal text-danger">{errors.applied_at.message}</span>}
       </label>
       <label className="field">

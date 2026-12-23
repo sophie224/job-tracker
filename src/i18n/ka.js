@@ -174,6 +174,8 @@ export default {
   'form.tooLong': 'მაქსიმუმ 100 სიმბოლო',
   'form.badUrl': 'ჩაწერე სრული ბმული, http:// ან https:// დასაწყისით',
   'form.futureDate': 'თარიღი მომავალში ვერ იქნება',
+  'form.chooseDate': 'აირჩიე თარიღი',
+  'form.chooseDateTime': 'აირჩიე თარიღი და დრო',
 
   'detail.back': 'ყველა განაცხადი',
   'detail.loading': 'განაცხადი იტვირთება...',

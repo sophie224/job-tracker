@@ -174,6 +174,8 @@ export default {
   'form.tooLong': 'Keep it under 100 characters',
   'form.badUrl': 'Enter a full link starting with http:// or https://',
   'form.futureDate': "Date can't be in the future",
+  'form.chooseDate': 'Pick a date',
+  'form.chooseDateTime': 'Pick a date and time',
 
   'detail.back': 'All applications',
   'detail.loading': 'Loading application...',
