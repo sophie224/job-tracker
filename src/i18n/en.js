@@ -311,7 +311,7 @@ export default {
   'privacy.deleteTitle': 'How to delete it',
   'privacy.deleteText': 'You can delete a single application, interview or CV at any time. Delete account on the Account page removes everything at once.',
   'privacy.contactTitle': 'Questions',
-  'privacy.contactText': 'Write to the developer on GitHub:',
+  'privacy.contactText': 'Write to us by email:',
 
   'errors.invalid_credentials': 'Wrong email or password.',
   'errors.email_not_confirmed': 'Confirm your email first: open the link we sent you.',

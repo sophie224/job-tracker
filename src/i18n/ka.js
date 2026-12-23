@@ -311,7 +311,7 @@ export default {
   'privacy.deleteTitle': 'როგორ წაშალო',
   'privacy.deleteText': 'ცალკე განაცხადის, გასაუბრების ან CV-ის წაშლა ნებისმიერ დროს შეგიძლია. ყველაფერს ერთად შლის „ანგარიშის წაშლა“ ანგარიშის გვერდზე.',
   'privacy.contactTitle': 'კითხვები',
-  'privacy.contactText': 'მისწერე დეველოპერს GitHub-ზე:',
+  'privacy.contactText': 'მოგვწერე ელფოსტაზე:',
 
   'errors.invalid_credentials': 'ელფოსტა ან პაროლი არასწორია.',
   'errors.email_not_confirmed': 'ჯერ ელფოსტა დაადასტურე: გახსენი ბმული, რომელიც გამოგიგზავნეთ.',
