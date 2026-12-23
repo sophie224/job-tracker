@@ -18,7 +18,7 @@ application from wishlist to offer, schedule interviews, and see your progress o
 ## Features
 
 - **Home page:** introduces the app to visitors; logged-in users go straight to their dashboard
-- **Accounts:** sign up, log in, log out and reset a forgotten password with Supabase Auth; the app's pages are protected
+- **Accounts:** sign up, log in, log out and reset a forgotten password with Supabase Auth, or continue with Google; the app's pages are protected
 - **Applications:** add, edit and delete applications (company, position, status, location,
   salary, link, applied date, notes) with form validation
 - **Search, filter and sort:** by company or position, by status, by date or name; filters live in the URL
@@ -66,6 +66,16 @@ application from wishlist to offer, schedule interviews, and see your progress o
    npm run dev
    ```
    and open http://localhost:5173.
+
+## Google sign-in
+
+1. In [Google Cloud](https://console.cloud.google.com/auth/clients), create an OAuth client of type **Web application**.
+   Add `https://<project-ref>.supabase.co/auth/v1/callback` as an **Authorized redirect URI**.
+2. In Supabase → Authentication → Sign In / Providers → **Google**, turn it on and paste the client ID and client secret.
+   The secret stays in Supabase; it never goes in this repo or in `.env`.
+3. On Google's **Audience** page, publish the app so anyone with a Google account can sign in.
+
+Google sends people back to `/login`, so your site's URL must be in Supabase's **Redirect URLs**.
 
 ## Demo account
 
