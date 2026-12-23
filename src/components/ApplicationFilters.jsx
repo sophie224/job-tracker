@@ -1,5 +1,6 @@
-import { STATUS_OPTIONS } from '../utils/statuses'
-import { SORT_OPTIONS } from '../utils/filterApplications'
+import { STATUSES, statusLabel } from '../utils/statuses'
+import { SORTS } from '../utils/filterApplications'
+import { t } from '../i18n'
 
 export default function ApplicationFilters({ filters, onChange }) {
   return (
@@ -7,21 +8,21 @@ export default function ApplicationFilters({ filters, onChange }) {
       <input
         type="search"
         className="input sm:flex-1"
-        placeholder="Search company or position"
+        placeholder={t('applications.search')}
         value={filters.search}
         onChange={(e) => onChange('search', e.target.value)}
-        aria-label="Search company or position"
+        aria-label={t('applications.search')}
       />
 
       <select
         className="input sm:w-44"
         value={filters.status}
         onChange={(e) => onChange('status', e.target.value)}
-        aria-label="Filter by status"
+        aria-label={t('applications.filterStatus')}
       >
-        <option value="all">All statuses</option>
-        {STATUS_OPTIONS.map((option) => (
-          <option key={option.value} value={option.value}>{option.label}</option>
+        <option value="all">{t('applications.allStatuses')}</option>
+        {STATUSES.map((status) => (
+          <option key={status} value={status}>{statusLabel(status)}</option>
         ))}
       </select>
 
@@ -29,10 +30,10 @@ export default function ApplicationFilters({ filters, onChange }) {
         className="input sm:w-48"
         value={filters.sort}
         onChange={(e) => onChange('sort', e.target.value)}
-        aria-label="Sort applications"
+        aria-label={t('applications.sort')}
       >
-        {SORT_OPTIONS.map((option) => (
-          <option key={option.value} value={option.value}>{option.label}</option>
+        {SORTS.map((sort) => (
+          <option key={sort} value={sort}>{t(`sort.${sort}`)}</option>
         ))}
       </select>
     </div>

@@ -1,4 +1,5 @@
-import { STATUS_OPTIONS } from './statuses'
+import { formatMonthDay, toDateString } from './dateTime.js'
+import { STATUSES, statusLabel } from './statuses.js'
 
 const RESPONDED = ['interview', 'offer', 'rejected']
 
@@ -18,19 +19,11 @@ export function computeStats(applications) {
 }
 
 export function countByStatus(applications) {
-  return STATUS_OPTIONS.map(({ value, label }) => ({
-    status: value,
-    label,
-    count: applications.filter((app) => app.status === value).length,
+  return STATUSES.map((status) => ({
+    status,
+    label: statusLabel(status),
+    count: applications.filter((app) => app.status === status).length,
   }))
-}
-
-function pad(number) {
-  return String(number).padStart(2, '0')
-}
-
-function toKey(date) {
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
 }
 
 function startOfWeek(date) {
@@ -48,16 +41,16 @@ export function countByWeek(applications, weeks = 8, today = new Date()) {
     const start = new Date(thisWeek)
     start.setDate(thisWeek.getDate() - i * 7)
     buckets.push({
-      key: toKey(start),
-      label: start.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
+      key: toDateString(start),
+      label: formatMonthDay(start),
       count: 0,
     })
   }
 
   for (const app of applications) {
-    if (!app.applied_at) continue
+    if (!app.applied_at || app.status === 'wishlist') continue
     const [year, month, day] = app.applied_at.split('-').map(Number)
-    const key = toKey(startOfWeek(new Date(year, month - 1, day)))
+    const key = toDateString(startOfWeek(new Date(year, month - 1, day)))
     const bucket = buckets.find((b) => b.key === key)
     if (bucket) bucket.count++
   }

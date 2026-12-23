@@ -23,13 +23,18 @@ application from wishlist to offer, schedule interviews, and see your progress o
   salary, link, applied date, notes) with form validation
 - **Search, filter and sort:** by company or position, by status, by date or name; filters live in the URL
 - **Kanban board:** drag cards between Wishlist, Applied, Interview, Offer and Rejected,
-  with optimistic updates (the card moves instantly and moves back if saving fails)
+  with optimistic updates (the card moves instantly and moves back if saving fails);
+  on phones, one stage at a time with a status menu on each card
 - **Interviews:** each application can have many interviews (type, date and time, notes),
-  plus an "Upcoming interviews" list
+  plus an "Upcoming interviews" list and links to add one to Google, Apple or Outlook calendars
+- **Follow-up reminders:** jobs with no reply for 10 days show up on the dashboard until you follow up
+- **Status history:** every status change is saved with its date; the dashboard shows how long jobs wait in each stage
 - **Dashboard:** totals, response rate, applications per week, a route map of applications by status, next interview
 - **CV upload:** attach a PDF or Word CV to each application, stored privately
 - **Security:** Row Level Security on every table and on file storage, so users only ever see their own data
 - **Demo account:** one click on the home or login page opens a sample account for visitors, reset nightly
+- **English and Georgian**, with a switch in the header
+- **Your data:** delete your account with everything in it, and read what is stored on the privacy page
 - **Light and dark mode** with a toggle in the header (light by default, remembered per browser) and a responsive layout for phones
 - **Motion:** sections rise in while you scroll and the route line draws itself, in plain CSS; switched off when the system asks for reduced motion
 
@@ -42,7 +47,8 @@ application from wishlist to offer, schedule interviews, and see your progress o
 - [dnd-kit](https://dndkit.com/) for drag and drop
 - [Recharts](https://recharts.org/) for charts
 - [Tailwind CSS v4](https://tailwindcss.com/) for styling, with light and dark themes
-- [Barlow Semi Condensed](https://github.com/jpt/barlow) font (SIL Open Font License), served from `src/assets/fonts`
+- [Barlow Semi Condensed](https://github.com/jpt/barlow) and [Noto Sans Georgian](https://github.com/notofonts/georgian)
+  fonts (SIL Open Font License), served from `src/assets/fonts`
 
 ## Run it locally
 
@@ -51,7 +57,8 @@ application from wishlist to offer, schedule interviews, and see your progress o
    npm install
    ```
 2. Create a free project on [supabase.com](https://supabase.com/).
-3. In Supabase → **SQL Editor**, run [`supabase/schema.sql`](supabase/schema.sql).
+3. In Supabase → **SQL Editor**, run [`supabase/schema.sql`](supabase/schema.sql),
+   then [`supabase/history-and-account.sql`](supabase/history-and-account.sql).
 4. Copy `.env.example` to `.env` and fill in your project's URL and **anon** key
    (Supabase → Project Settings → API).
 5. Start the dev server:
@@ -80,6 +87,15 @@ storage policies that refuse uploads from it.
 
 To reset the demo by hand, run `select private.reset_demo_data();` in the SQL Editor.
 
+## Tests
+
+```bash
+npm test
+```
+
+The tests use Node's built-in test runner, so there is nothing extra to install. GitHub Actions runs lint,
+tests and build on every pull request.
+
 ## Project structure
 
 ```
@@ -89,7 +105,9 @@ src/
 ├── hooks/        Data hooks: all Supabase calls live here
 ├── components/   Reusable UI pieces
 ├── pages/        One file per route
+├── i18n/         Texts in English and Georgian
 └── utils/        Plain helpers (statuses, dates, stats)
+tests/            Tests for the helpers and translations
 supabase/         SQL for the database and storage
 ```
 

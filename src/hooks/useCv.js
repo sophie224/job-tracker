@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { supabase } from '../lib/supabaseClient'
+import { t } from '../i18n'
 
 const BUCKET = 'documents'
 const MAX_SIZE = 5 * 1024 * 1024
@@ -29,11 +30,11 @@ export function useCv(application, updateApplication) {
   async function upload(file) {
     setError(null)
     if (!ALLOWED_TYPES.includes(file.type)) {
-      setError('Please choose a PDF or Word file.')
+      setError(t('cv.badType'))
       return
     }
     if (file.size > MAX_SIZE) {
-      setError('The file is too big. The limit is 5 MB.')
+      setError(t('cv.tooBig'))
       return
     }
 

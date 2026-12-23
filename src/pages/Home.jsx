@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { useAuth } from '../hooks/useAuth'
 import DemoButton from '../components/DemoButton'
 import HomeBoard from '../components/HomeBoard'
@@ -9,10 +10,12 @@ import Logo from '../components/Logo'
 import PageLoading from '../components/PageLoading'
 import PublicHeader from '../components/PublicHeader'
 import Reveal from '../components/Reveal'
+import { t } from '../i18n'
 
 const SECTIONS = ['#how-it-works', '#features']
 
 export default function Home() {
+  usePageTitle()
   const { user, loading } = useAuth()
   const { hash, key } = useLocation()
 
@@ -40,9 +43,9 @@ export default function Home() {
         <section className="bg-brand text-white">
           <Reveal className="shell flex flex-col items-start gap-6 py-12 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <h2 className="headline text-[clamp(2.6rem,5vw,4rem)]">Look around first.</h2>
+              <h2 className="headline text-[clamp(2.6rem,5vw,4rem)]">{t('home.demoTitle')}</h2>
               <p className="mt-2.5 text-xl">
-                The demo is a sample account with applications and interviews in it. No sign-up needed.
+                {t('home.demoText')}
               </p>
             </div>
             <DemoButton className="btn-ink btn-lg" />
@@ -53,9 +56,10 @@ export default function Home() {
       <footer className="bg-band text-band-ink">
         <div className="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-6">
           <Logo />
-          <nav className="flex gap-7" aria-label="Footer">
-            <Link to="/login" className="underline underline-offset-3">Log in</Link>
-            <Link to="/signup" className="underline underline-offset-3">Sign up</Link>
+          <nav className="flex flex-wrap gap-x-7 gap-y-2" aria-label={t('nav.footer')}>
+            <Link to="/login" className="underline underline-offset-3">{t('nav.logIn')}</Link>
+            <Link to="/signup" className="underline underline-offset-3">{t('nav.signUp')}</Link>
+            <Link to="/privacy" className="underline underline-offset-3">{t('privacy.link')}</Link>
           </nav>
         </div>
       </footer>

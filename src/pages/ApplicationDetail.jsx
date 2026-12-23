@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useApplication } from '../hooks/useApplication'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { useAuth } from '../hooks/useAuth'
 import ApplicationInfo from '../components/ApplicationInfo'
 import ApplicationForm from '../components/ApplicationForm'
@@ -14,8 +15,10 @@ import PageHeader from '../components/PageHeader'
 import PageLoading from '../components/PageLoading'
 import PageMessage from '../components/PageMessage'
 import Reveal from '../components/Reveal'
+import StatusHistory from '../components/StatusHistory'
 import StageProgress from '../components/StageProgress'
 import { isDemoUser } from '../utils/demo'
+import { t } from '../i18n'
 
 export default function ApplicationDetail() {
   const { id } = useParams()
@@ -33,6 +36,7 @@ export default function ApplicationDetail() {
     updateInterview,
     deleteInterview,
   } = useApplication(id)
+  usePageTitle(application ? t('applications.positionAt', application) : t('applications.title'))
   const [editing, setEditing] = useState(false)
 
   const backLink = (
@@ -40,19 +44,19 @@ export default function ApplicationDetail() {
       to="/applications"
       className="inline-block rounded-lg py-1 font-semibold underline underline-offset-3"
     >
-      All applications
+      {t('detail.back')}
     </Link>
   )
 
   if (loading) {
-    return <PageLoading>Loading application...</PageLoading>
+    return <PageLoading>{t('detail.loading')}</PageLoading>
   }
 
   if (error) {
     return (
       <PageMessage tone="error">
-        <p>Couldn't load this application: {error}</p>
-        <button className="btn-secondary" onClick={refetch}>Retry</button>
+        <p>{t('detail.loadError', { message: error })}</p>
+        <button className="btn-secondary" onClick={refetch}>{t('common.retry')}</button>
         {backLink}
       </PageMessage>
     )
@@ -60,8 +64,8 @@ export default function ApplicationDetail() {
 
   if (!application) {
     return (
-      <PageMessage title="Application not found">
-        <p>It may have been deleted, or the link is wrong.</p>
+      <PageMessage title={t('detail.notFound')}>
+        <p>{t('detail.notFoundText')}</p>
         {backLink}
       </PageMessage>
     )
@@ -85,23 +89,19 @@ export default function ApplicationDetail() {
     <>
       <Band>
         <div className="mb-3 text-band-muted">{backLink}</div>
-        <PageHeader 
+        <PageHeader
           title={application.position}
           description={<span className="text-2xl font-semibold text-band-ink">{application.company}</span>}
         >
           <div className="flex flex-wrap items-start gap-2.5">
             <StatusSelect value={application.status} onChange={(status) => updateApplication({ status })} />
-            <button className="btn-band" onClick={() => setEditing(true)}>Edit</button>
+            <button className="btn-band" onClick={() => setEditing(true)}>{t('common.edit')}</button>
             <ConfirmDeleteButton
               className="btn-band"
               onConfirm={handleDelete}
-              title="Delete this application?"
-              description={`${application.position} at ${application.company}${
-                interviewCount > 0
-                  ? ` and its ${interviewCount} ${interviewCount === 1 ? 'interview' : 'interviews'}`
-                  : ''
-              } will be deleted for good. You can't undo this.`}
-              confirmLabel="Delete application"
+              title={t('detail.deleteTitle')}
+              description={t('detail.deleteText', { name: t('applications.positionAt', application) })}
+              confirmLabel={t('detail.delete')}
             />
           </div>
         </PageHeader>
@@ -114,10 +114,11 @@ export default function ApplicationDetail() {
           {!isDemoUser(user) && (
             <CvSection application={application} updateApplication={updateApplication} />
           )}
+          <StatusHistory applicationId={application.id} currentStatus={application.status} />
         </Reveal>
         <Reveal delay={120}>
           <InterviewList
-            interviews={application.interviews}
+            application={application}
             onAdd={addInterview}
             onUpdate={updateInterview}
             onDelete={deleteInterview}
@@ -126,12 +127,12 @@ export default function ApplicationDetail() {
         </Reveal>
       </div>
 
-      <Modal open={editing} onClose={() => setEditing(false)} title="Edit application">
+      <Modal open={editing} onClose={() => setEditing(false)} title={t('detail.edit')}>
         <ApplicationForm
           initialValues={application}
           onSubmit={handleSave}
           onCancel={() => setEditing(false)}
-          submitLabel="Save changes"
+          submitLabel={t('detail.save')}
         />
       </Modal>
     </>

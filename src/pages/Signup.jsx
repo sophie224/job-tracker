@@ -1,13 +1,15 @@
 import { useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { useAuth } from '../hooks/useAuth'
 import AuthLayout from '../components/AuthLayout'
 import PageLoading from '../components/PageLoading'
+import { errorText } from '../utils/errorText'
 import { passwordProblem } from '../utils/password'
-
-const HEADLINE = ['Start with', 'one job', 'you like.']
+import { t } from '../i18n'
 
 export default function Signup() {
+  usePageTitle(t('auth.createAccount'))
   const { user, loading, signUp } = useAuth()
 
   const [email, setEmail] = useState('')
@@ -25,6 +27,8 @@ export default function Signup() {
     return <Navigate to="/dashboard" replace />
   }
 
+  const headline = [t('auth.signup1'), t('auth.signup2'), t('auth.signup3')]
+
   async function handleSubmit(event) {
     event.preventDefault()
     setError(null)
@@ -40,7 +44,7 @@ export default function Signup() {
     setSubmitting(false)
 
     if (error) {
-      setError(error.message)
+      setError(errorText(error))
       return
     }
 
@@ -51,23 +55,22 @@ export default function Signup() {
 
   if (checkEmail) {
     return (
-      <AuthLayout title="Check your email" headline={HEADLINE} scene="job">
+      <AuthLayout title={t('auth.checkEmail')} headline={headline} scene="job">
         <div className="flex flex-col gap-4 text-ink-soft">
           <p>
-            We sent a confirmation link to <strong>{email}</strong>. Click it, then
-            come back and log in.
+            {t('auth.confirmSent')} <strong>{email}</strong>
           </p>
-          <Link to="/login" className="text-link">Go to login</Link>
+          <Link to="/login" className="text-link">{t('auth.goToLogin')}</Link>
         </div>
       </AuthLayout>
     )
   }
 
   return (
-    <AuthLayout title="Create your account" headline={HEADLINE} scene="job">
+    <AuthLayout title={t('auth.createAccount')} headline={headline} scene="job">
       <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
         <label className="field">
-          Email
+          {t('auth.email')}
           <input
             className="input"
             type="email"
@@ -79,7 +82,7 @@ export default function Signup() {
         </label>
 
         <label className="field">
-          Password
+          {t('auth.password')}
           <input
             className="input"
             type="password"
@@ -91,7 +94,7 @@ export default function Signup() {
         </label>
 
         <label className="field">
-          Confirm password
+          {t('auth.confirmPassword')}
           <input
             className="input"
             type="password"
@@ -105,11 +108,15 @@ export default function Signup() {
         {error && <p className="notice-error" role="alert">{error}</p>}
 
         <button type="submit" className="btn-primary btn-lg mt-1" disabled={submitting}>
-          {submitting ? 'Creating account...' : 'Sign up'}
+          {submitting ? t('auth.creatingAccount') : t('auth.signUp')}
         </button>
 
+        <p className="text-center text-sm text-muted">
+          {t('privacy.signupNote')} <Link to="/privacy" className="text-link">{t('privacy.link')}</Link>
+        </p>
+
         <p className="text-center text-ink">
-          Already have an account? <Link to="/login" className="text-link">Log in</Link>
+          {t('auth.haveAccount')} <Link to="/login" className="text-link">{t('auth.logIn')}</Link>
         </p>
       </form>
     </AuthLayout>

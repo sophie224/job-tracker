@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router-dom'
-import { STATUS_OPTIONS } from '../utils/statuses'
-import { SORT_OPTIONS } from '../utils/filterApplications'
+import { STATUSES } from '../utils/statuses'
+import { SORTS } from '../utils/filterApplications'
 
 const DEFAULTS = { search: '', status: 'all', sort: 'newest' }
 
@@ -11,8 +11,8 @@ export function useApplicationFilters() {
   const sort = searchParams.get('sort')
   const filters = {
     search: searchParams.get('q') ?? DEFAULTS.search,
-    status: STATUS_OPTIONS.some((o) => o.value === status) ? status : DEFAULTS.status,
-    sort: SORT_OPTIONS.some((o) => o.value === sort) ? sort : DEFAULTS.sort,
+    status: STATUSES.includes(status) ? status : DEFAULTS.status,
+    sort: SORTS.includes(sort) ? sort : DEFAULTS.sort,
   }
 
   function setFilter(name, value) {

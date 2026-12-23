@@ -1,9 +1,4 @@
-export const SORT_OPTIONS = [
-  { value: 'newest', label: 'Newest first' },
-  { value: 'oldest', label: 'Oldest first' },
-  { value: 'applied', label: 'Applied date' },
-  { value: 'company', label: 'Company A–Z' },
-]
+export const SORTS = ['newest', 'oldest', 'applied', 'company']
 
 const SORTERS = {
   newest: (a, b) => b.created_at.localeCompare(a.created_at),

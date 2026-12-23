@@ -2,18 +2,19 @@ import { Link } from 'react-router-dom'
 import { interviewTypeLabel } from '../utils/interviewTypes'
 import { formatDayAndTime } from '../utils/dateTime'
 import CalendarLeaf from './CalendarLeaf'
+import { t } from '../i18n'
 
 export default function UpcomingInterviews({ interviews, loading, error, onBand = false }) {
   const muted = onBand ? 'text-band-muted' : 'text-muted'
 
   return (
     <section>
-      <h2 className={onBand ? 'text-xl font-bold' : 'section-title'}>Upcoming interviews</h2>
+      <h2 className={onBand ? 'text-xl font-bold' : 'section-title'}>{t('interviews.upcoming')}</h2>
 
-      {loading && <p className={`mt-2 ${muted}`}>Loading...</p>}
-      {error && <p className="notice-error mt-2">Couldn't load interviews: {error}</p>}
+      {loading && <p className={`mt-2 ${muted}`}>{t('common.loading')}</p>}
+      {error && <p className="notice-error mt-2">{t('interviews.loadError', { message: error })}</p>}
       {!loading && !error && interviews.length === 0 && (
-        <p className={`mt-2 ${muted}`}>No upcoming interviews.</p>
+        <p className={`mt-2 ${muted}`}>{t('interviews.noneUpcoming')}</p>
       )}
 
       {interviews.length > 0 && (

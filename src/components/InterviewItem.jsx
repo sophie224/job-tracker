@@ -2,10 +2,12 @@ import { useState } from 'react'
 import { interviewTypeLabel } from '../utils/interviewTypes'
 import { formatDateTime, formatDayAndTime, relativeDay } from '../utils/dateTime'
 import CalendarLeaf from './CalendarLeaf'
+import CalendarLinks from './CalendarLinks'
 import ConfirmDeleteButton from './ConfirmDeleteButton'
 import InterviewForm from './InterviewForm'
+import { t } from '../i18n'
 
-export default function InterviewItem({ interview, isPast, onUpdate, onDelete }) {
+export default function InterviewItem({ interview, application, isPast, onUpdate, onDelete }) {
   const [editing, setEditing] = useState(false)
   const { id, type, scheduled_at, notes } = interview
 
@@ -20,7 +22,7 @@ export default function InterviewItem({ interview, isPast, onUpdate, onDelete })
             return result
           }}
           onCancel={() => setEditing(false)}
-          submitLabel="Save interview"
+          submitLabel={t('interviews.save')}
         />
       </li>
     )
@@ -32,18 +34,21 @@ export default function InterviewItem({ interview, isPast, onUpdate, onDelete })
 
       <div className="min-w-0">
         <h3 className="text-xl leading-tight font-bold">{interviewTypeLabel(type)}</h3>
-        <p>{formatDayAndTime(scheduled_at)}, {isPast ? 'past' : relativeDay(scheduled_at).toLowerCase()}</p>
+        <p>{formatDayAndTime(scheduled_at)}, {isPast ? t('day.past').toLowerCase() : relativeDay(scheduled_at).toLowerCase()}</p>
         {notes && <p className="mt-0.5 break-words whitespace-pre-wrap text-muted">{notes}</p>}
 
+        {!isPast && <CalendarLinks interview={interview} application={application} />}
+
         <div className="mt-3 flex flex-wrap gap-2">
-          <button className="btn-secondary" onClick={() => setEditing(true)}>Edit</button>
+          <button className="btn-secondary" onClick={() => setEditing(true)}>{t('common.edit')}</button>
           <ConfirmDeleteButton
             onConfirm={() => onDelete(id)}
-            title="Delete this interview?"
-            description={`The ${interviewTypeLabel(type).toLowerCase()} interview on ${formatDateTime(
-              scheduled_at,
-            )} will be deleted. You can't undo this.`}
-            confirmLabel="Delete interview"
+            title={t('interviews.deleteTitle')}
+            description={t('interviews.deleteText', {
+              type: interviewTypeLabel(type),
+              date: formatDateTime(scheduled_at),
+            })}
+            confirmLabel={t('interviews.delete')}
           />
         </div>
       </div>
