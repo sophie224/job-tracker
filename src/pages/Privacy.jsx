@@ -9,7 +9,7 @@ import { formatDate } from '../utils/dateTime'
 
 const UPDATED = '2026-12-23'
 const SECTIONS = ['what', 'why', 'where', 'who', 'browser', 'delete']
-const CONTACT = 'https://github.com/sophie224'
+const CONTACT = 'getthejobtrackerapp@gmail.com'
 
 export default function Privacy() {
   usePageTitle(t('privacy.title'))
@@ -33,7 +33,7 @@ export default function Privacy() {
             <h2 className="section-title">{t('privacy.contactTitle')}</h2>
             <p className="mt-2.5">
               {t('privacy.contactText')}{' '}
-              <a href={CONTACT} target="_blank" rel="noreferrer" className="text-link">github.com/sophie224</a>
+              <a href={`mailto:${CONTACT}`} className="text-link">{CONTACT}</a>
             </p>
           </section>
         </div>
