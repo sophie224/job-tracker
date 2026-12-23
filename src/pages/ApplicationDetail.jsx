@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useApplication } from '../hooks/useApplication'
+import { useDraft } from '../hooks/useDraft'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { useAuth } from '../hooks/useAuth'
 import ApplicationInfo from '../components/ApplicationInfo'
@@ -37,7 +38,13 @@ export default function ApplicationDetail() {
     deleteInterview,
   } = useApplication(id)
   usePageTitle(application ? t('applications.positionAt', application) : t('applications.title'))
-  const [editing, setEditing] = useState(false)
+  const draft = useDraft(`application-${id}`)
+  const [editing, setEditing] = useState(() => draft.read() !== null)
+
+  function closeForm() {
+    draft.clear()
+    setEditing(false)
+  }
 
   const backLink = (
     <Link
@@ -73,7 +80,7 @@ export default function ApplicationDetail() {
 
   async function handleSave(values) {
     const result = await updateApplication(values)
-    if (!result.error) setEditing(false)
+    if (!result.error) closeForm()
     return result
   }
 
@@ -127,11 +134,12 @@ export default function ApplicationDetail() {
         </Reveal>
       </div>
 
-      <Modal open={editing} onClose={() => setEditing(false)} title={t('detail.edit')}>
+      <Modal open={editing} onClose={closeForm} title={t('detail.edit')}>
         <ApplicationForm
           initialValues={application}
+          draft={draft}
           onSubmit={handleSave}
-          onCancel={() => setEditing(false)}
+          onCancel={closeForm}
           submitLabel={t('detail.save')}
         />
       </Modal>

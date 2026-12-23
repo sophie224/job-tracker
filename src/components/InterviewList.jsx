@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useDraft } from '../hooks/useDraft'
 import InterviewForm from './InterviewForm'
 import InterviewItem from './InterviewItem'
 import { t } from '../i18n'
@@ -9,12 +10,18 @@ function heading(count) {
 
 export default function InterviewList({ application, onAdd, onUpdate, onDelete, startAdding = false }) {
   const { interviews } = application
-  const [adding, setAdding] = useState(startAdding)
+  const draft = useDraft(`interview-new-${application.id}`)
+  const [adding, setAdding] = useState(() => startAdding || draft.read() !== null)
   const [now] = useState(() => Date.now())
+
+  function closeForm() {
+    draft.clear()
+    setAdding(false)
+  }
 
   async function handleAdd(values) {
     const result = await onAdd(values)
-    if (!result.error) setAdding(false)
+    if (!result.error) closeForm()
     return result
   }
 
@@ -27,7 +34,7 @@ export default function InterviewList({ application, onAdd, onUpdate, onDelete, 
 
       {adding && (
         <div className="mb-7">
-          <InterviewForm onSubmit={handleAdd} onCancel={() => setAdding(false)} submitLabel={t('interviews.add')} />
+          <InterviewForm draft={draft} onSubmit={handleAdd} onCancel={closeForm} submitLabel={t('interviews.add')} />
         </div>
       )}
 

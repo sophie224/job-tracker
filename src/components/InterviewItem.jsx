@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { interviewTypeLabel } from '../utils/interviewTypes'
 import { formatDateTime, formatDayAndTime, relativeDay } from '../utils/dateTime'
+import { useDraft } from '../hooks/useDraft'
 import CalendarLeaf from './CalendarLeaf'
 import CalendarLinks from './CalendarLinks'
 import ConfirmDeleteButton from './ConfirmDeleteButton'
@@ -8,20 +9,27 @@ import InterviewForm from './InterviewForm'
 import { t } from '../i18n'
 
 export default function InterviewItem({ interview, application, isPast, onUpdate, onDelete }) {
-  const [editing, setEditing] = useState(false)
   const { id, type, scheduled_at, notes } = interview
+  const draft = useDraft(`interview-${id}`)
+  const [editing, setEditing] = useState(() => draft.read() !== null)
+
+  function closeForm() {
+    draft.clear()
+    setEditing(false)
+  }
 
   if (editing) {
     return (
       <li>
         <InterviewForm
           initialValues={interview}
+          draft={draft}
           onSubmit={async (values) => {
             const result = await onUpdate(id, values)
-            if (!result.error) setEditing(false)
+            if (!result.error) closeForm()
             return result
           }}
-          onCancel={() => setEditing(false)}
+          onCancel={closeForm}
           submitLabel={t('interviews.save')}
         />
       </li>
