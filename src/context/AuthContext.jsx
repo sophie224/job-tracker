@@ -37,6 +37,17 @@ export default function AuthProvider({ children }) {
     return signIn(DEMO_EMAIL, DEMO_PASSWORD)
   }
 
+  async function signInWithGoogle() {
+    const { data, error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: `${window.location.origin}/login`,
+        queryParams: { prompt: 'select_account' },
+      },
+    })
+    return { data, error }
+  }
+
   async function requestPasswordReset(email) {
     const { data, error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: `${window.location.origin}/reset-password`,
@@ -61,6 +72,7 @@ export default function AuthProvider({ children }) {
     signUp,
     signIn,
     signInAsDemo,
+    signInWithGoogle,
     requestPasswordReset,
     updatePassword,
     signOut,

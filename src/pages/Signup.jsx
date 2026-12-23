@@ -3,6 +3,7 @@ import { Link, Navigate } from 'react-router-dom'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { useAuth } from '../hooks/useAuth'
 import AuthLayout from '../components/AuthLayout'
+import GoogleButton from '../components/GoogleButton'
 import PageLoading from '../components/PageLoading'
 import { errorText } from '../utils/errorText'
 import { passwordProblem } from '../utils/password'
@@ -68,6 +69,7 @@ export default function Signup() {
 
   return (
     <AuthLayout title={t('auth.createAccount')} headline={headline} scene="job">
+      <GoogleButton onError={setError} disabled={submitting} />
       <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
         <label className="field">
           {t('auth.email')}

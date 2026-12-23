@@ -3,8 +3,10 @@ import { Link, Navigate, useLocation } from 'react-router-dom'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { useAuth } from '../hooks/useAuth'
 import AuthLayout from '../components/AuthLayout'
+import GoogleButton from '../components/GoogleButton'
 import PageLoading from '../components/PageLoading'
 import { errorText } from '../utils/errorText'
+import { oauthErrorKey } from '../utils/oauthError'
 import { t } from '../i18n'
 
 export default function Login() {
@@ -15,7 +17,10 @@ export default function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [submitting, setSubmitting] = useState(false)
-  const [error, setError] = useState(null)
+  const [error, setError] = useState(() => {
+    const key = oauthErrorKey(location.hash)
+    return key && t(key)
+  })
 
   const from = location.state?.from?.pathname || '/dashboard'
 
@@ -54,6 +59,7 @@ export default function Login() {
 
   return (
     <AuthLayout title={t('auth.logIn')} headline={[t('auth.login1'), t('auth.login2'), t('auth.login3')]} scene="cv">
+      <GoogleButton onError={setError} disabled={submitting} />
       <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
         <label className="field">
           {t('auth.email')}
