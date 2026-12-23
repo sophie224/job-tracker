@@ -28,7 +28,8 @@ application from wishlist to offer, schedule interviews, and see your progress o
   plus an "Upcoming interviews" list
 - **Dashboard:** totals, response rate, applications per week, a route map of applications by status, next interview
 - **CV upload:** attach a PDF or Word CV to each application, stored privately
-- **Security:** Row Level Security on every table and on file storage, so users only ever see their own data
+- **Security:** Row Level Security on every table and on file storage, so users only ever see their own data;
+  security headers in `vercel.json` limit what the page can load and stop other sites from framing it
 - **Demo account:** one click on the home or login page opens a sample account for visitors, reset nightly
 - **Light and dark mode** with a toggle in the header (light by default, remembered per browser) and a responsive layout for phones
 - **Motion:** sections rise in while you scroll and the route line draws itself, in plain CSS; switched off when the system asks for reduced motion
@@ -59,6 +60,14 @@ application from wishlist to offer, schedule interviews, and see your progress o
    npm run dev
    ```
    and open http://localhost:5173.
+
+## Database security
+
+[`supabase/security.sql`](supabase/security.sql) brings an existing database in line with the rules in `schema.sql`:
+it replaces the policies on `applications` and `interviews`, sets up the private `documents` bucket and lists
+every policy at the end. It is safe to run more than once.
+
+If you deploy with your own Supabase project, change its address in the `Content-Security-Policy` in `vercel.json`.
 
 ## Demo account
 

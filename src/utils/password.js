@@ -1,4 +1,4 @@
-const MIN_PASSWORD_LENGTH = 6
+const MIN_PASSWORD_LENGTH = 8
 
 export function passwordProblem(password, confirmPassword) {
   if (password.length < MIN_PASSWORD_LENGTH) {
