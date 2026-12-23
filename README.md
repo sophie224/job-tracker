@@ -117,6 +117,10 @@ npm test
 The tests use Node's built-in test runner, so there is nothing extra to install. GitHub Actions runs lint,
 tests and build on every pull request.
 
+`npm run test:db` checks who can see and change what: it builds a throwaway database from the files in `supabase/`,
+signs in as two users and has one try to read, change and delete the other's data. It needs Postgres on your computer
+(`TEST_DATABASE_URL` sets its address) and refuses any other host. GitHub Actions runs it on every pull request.
+
 ## Project structure
 
 ```

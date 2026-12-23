@@ -31,7 +31,8 @@ React + Supabase.
 - `src/pages/` — one file per route
 - `src/utils/` — plain helper functions and constants (no React, no Supabase)
 - `src/i18n/` — every text in English (`en.js`) and Georgian (`ka.js`)
-- `tests/` — tests for `src/utils/` and `src/i18n/`, run by Node's built-in test runner
+- `tests/` — tests for `src/utils/` and `src/i18n/`, run by Node's built-in test runner;
+  `tests/database/` checks the access rules on a local Postgres
 
 ## Code style
 - Function components and hooks only, no class components
@@ -101,4 +102,5 @@ React + Supabase.
 - `npm run dev` — start dev server (localhost:5173)
 - `npm run build` — production build
 - `npm run lint` — check code
+- `npm run test:db` — test the database access rules (needs a local Postgres)
 - `npm test` — run the tests (GitHub Actions runs lint, tests and build on every PR)
