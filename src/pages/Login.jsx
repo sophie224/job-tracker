@@ -5,8 +5,10 @@ import { useAuth } from '../hooks/useAuth'
 import AuthLayout from '../components/AuthLayout'
 import GoogleButton from '../components/GoogleButton'
 import PageLoading from '../components/PageLoading'
+import RememberCheckbox from '../components/RememberCheckbox'
 import { errorText } from '../utils/errorText'
 import { oauthErrorKey } from '../utils/oauthError'
+import { wasIdleLogout } from '../utils/sessionMarks'
 import { t } from '../i18n'
 
 export default function Login() {
@@ -16,6 +18,7 @@ export default function Login() {
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [remember, setRemember] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState(() => {
     const key = oauthErrorKey(location.hash)
@@ -37,7 +40,7 @@ export default function Login() {
     setSubmitting(true)
     setError(null)
 
-    const { error } = await signIn(email, password)
+    const { error } = await signIn(email, password, remember)
 
     if (error) {
       setError(errorText(error))
@@ -59,7 +62,11 @@ export default function Login() {
 
   return (
     <AuthLayout title={t('auth.logIn')} headline={[t('auth.login1'), t('auth.login2'), t('auth.login3')]} scene="cv">
-      <GoogleButton onError={setError} disabled={submitting} />
+      {wasIdleLogout() && !submitting && !error && (
+        <p className="mb-5 rounded-lg bg-sunken px-3.5 py-2.5" role="status">{t('auth.idleLogout')}</p>
+      )}
+      <RememberCheckbox checked={remember} onChange={setRemember} />
+      <GoogleButton onError={setError} disabled={submitting} remember={remember} />
       <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
         <label className="field">
           {t('auth.email')}

@@ -54,7 +54,7 @@ function buildRules() {
   }
 }
 
-export default function ApplicationForm({ initialValues, onSubmit, onCancel, submitLabel }) {
+export default function ApplicationForm({ initialValues, draft, onSubmit, onCancel, submitLabel }) {
   const {
     register,
     handleSubmit,
@@ -62,7 +62,7 @@ export default function ApplicationForm({ initialValues, onSubmit, onCancel, sub
     getValues,
     setValue,
     formState: { errors, isSubmitting },
-  } = useForm({ defaultValues: toFormValues(initialValues) })
+  } = useForm({ defaultValues: { ...toFormValues(initialValues), ...draft.read() } })
 
   const rules = buildRules()
 
@@ -78,7 +78,7 @@ export default function ApplicationForm({ initialValues, onSubmit, onCancel, sub
   }
 
   return (
-    <form className="grid gap-4 sm:grid-cols-2" onSubmit={handleSubmit(submit)} noValidate>
+    <form className="grid gap-4 sm:grid-cols-2" onSubmit={handleSubmit(submit)} onChange={() => draft.save(getValues())} noValidate>
       <label className="field">
         {t('form.company')} *
         <input className="input" {...register('company', rules.company)} aria-invalid={!!errors.company} />

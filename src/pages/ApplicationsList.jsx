@@ -3,6 +3,7 @@ import { usePageTitle } from '../hooks/usePageTitle'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useApplications } from '../hooks/useApplications'
 import { useApplicationFilters } from '../hooks/useApplicationFilters'
+import { useDraft } from '../hooks/useDraft'
 import { useUpcomingInterviews } from '../hooks/useInterviews'
 import { filterApplications } from '../utils/filterApplications'
 import ApplicationCard from '../components/ApplicationCard'
@@ -25,11 +26,13 @@ export default function ApplicationsList() {
   const upcoming = useUpcomingInterviews(5)
   const location = useLocation()
   const navigate = useNavigate()
-  const [showForm, setShowForm] = useState(location.state?.add === true)
+  const draft = useDraft('application-new')
+  const [showForm, setShowForm] = useState(() => location.state?.add === true || draft.read() !== null)
 
   const visibleApplications = filterApplications(applications, filters)
 
   function closeForm() {
+    draft.clear()
     setShowForm(false)
     if (location.state?.add) navigate({ search: location.search }, { replace: true })
   }
@@ -121,7 +124,7 @@ export default function ApplicationsList() {
         title={t('applications.add')}
         description={t('applications.addHint')}
       >
-        <ApplicationForm onSubmit={handleAdd} onCancel={closeForm} submitLabel={t('applications.add')} />
+        <ApplicationForm draft={draft} onSubmit={handleAdd} onCancel={closeForm} submitLabel={t('applications.add')} />
       </Modal>
     </>
   )
