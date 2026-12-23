@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabaseClient'
+import { withAppliedDate } from '../utils/appliedDate'
 
 async function fetchApplications() {
   const { data, error } = await supabase
@@ -72,15 +73,17 @@ export function useApplications() {
   }
 
   async function updateApplication(id, changes) {
-    const { data, error } = await updateApplicationRow(id, changes)
+    const current = applications.find((app) => app.id === id)
+    const { data, error } = await updateApplicationRow(id, withAppliedDate(current, changes))
     if (error) return { data: null, error }
 
     setApplications((prev) => prev.map((app) => (app.id === id ? data : app)))
     return { data, error: null }
   }
 
-  async function updateApplicationOptimistic(id, changes) {
+  async function updateApplicationOptimistic(id, requested) {
     const previous = applications.find((app) => app.id === id)
+    const changes = withAppliedDate(previous, requested)
 
     setApplications((prev) => prev.map((app) => (app.id === id ? { ...app, ...changes } : app)))
 

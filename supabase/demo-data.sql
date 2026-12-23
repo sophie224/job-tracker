@@ -98,6 +98,40 @@ begin
     (demo_user, lumen, 'technical', now() - interval '30 days', 'Take-home review.'),
     (demo_user, lumen, 'final', now() - interval '20 days', 'Onsite with the CTO.'),
     (demo_user, kiwi, 'technical', now() - interval '24 days', 'Take-home task.');
+
+  delete from status_changes where user_id = demo_user;
+
+  insert into status_changes (user_id, application_id, from_status, to_status, changed_at)
+  select demo_user, applications.id, steps.from_status::application_status, steps.to_status::application_status,
+         now() - make_interval(days => steps.days_ago)
+  from (values
+    ('Pixel Studio', null, 'wishlist', 14),
+    ('Pixel Studio', 'wishlist', 'applied', 12),
+    ('Pixel Studio', 'applied', 'interview', 7),
+    ('Brightline', null, 'applied', 18),
+    ('Brightline', 'applied', 'interview', 11),
+    ('Northwind Bank', null, 'wishlist', 6),
+    ('Northwind Bank', 'wishlist', 'applied', 5),
+    ('Lumen Health', null, 'applied', 40),
+    ('Lumen Health', 'applied', 'interview', 32),
+    ('Lumen Health', 'interview', 'offer', 14),
+    ('Fjord Analytics', null, 'applied', 9),
+    ('Kiwi Travel', null, 'applied', 30),
+    ('Kiwi Travel', 'applied', 'interview', 26),
+    ('Kiwi Travel', 'interview', 'rejected', 19),
+    ('Atlas Logistics', null, 'applied', 21),
+    ('Copperleaf', null, 'applied', 3),
+    ('Sunbeam Energy', null, 'wishlist', 35),
+    ('Sunbeam Energy', 'wishlist', 'applied', 34),
+    ('Sunbeam Energy', 'applied', 'rejected', 20),
+    ('Mosaic Learning', null, 'applied', 25),
+    ('Mosaic Learning', 'applied', 'interview', 15),
+    ('Harbor Labs', null, 'applied', 15),
+    ('Orbit Games', null, 'wishlist', 2),
+    ('Tandem Bikes', null, 'wishlist', 1)
+  ) as steps (company, from_status, to_status, days_ago)
+  join applications on applications.user_id = demo_user and applications.company = steps.company
+  order by steps.days_ago desc;
 end $$;
 
 revoke all on function private.reset_demo_data() from public, anon, authenticated;

@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { STATUS_OPTIONS } from '../utils/statuses'
+import { STATUSES, statusLabel } from '../utils/statuses'
 import { statusStyle } from '../utils/statusStyles'
+import { t } from '../i18n'
 
 export default function StatusSelect({ value, onChange }) {
   const [saving, setSaving] = useState(false)
@@ -24,10 +25,10 @@ export default function StatusSelect({ value, onChange }) {
           value={value}
           onChange={handleChange}
           disabled={saving}
-          aria-label="Status"
+          aria-label={t('status.label')}
         >
-          {STATUS_OPTIONS.map((option) => (
-            <option key={option.value} value={option.value} className="bg-paper">{option.label}</option>
+          {STATUSES.map((status) => (
+            <option key={status} value={status} className="bg-paper">{statusLabel(status)}</option>
           ))}
         </select>
         <svg

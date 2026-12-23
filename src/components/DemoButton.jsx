@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useAuth } from '../hooks/useAuth'
+import { t } from '../i18n'
 
 export default function DemoButton({ className }) {
   const { signInAsDemo } = useAuth()
@@ -13,7 +14,7 @@ export default function DemoButton({ className }) {
     const { error } = await signInAsDemo()
 
     if (error) {
-      setError(`The demo account isn't available right now (${error.message}).`)
+      setError(t('demo.unavailable', { message: error.message }))
       setOpening(false)
     }
   }
@@ -21,7 +22,7 @@ export default function DemoButton({ className }) {
   return (
     <span className="flex flex-col gap-2">
       <button type="button" className={className} onClick={handleClick} disabled={opening}>
-        {opening ? 'Opening the demo...' : 'Explore the demo'}
+        {opening ? t('demo.opening') : t('demo.open')}
       </button>
       {error && <span className="notice-error max-w-sm" role="alert">{error}</span>}
     </span>

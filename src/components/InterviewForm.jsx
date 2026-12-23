@@ -1,8 +1,9 @@
 import { useForm } from 'react-hook-form'
-import { INTERVIEW_TYPES } from '../utils/interviewTypes'
+import { INTERVIEW_TYPES, interviewTypeLabel } from '../utils/interviewTypes'
 import { fromDateTimeLocal, toDateTimeLocal } from '../utils/dateTime'
+import { t } from '../i18n'
 
-export default function InterviewForm({ initialValues, onSubmit, onCancel, submitLabel = 'Save' }) {
+export default function InterviewForm({ initialValues, onSubmit, onCancel, submitLabel }) {
   const {
     register,
     handleSubmit,
@@ -28,36 +29,36 @@ export default function InterviewForm({ initialValues, onSubmit, onCancel, submi
   return (
     <form className="grid gap-4 rounded-lg bg-sunken p-5 sm:grid-cols-2" onSubmit={handleSubmit(submit)} noValidate>
       <label className="field">
-        Type
+        {t('interviews.type')}
         <select className="input" {...register('type')}>
-          {INTERVIEW_TYPES.map((option) => (
-            <option key={option.value} value={option.value}>{option.label}</option>
+          {INTERVIEW_TYPES.map((type) => (
+            <option key={type} value={type}>{interviewTypeLabel(type)}</option>
           ))}
         </select>
       </label>
       <label className="field">
-        Date and time *
+        {t('interviews.when')} *
         <input
           className="input"
           type="datetime-local"
-          {...register('scheduled_at', { required: 'Pick a date and time' })}
+          {...register('scheduled_at', { required: t('interviews.whenRequired') })}
           aria-invalid={!!errors.scheduled_at}
         />
         {errors.scheduled_at && <span className="text-xs font-normal text-danger">{errors.scheduled_at.message}</span>}
       </label>
       <label className="field sm:col-span-2">
-        Notes
-        <textarea className="input" rows="2" {...register('notes')} placeholder="Who you'll meet, what to prepare..." />
+        {t('common.notes')}
+        <textarea className="input" rows="2" {...register('notes')} placeholder={t('interviews.notesHint')} />
       </label>
 
       {errors.root?.server && <p className="notice-error sm:col-span-2">{errors.root.server.message}</p>}
 
       <div className="flex justify-end gap-2 sm:col-span-2">
         <button type="button" className="btn-secondary" onClick={onCancel} disabled={isSubmitting}>
-          Cancel
+          {t('common.cancel')}
         </button>
         <button type="submit" className="btn-primary" disabled={isSubmitting}>
-          {isSubmitting ? 'Saving...' : submitLabel}
+          {isSubmitting ? t('common.saving') : submitLabel}
         </button>
       </div>
     </form>

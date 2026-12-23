@@ -1,4 +1,5 @@
-import { formatTime } from '../utils/dateTime'
+import { formatTime, monthName, weekdayName } from '../utils/dateTime'
+import { t } from '../i18n'
 
 export default function CalendarPage({ date, circled = true, children }) {
   const day = new Date(date)
@@ -8,8 +9,8 @@ export default function CalendarPage({ date, circled = true, children }) {
       <div className="absolute inset-0 translate-x-2 translate-y-2.5 rotate-[1.6deg] rounded-md bg-paper-edge" aria-hidden="true" />
       <div className="relative overflow-hidden rounded-md bg-paper">
         <div className="flex justify-between gap-4 bg-brand px-6 py-3 text-xl font-bold text-white">
-          <span>{day.toLocaleDateString(undefined, { month: 'long' })}</span>
-          <h2>Next interview</h2>
+          <span>{monthName(day)}</span>
+          <h2>{t('interviews.next')}</h2>
         </div>
         <div className="px-6 pt-5 pb-6">
           <div className="flex items-center gap-5">
@@ -30,7 +31,7 @@ export default function CalendarPage({ date, circled = true, children }) {
               )}
             </div>
             <p className="text-xl leading-tight font-bold">
-              {day.toLocaleDateString(undefined, { weekday: 'long' })}
+              {weekdayName(day)}
               {circled && <span className="block">{formatTime(day)}</span>}
             </p>
           </div>

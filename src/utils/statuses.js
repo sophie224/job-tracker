@@ -1,13 +1,9 @@
-export const STATUS_OPTIONS = [
-  { value: 'wishlist', label: 'Wishlist' },
-  { value: 'applied', label: 'Applied' },
-  { value: 'interview', label: 'Interview' },
-  { value: 'offer', label: 'Offer' },
-  { value: 'rejected', label: 'Rejected' },
-]
+import { t } from '../i18n/index.js'
 
-export function statusLabel(status) {
-  return STATUS_OPTIONS.find((option) => option.value === status)?.label ?? status
-}
+export const STATUSES = ['wishlist', 'applied', 'interview', 'offer', 'rejected']
 
 export const STAGES = ['wishlist', 'applied', 'interview', 'offer']
+
+export function statusLabel(status) {
+  return t(`status.${status}`)
+}

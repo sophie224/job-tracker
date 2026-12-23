@@ -1,6 +1,7 @@
 import { useCv, cvFileName } from '../hooks/useCv'
 import ConfirmDeleteButton from './ConfirmDeleteButton'
 import PaperSheet from './PaperSheet'
+import { t } from '../i18n'
 
 export default function CvSection({ application, updateApplication }) {
   const { upload, download, remove, busy, error } = useCv(application, updateApplication)
@@ -13,7 +14,7 @@ export default function CvSection({ application, updateApplication }) {
 
   const fileInput = (
     <label className={`btn-secondary ${busy ? 'pointer-events-none opacity-60' : ''}`}>
-      {busy === 'uploading' ? 'Uploading...' : application.cv_path ? 'Replace' : 'Upload CV'}
+      {busy === 'uploading' ? t('cv.uploading') : application.cv_path ? t('cv.replace') : t('cv.upload')}
       <input
         type="file"
         accept=".pdf,.doc,.docx"
@@ -26,7 +27,7 @@ export default function CvSection({ application, updateApplication }) {
 
   return (
     <section>
-      <h2 className="section-title">CV for this application</h2>
+      <h2 className="section-title">{t('cv.title')}</h2>
 
       {application.cv_path ? (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
@@ -39,21 +40,21 @@ export default function CvSection({ application, updateApplication }) {
           </span>
           <div className="flex flex-wrap items-center gap-2">
             <button className="btn-ink" onClick={download} disabled={!!busy}>
-              {busy === 'downloading' ? 'Preparing...' : 'Download'}
+              {busy === 'downloading' ? t('cv.preparing') : t('cv.download')}
             </button>
             {fileInput}
             <ConfirmDeleteButton
               onConfirm={remove}
-              label="Remove"
-              title="Remove this CV?"
-              description="The file will be deleted from your storage. You can upload a new one any time."
-              confirmLabel="Remove CV"
+              label={t('cv.remove')}
+              title={t('cv.removeTitle')}
+              description={t('cv.removeText')}
+              confirmLabel={t('cv.removeConfirm')}
             />
           </div>
         </div>
       ) : (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border-2 border-dashed border-line-strong p-4">
-          <span className="text-muted">No CV uploaded. PDF or Word, up to 5 MB.</span>
+          <span className="text-muted">{t('cv.empty')}</span>
           {fileInput}
         </div>
       )}

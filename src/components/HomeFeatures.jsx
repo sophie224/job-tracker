@@ -1,4 +1,5 @@
 import Reveal from './Reveal'
+import { t } from '../i18n'
 
 function DashboardArt() {
   return (
@@ -49,23 +50,23 @@ function CvArt() {
 }
 
 const FEATURES = [
-  { title: 'Dashboard', text: 'Your search in numbers', Art: DashboardArt },
-  { title: 'Board', text: 'Drag a card, change its status', Art: BoardArt },
-  { title: 'Interviews', text: 'Dates and notes by job', Art: InterviewArt },
-  { title: 'CV storage', text: 'One file per application', Art: CvArt },
+  { name: 'home.featureDashboard', Art: DashboardArt },
+  { name: 'home.featureBoard', Art: BoardArt },
+  { name: 'home.featureInterviews', Art: InterviewArt },
+  { name: 'home.featureCv', Art: CvArt },
 ]
 
 export default function HomeFeatures() {
   return (
     <section id="features" className="bg-band-soft text-band-ink">
       <ul className="shell grid gap-5 py-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-band-line">
-        {FEATURES.map(({ title, text, Art }, index) => (
-          <li key={title} className="lg:px-5 lg:first:pl-0">
+        {FEATURES.map(({ name, Art }, index) => (
+          <li key={name} className="lg:px-5 lg:first:pl-0">
             <Reveal delay={index * 90} className="flex items-center gap-4">
             <svg viewBox="0 0 56 56" className="size-14 shrink-0" aria-hidden="true"><Art /></svg>
             <div className="leading-tight">
-              <h2 className="text-xl font-bold">{title}</h2>
-              <p className="mt-0.5 text-sm text-band-muted">{text}</p>
+              <h2 className="text-xl font-bold">{t(name)}</h2>
+              <p className="mt-0.5 text-sm text-band-muted">{t(`${name}Text`)}</p>
             </div>
             </Reveal>
           </li>

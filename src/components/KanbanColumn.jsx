@@ -1,6 +1,7 @@
 import { useDroppable } from '@dnd-kit/core'
 import DraggableCard from './DraggableCard'
 import StageHeading from './StageHeading'
+import { t } from '../i18n'
 
 export default function KanbanColumn({ status, label, applications, interviewsByApplication, delay }) {
   const { setNodeRef, isOver } = useDroppable({ id: status })
@@ -17,7 +18,7 @@ export default function KanbanColumn({ status, label, applications, interviewsBy
       >
         {applications.length === 0 ? (
           <p className="flex h-25 items-center justify-center rounded-lg border-2 border-dashed border-band-line-strong text-sm text-band-muted">
-            Drop here
+            {t('board.dropHere')}
           </p>
         ) : (
           applications.map((application) => (

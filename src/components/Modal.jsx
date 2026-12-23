@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Icon from './Icon'
+import { t } from '../i18n'
 
 const CLOSE_MS = 250
 
@@ -52,7 +53,7 @@ export default function Modal({ open, onClose, title, description, size = 'md', 
               type="button"
               onClick={onClose}
               className="-m-1.5 cursor-pointer rounded-lg p-1.5 text-muted hover:bg-sunken hover:text-ink"
-              aria-label="Close"
+              aria-label={t('common.close')}
             >
               <Icon name="close" className="size-5" />
             </button>

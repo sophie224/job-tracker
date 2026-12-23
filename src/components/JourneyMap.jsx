@@ -38,7 +38,7 @@ function Core({ d, status, delay }) {
 
 function Label({ x, y, anchor = 'middle', children }) {
   return (
-    <text x={x} y={y} textAnchor={anchor} fontSize="22" fontWeight="700" className="fill-band-ink">
+    <text x={x} y={y} textAnchor={anchor} fontSize="22" fontWeight="700" className="fill-band-ink [font-stretch:62.5%]">
       {children}
     </text>
   )

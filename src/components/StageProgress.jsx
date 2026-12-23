@@ -1,6 +1,7 @@
 import JourneyNode from './JourneyNode'
 import { STAGES, statusLabel } from '../utils/statuses'
 import { statusStyle } from '../utils/statusStyles'
+import { t } from '../i18n'
 
 const GLYPHS = { wishlist: 'save', applied: 'apply', interview: 'talk', offer: 'done', rejected: 'stop' }
 const START = 45
@@ -30,7 +31,7 @@ export default function StageProgress({ status, interviewed }) {
   }
 
   return (
-    <svg viewBox="0 0 1240 130" className="mt-9 hidden w-full sm:block" role="img" aria-label={`Current stage: ${statusLabel(status)}`}>
+    <svg viewBox="0 0 1240 130" className="mt-9 hidden w-full sm:block" role="img" aria-label={t('status.current', { status: statusLabel(status) })}>
       <path d={`M${START} 48H${END}`} className="stroke-band-line" strokeWidth="40" />
       {stages.slice(0, -1).map((stage, index) => {
         if (index > current) return null
