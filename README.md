@@ -19,6 +19,8 @@ application from wishlist to offer, schedule interviews, and see your progress o
 
 - **Home page:** introduces the app to visitors; logged-in users go straight to their dashboard
 - **Accounts:** sign up, log in, log out and reset a forgotten password with Supabase Auth, or continue with Google; the app's pages are protected
+- **Idle logout:** after an hour without activity in any tab the app asks "Are you still here?" and then logs out,
+  unless you ticked "Remember me on this device"; an unfinished form is still there when you log back in
 - **Applications:** add, edit and delete applications (company, position, status, location,
   salary, link, applied date, notes) with form validation
 - **Search, filter and sort:** by company or position, by status, by date or name; filters live in the URL

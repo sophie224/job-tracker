@@ -3,12 +3,12 @@ import { t } from '../i18n'
 import { errorText } from '../utils/errorText'
 import GoogleLogo from './GoogleLogo'
 
-export default function GoogleButton({ onError, disabled }) {
+export default function GoogleButton({ onError, disabled, remember }) {
   const { signInWithGoogle } = useAuth()
 
   async function handleClick() {
     onError(null)
-    const { error } = await signInWithGoogle()
+    const { error } = await signInWithGoogle(remember)
     if (error) onError(errorText(error))
   }
 

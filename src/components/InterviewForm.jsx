@@ -3,17 +3,19 @@ import { INTERVIEW_TYPES, interviewTypeLabel } from '../utils/interviewTypes'
 import { fromDateTimeLocal, toDateTimeLocal } from '../utils/dateTime'
 import { t } from '../i18n'
 
-export default function InterviewForm({ initialValues, onSubmit, onCancel, submitLabel }) {
+export default function InterviewForm({ initialValues, draft, onSubmit, onCancel, submitLabel }) {
   const {
     register,
     handleSubmit,
     setError,
+    getValues,
     formState: { errors, isSubmitting },
   } = useForm({
     defaultValues: {
       type: initialValues?.type ?? 'phone_screen',
       scheduled_at: toDateTimeLocal(initialValues?.scheduled_at),
       notes: initialValues?.notes ?? '',
+      ...draft.read(),
     },
   })
 
@@ -27,7 +29,12 @@ export default function InterviewForm({ initialValues, onSubmit, onCancel, submi
   }
 
   return (
-    <form className="grid gap-4 rounded-lg bg-sunken p-5 sm:grid-cols-2" onSubmit={handleSubmit(submit)} noValidate>
+    <form
+      className="grid gap-4 rounded-lg bg-sunken p-5 sm:grid-cols-2"
+      onSubmit={handleSubmit(submit)}
+      onChange={() => draft.save(getValues())}
+      noValidate
+    >
       <label className="field">
         {t('interviews.type')}
         <select className="input" {...register('type')}>

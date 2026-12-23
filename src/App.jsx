@@ -1,5 +1,6 @@
 import { lazy } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import IdleGuard from './components/IdleGuard'
 import ProtectedRoute from './components/ProtectedRoute'
 import ScrollToTop from './components/ScrollToTop'
 import ForgotPassword from './pages/ForgotPassword'
@@ -19,6 +20,7 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <IdleGuard />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />

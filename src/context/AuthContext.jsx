@@ -2,6 +2,20 @@ import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabaseClient'
 import { AuthContext } from '../hooks/useAuth'
 import { DEMO_EMAIL, DEMO_PASSWORD } from '../utils/demo'
+import { clearDrafts, keepDraftsOf } from '../utils/drafts'
+import {
+  clearSessionMarks,
+  currentIdleStatus,
+  markIdleLogout,
+  markSignIn,
+  wasIdleLogout,
+} from '../utils/sessionMarks'
+
+async function signOutIdle() {
+  markIdleLogout()
+  const { error } = await supabase.auth.signOut({ scope: 'local' })
+  if (error) console.error('Error ending idle session:', error.message)
+}
 
 export default function AuthProvider({ children }) {
   const [session, setSession] = useState(null)
@@ -11,12 +25,20 @@ export default function AuthProvider({ children }) {
     async function loadSession() {
       const { data, error } = await supabase.auth.getSession()
       if (error) console.error('Error loading session:', error.message)
-      setSession(data.session)
+
+      if (data.session && currentIdleStatus(data.session.user.last_sign_in_at).expired) {
+        await signOutIdle()
+        setSession(null)
+      } else {
+        setSession(data.session)
+      }
       setLoading(false)
     }
     loadSession()
 
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, newSession) => {
+    const { data: listener } = supabase.auth.onAuthStateChange((event, newSession) => {
+      if (newSession) keepDraftsOf(newSession.user.id)
+      else if (event === 'SIGNED_OUT' && !wasIdleLogout()) clearDrafts()
       setSession(newSession)
     })
 
@@ -24,11 +46,13 @@ export default function AuthProvider({ children }) {
   }, [])
 
   async function signUp(email, password) {
+    markSignIn(false)
     const { data, error } = await supabase.auth.signUp({ email, password })
     return { data, error }
   }
 
-  async function signIn(email, password) {
+  async function signIn(email, password, remember = false) {
+    markSignIn(remember)
     const { data, error } = await supabase.auth.signInWithPassword({ email, password })
     return { data, error }
   }
@@ -37,7 +61,8 @@ export default function AuthProvider({ children }) {
     return signIn(DEMO_EMAIL, DEMO_PASSWORD)
   }
 
-  async function signInWithGoogle() {
+  async function signInWithGoogle(remember = false) {
+    markSignIn(remember)
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
@@ -62,6 +87,7 @@ export default function AuthProvider({ children }) {
 
   async function signOut() {
     const { error } = await supabase.auth.signOut()
+    if (!error) clearSessionMarks()
     return { error }
   }
 
@@ -76,6 +102,7 @@ export default function AuthProvider({ children }) {
     requestPasswordReset,
     updatePassword,
     signOut,
+    signOutIdle,
   }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
