@@ -33,7 +33,8 @@ application from wishlist to offer, schedule interviews, and see your progress o
 - **Status history:** every status change is saved with its date; the dashboard shows how long jobs wait in each stage
 - **Dashboard:** totals, response rate, applications per week, a route map of applications by status, next interview
 - **CV upload:** attach a PDF or Word CV to each application, stored privately
-- **Security:** Row Level Security on every table and on file storage, so users only ever see their own data
+- **Security:** Row Level Security on every table and on file storage, so users only ever see their own data;
+  security headers in `vercel.json` limit what the page can load and stop other sites from framing it
 - **Demo account:** one click on the home or login page opens a sample account for visitors, reset nightly
 - **English and Georgian**, with a switch in the header
 - **Your data:** delete your account with everything in it, and read what is stored on the privacy page
@@ -98,6 +99,14 @@ and the script marks the demo user with `demo: true` in its app metadata (which 
 storage policies that refuse uploads from it.
 
 To reset the demo by hand, run `select private.reset_demo_data();` in the SQL Editor.
+
+## Database security
+
+[`supabase/security.sql`](supabase/security.sql) brings an existing database in line with the rules in `schema.sql`:
+it replaces the policies on `applications` and `interviews`, sets up the private `documents` bucket and lists
+every policy at the end. It is safe to run more than once.
+
+If you deploy with your own Supabase project, change its address in the `Content-Security-Policy` in `vercel.json`.
 
 ## Tests
 
