@@ -91,13 +91,16 @@ export default function ApplicationsList() {
 
   const total = applications.length
   const hasApplications = !error && total > 0
+  const isEmpty = !error && total === 0
   const title = hasApplications ? t('applications.count', { count: total }) : t('applications.title')
 
   return (
     <>
       <Band>
         <PageHeader title={title}>
-          <button className="btn-primary btn-lg" onClick={() => setShowForm(true)}>{t('applications.add')}</button>
+          {!isEmpty && (
+            <button className="btn-primary btn-lg" onClick={() => setShowForm(true)}>{t('applications.add')}</button>
+          )}
         </PageHeader>
         {hasApplications && (
           <div className="mt-8 animate-rise [animation-delay:120ms]">

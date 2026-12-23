@@ -1,4 +1,5 @@
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
+import DateInput from './DateInput'
 import { INTERVIEW_TYPES, interviewTypeLabel } from '../utils/interviewTypes'
 import { fromDateTimeLocal, toDateTimeLocal } from '../utils/dateTime'
 import { t } from '../i18n'
@@ -6,6 +7,7 @@ import { t } from '../i18n'
 export default function InterviewForm({ initialValues, draft, onSubmit, onCancel, submitLabel }) {
   const {
     register,
+    control,
     handleSubmit,
     setError,
     getValues,
@@ -18,6 +20,8 @@ export default function InterviewForm({ initialValues, draft, onSubmit, onCancel
       ...draft.read(),
     },
   })
+
+  const scheduledAt = useWatch({ control, name: 'scheduled_at' })
 
   async function submit(form) {
     const { error } = await onSubmit({
@@ -45,9 +49,9 @@ export default function InterviewForm({ initialValues, draft, onSubmit, onCancel
       </label>
       <label className="field">
         {t('interviews.when')} *
-        <input
-          className="input"
+        <DateInput
           type="datetime-local"
+          empty={!scheduledAt}
           {...register('scheduled_at', { required: t('interviews.whenRequired') })}
           aria-invalid={!!errors.scheduled_at}
         />
