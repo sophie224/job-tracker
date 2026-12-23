@@ -239,6 +239,11 @@ export default {
   'chart.week': 'Week of',
   'chart.showTable': 'Show as table',
 
+  'board.hintPhone': 'Pick a stage, then change a status right on the card.',
+  'board.stages': 'Stages',
+  'board.moved': '{name} is now in {status}.',
+  'board.emptyStage': 'Nothing here right now.',
+
   'errors.invalid_credentials': 'Wrong email or password.',
   'errors.email_not_confirmed': 'Confirm your email first: open the link we sent you.',
   'errors.user_already_exists': 'This email already has an account. Log in instead.',

@@ -12,6 +12,7 @@ import {
 import { useApplications } from '../hooks/useApplications'
 import { useUpcomingInterviews } from '../hooks/useInterviews'
 import { STATUSES, statusLabel } from '../utils/statuses'
+import BoardStages from '../components/BoardStages'
 import KanbanColumn from '../components/KanbanColumn'
 import KanbanCard from '../components/KanbanCard'
 import PageHeader from '../components/PageHeader'
@@ -68,27 +69,34 @@ export default function Board() {
     setSaveError(null)
   }
 
-  async function handleDragEnd(event) {
-    setActiveId(null)
-    const { active, over } = event
+  async function moveApplication(application, status) {
+    setSaveError(null)
+    const result = await updateApplicationOptimistic(application.id, { status })
+    if (result.error) {
+      setSaveError(t('board.moveError', { name: application.position, message: result.error.message }))
+    }
+    return result
+  }
 
+  function handleDragEnd({ active, over }) {
+    setActiveId(null)
     if (!over) return
 
     const application = applications.find((app) => app.id === active.id)
-    const newStatus = over.id
-
-    if (application.status === newStatus) return
-
-    const { error } = await updateApplicationOptimistic(application.id, { status: newStatus })
-    if (error) {
-      setSaveError(t('board.moveError', { name: application.position, message: error.message }))
-    }
+    if (application.status !== over.id) moveApplication(application, over.id)
   }
+
+  const hint = (
+    <>
+      <span className="md:hidden">{t('board.hintPhone')}</span>
+      <span className="max-md:hidden">{t('board.hint')}</span>
+    </>
+  )
 
   return (
     <section className="flex-1 bg-band text-band-ink">
       <div className="shell py-9 lg:py-12">
-        <PageHeader title={t('board.title')} description={t('board.hint')}>
+        <PageHeader title={t('board.title')} description={hint}>
           <Link to="/applications" state={{ add: true }} className="btn-primary btn-lg">{t('applications.add')}</Link>
         </PageHeader>
 
@@ -99,13 +107,21 @@ export default function Board() {
           <p className="notice-error mt-5">{t('board.datesError', { message: interviewsError })}</p>
         )}
 
+        <div className="mt-7 md:hidden">
+          <BoardStages
+            applications={applications}
+            interviewsByApplication={interviewsByApplication}
+            onMove={moveApplication}
+          />
+        </div>
+
         <DndContext
           sensors={sensors}
           onDragStart={handleDragStart}
           onDragEnd={handleDragEnd}
           onDragCancel={() => setActiveId(null)}
         >
-          <div className="-mx-5 mt-8 overflow-x-auto px-5 pb-4 [scrollbar-color:var(--color-band-line-strong)_transparent] sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10">
+          <div className="-mx-5 mt-8 overflow-x-auto px-5 pb-4 max-md:hidden [scrollbar-color:var(--color-band-line-strong)_transparent] sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10">
             <div className="grid min-w-[70rem] grid-cols-5 gap-x-5">
               {STATUSES.map((status, index) => (
                 <KanbanColumn

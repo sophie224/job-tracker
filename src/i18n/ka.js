@@ -239,6 +239,11 @@ export default {
   'chart.week': 'კვირის დასაწყისი',
   'chart.showTable': 'ცხრილად ჩვენება',
 
+  'board.hintPhone': 'აირჩიე ეტაპი და სტატუსი პირდაპირ ბარათზე შეცვალე.',
+  'board.stages': 'ეტაპები',
+  'board.moved': '{name}: ახალი სტატუსია „{status}“.',
+  'board.emptyStage': 'აქ ჯერ არაფერია.',
+
   'errors.invalid_credentials': 'ელფოსტა ან პაროლი არასწორია.',
   'errors.email_not_confirmed': 'ჯერ ელფოსტა დაადასტურე: გახსენი ბმული, რომელიც გამოგიგზავნეთ.',
   'errors.user_already_exists': 'ამ ელფოსტით ანგარიში უკვე არსებობს. სცადე შესვლა.',
